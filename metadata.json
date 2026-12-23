@@ -1,0 +1,6 @@
+{
+  "name": "Duckov: Chiến Khu Vịt",
+  "description": "Game bắn súng sinh tồn rút lui góc nhìn từ trên xuống lấy cảm hứng từ Escape from Duckov, thiết kế tối ưu cho di động.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
