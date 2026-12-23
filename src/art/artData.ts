@@ -1,15 +1,43 @@
-export type ConceptDirectionId = 'a' | 'b' | 'c';
+import dirAMasterImg from '../assets/images/animo_seal_dir_a_1798045462911.jpg';
+import sheetWhiteSealImg from '../assets/images/sheet_white_seal_1798046465507.jpg';
+import sheetCatBlakImg from '../assets/images/sheet_cat_blak_1798046467200.jpg';
+import sheetMafiaWeaselImg from '../assets/images/sheet_mafia_weasel_1798046474198.jpg';
+import sheetMafiaFoxImg from '../assets/images/sheet_mafia_fox_1798046483204.jpg';
+import sheetMafiaWolfImg from '../assets/images/sheet_mafia_wolf_1798046474213.jpg';
+import sheetPrisonHoundImg from '../assets/images/sheet_prison_hound_v1_1798047060951.jpg';
+import envKitPrisonImg from '../assets/images/env_kit_prison_escape_1798047272464.jpg';
+import envKitBaseBuildingsImg from '../assets/images/env_kit_base_buildings_1798047274676.jpg';
+import envKitBaseResourcesImg from '../assets/images/env_kit_base_resources_1798047274823.jpg';
+import envKitMexicoImg from '../assets/images/env_kit_mexico_stage1_1798047278844.jpg';
+import wpnPistolsSmgsImg from '../assets/images/wpn_kit_pistols_smgs_1798047680600.jpg';
+import wpnShotgunsImg from '../assets/images/wpn_kit_shotguns_1798047662187.jpg';
+import wpnRiflesImg from '../assets/images/wpn_kit_rifles_1798047663578.jpg';
+import wpnSnipersSpecialImg from '../assets/images/wpn_kit_snipers_special_1798047665067.jpg';
+import worldPrisonImg from '../assets/images/topdown_prison_duckov_1798045825653.jpg';
+import worldBaseImg from '../assets/images/topdown_base_duckov_1798045832591.jpg';
+import worldMexicoImg from '../assets/images/animo_seal_mexico_1798045464473.jpg';
+
+export const ANIMO_REFERENCE_URL = '/assets/aistudio/image_3a2e6b47.png';
+export const TURNAROUND_TEMPLATE_URL = '/assets/aistudio/image_14215fc3.png';
+
+export type CharacterFaction = 'ally' | 'enemy';
+export type EnvZoneId = 'prison' | 'base' | 'mexico';
+export type WeaponClassId = 'pistol_smg' | 'shotgun' | 'rifle' | 'sniper_special';
 
 export interface ConceptBoard {
   id: string;
   code: string;
   title: string;
   subtitle: string;
-  aspect: '16:9' | '9:16';
+  aspect: '1:1' | '16:9' | '9:16';
   targetSize: string;
   imageUrl: string;
-  category: 'direction' | 'world';
-  directionId?: ConceptDirectionId;
+  category: 'master' | 'turnaround' | 'env_kit' | 'weapon' | 'world';
+  faction?: CharacterFaction;
+  envZone?: EnvZoneId;
+  weaponClass?: WeaponClassId;
+  roleTag?: string;
+  assetItems?: string[];
   summary: string;
   pros: string[];
   honestFlaws: string[];
@@ -37,238 +65,671 @@ export const FORBIDDEN_PROMPT_TERMS = [
 ];
 
 export const CORE_STYLE_PROMPT =
-  'simple chunky low-poly toy-like 3D game characters, flat matte colors, 2 to 3 tone cel shading, thin dark outline, big readable silhouette, minimal detail, hand-made stylized mobile game model, clever serious expression';
+  'Direction A canonical style: simple chunky low-poly toy-like 3D mobile game model, upright 2-legged chibi proportions, flat matte colors, 2 to 3 tone cel shading, thin dark outline, big readable silhouette from 65-degree top-down camera like Escape from Duckov, minimal detail, cheeky serious expression';
 
-export const COLOR_PALETTE_SPEC = [
+export const DIRECTION_A_SPECS = [
   {
-    role: 'Lông Hải Cẩu (Nhân vật chính)',
-    hex: '#F4F7FA',
-    usage: 'Màu sáng nhất màn hình, nổi bật tuyệt đối trên nền cát Mexico và sàn xi măng nhà tù.',
+    label: 'Tỷ lệ nhân vật (Hướng A)',
+    value: '2 chân ngắn đứng thẳng · Tỷ lệ đầu : thân ≈ 1 : 1.1',
+    note: 'Toàn bộ dàn Hero, Trợ thủ Gacha và Mafia dùng chung 1 khung xương cơ bản, chỉ nhân hệ số chiều ngang cho Boss Sói (1.5×).',
   },
   {
-    role: 'Xanh Phe Mình (Khăn / Mũ / Nhà Chính)',
-    hex: '#0EA5E9',
-    usage: 'Nhận diện phe đồng minh trong 0.2 giây khi có 30–40 đơn vị giao tranh.',
+    label: 'Độ dày nét & Tô bóng',
+    value: 'Viền tối mảnh đồng nhất · Cel-shading lì 2–3 tông',
+    note: 'Tuyệt đối không bóng nhựa, không vẽ từng sợi lông — gợi khối bằng 2–3 mảng lớn ở tai, khăn và đuôi.',
   },
   {
-    role: 'Vàng Nhấn (Khăn Blak / Vàng / Rương AFK)',
-    hex: '#FACC15',
-    usage: 'Màu phần thưởng, kỹ năng Gacha và điểm neo thị giác trên bộ lông đen của mèo Blak.',
-  },
-  {
-    role: 'Đỏ Mafia (Quái thường / Còi báo động)',
-    hex: '#DC2626',
-    usage: 'Đánh dấu kẻ địch & nguy hiểm. Tuyệt đối không dùng làm màu áo nhân vật chính.',
-  },
-  {
-    role: 'Tím Mafia (Quái Trâu / Trùm / Căn cứ địch)',
-    hex: '#7E22CE',
-    usage: 'Tạo độ sâu phe phản diện khi đi cùng đỏ, phân cấp Sói Trâu và dinh thự Mafia.',
-  },
-  {
-    role: 'Đất Nung Mexico (Màn 1 — 60% Nền ấm)',
-    hex: '#D97742',
-    usage: 'Nền trung tính ấm độ bão hòa vừa phải để nhân vật trắng-xanh và đỏ-tím bật khối.',
+    label: 'Phân biệt Phe trong 0.2s',
+    value: 'Phe Mình: Trắng / Xanh Cyan / Vàng · Phe Địch: Đỏ / Tím',
+    note: 'Kể cả khi thu nhỏ cỡ 140px hoặc đông tới 40 nhân vật trên màn hình dọc, nhìn lướt qua là tách ngay phe ta và Mafia.',
   },
 ];
 
-export const DIRECTION_BOARDS: ConceptBoard[] = [
+export const ANIMO_TRANSLATION_RULES = [
   {
-    id: 'dir_a',
-    code: 'HƯỚNG A · KHUYÊN DÙNG',
-    title: 'Thú Khối Chuẩn Duckov',
-    subtitle: 'Tỉ lệ 2.5 đầu, khối trơn tự nhiên, giữ nguyên nét duyên từng loài.',
-    aspect: '16:9',
-    targetSize: '2048 × 1152 PNG',
-    imageUrl: '/src/assets/images/seal_dir_a_chunky_1798044731298.jpg',
-    category: 'direction',
-    directionId: 'a',
-    summary:
-      'Gần tinh thần Duckov nhất: Hải cẩu trắng khăn xanh lém lỉnh, mèo đen Blak khăn vàng lạnh lùng, băng Mafia Đỏ-Tím (Chồn, Cáo, Sói) đặt vũ khí quá cỡ đứng bên cạnh. Độ tách khối & biểu cảm đạt mức thương mại ngay từ cái nhìn đầu tiên.',
-    pros: [
-      'Biểu cảm lém lỉnh của Hải cẩu và mặt ngầu của Mèo Blak cực kỳ hút mắt ở màn hình chọn tướng & icon app.',
-      'Vũ khí đặt đứng bên cạnh đúng bố cục concept sheet, 2–3 màu phẳng, nhìn 1 giây biết ngay tầm bắn.',
-      'Phân cấp kích thước Sói Trâu (gấp 1.5×) và Chồn/Cáo cực rõ cả khi đổ bóng đen.',
-    ],
-    honestFlaws: [
-      'Hải cẩu đang ở tư thế nằm trườn 2 vây trước thay vì đứng 2 chân — cần thiết kế animation riêng kiểu nhún-trườn (tốn thêm ~1 bộ rig riêng cho nhân vật chính, bù lại cực kỳ độc bản).',
-      'Khẩu súng vàng của Hải cẩu hơi lớn hơn tỉ lệ chuẩn 15%, khi vào game cần thu còn 0.85× thân.',
-    ],
-    rigNote: 'Hải cẩu dùng rig riêng (nhún-trườn lanh lợi); Blak và toàn bộ Mafia dùng chung 1 bộ xương 2 chân.',
-    promptUsed:
-      'Character design lineup sheet on a plain flat light grey background, front three-quarter view. Front row: a clever mischievous chunky white seal hero wearing a bright cyan-blue bandana with a grumpy confident smirk and an oversized matte yellow and dark grey pistol standing beside it, next to a sleek chunky black cat companion named Blak wearing a bright yellow scarf with a serious expression and a compact blue-grey rifle standing beside her. Back row: three crimson-red and dark-purple mafia enemy animals (a thin weasel thug, a cunning desert fox gunner, and a big heavy wolf bruiser) with angry frowning faces and oversized chunky weapons standing beside them. Simple chunky low-poly toy-like 3D game characters, flat matte colors, 2 to 3 tone cel shading, thin dark outline, big readable silhouette, minimal detail, hand-made stylized mobile game model, no text, no labels',
+    trait: 'Thân tròn bông trắng (Marshmallow Body)',
+    topDownFix:
+      'Giữ độ bầu bĩnh mềm mại của Aniimo trên trục đứng 2 chân gọn gàng của Hướng A, tách sáng tối đúng 2 tông (trắng ngà + bóng xanh xám rất nhẹ) để nổi bật tuyệt đối khi nhìn từ góc 65° xuống sàn xám nhà tù và cát Mexico.',
   },
   {
-    id: 'dir_b',
-    code: 'HƯỚNG B · TỐI ƯU 140PX',
-    title: 'Khối Tròn Quả Trứng',
-    subtitle: 'Đầu-thân liền một khối tròn trĩnh, chân bé tí, đọc hình nhanh nhất ở màn nhỏ.',
-    aspect: '16:9',
-    targetSize: '2048 × 1152 PNG',
-    imageUrl: '/src/assets/images/seal_dir_b_egg_1798044738590.jpg',
-    category: 'direction',
-    directionId: 'b',
-    summary:
-      'Toàn bộ nhân vật dùng chung khung trứng tròn tối giản (kiểu Habby / Archero chibi), chỉ thay đổi tai, màu lông và 1 phụ kiện lớn (mũ xanh của Hải cẩu, khăn vàng của Blak). Dễ sản xuất hàng loạt 30+ trợ thủ Gacha với chi phí thấp.',
-    pros: [
-      'Khi thu nhỏ xuống đúng 140px trên điện thoại, khối trắng-xanh và đen-vàng cực kỳ sắc nét, không bị rối chi tiết.',
-      '100% nhân vật dùng chung 1 bộ xương và 1 bộ animation chạy lạch bạch — tối ưu tốc độ làm game.',
-      'Độ hài hước cao nhờ thân tròn ú nu mà lông mày cau có hết mức.',
-    ],
-    honestFlaws: [
-      'Lỗi AI cần hậu kỳ: ảnh sinh ra có kèm nhãn chữ tiếng Anh dưới chân nhân vật và 3 quái hàng sau bị thiếu vũ khí đặt bên cạnh.',
-      'Ở góc độ nhận diện loài khi đổ bóng đen, Chồn và Cáo khá gần nhau nếu không phóng to tai và đuôi.',
-    ],
-    rigNote: 'Dùng chung 1 bộ xương duy nhất cho toàn bộ nhân vật & quái — tiết kiệm 60% công animation.',
-    promptUsed:
-      'Character design lineup sheet on a plain flat light grey background, front three-quarter view. Egg-shaped chubby round proportions where head and body merge into one plump rounded silhouette with tiny feet and stubby arms, designed to stay readable at 140px mobile size. Front row: a plump egg-shaped white seal hero with thick furrowed mischievous eyebrows, serious clever face, wearing a single bright blue cap with a chunky oversized pistol beside it, next to an egg-shaped compact black cat ally with sharp yellow eyes and bright yellow neck bandana with a chunky carbine beside her. Back row: three egg-shaped red and purple mafia guards (weasel, fox, and a wider 1.5x tall wolf heavy) all with grumpy frowning faces. Simple chunky low-poly toy-like 3D mobile game models, flat matte colors, 2 to 3 tone cel shading, thin dark outline, big readable silhouette, minimal detail, zero small straps or buckles, no text',
+    trait: 'Chóp tai tròn xanh tím & Đuôi cuộn phồng chóp xanh trời',
+    topDownFix:
+      'Đây là "vũ khí nhận diện từ trên xuống" đắt giá nhất! Khi camera nhìn chéo từ trên cao xuống (gần như chỉ thấy đỉnh đầu, lưng và đuôi), 2 chóp tai xanh tím + chiếc đuôi cuộn phồng chóp xanh trời giúp người chơi nhận ra ngay Hải Cẩu trong 0.2 giây ngay cả khi chạy quay lưng lên trên.',
   },
   {
-    id: 'dir_c',
-    code: 'HƯỚNG C · HÀNH ĐỘNG MẠNH',
-    title: 'Điệp Viên Vai Rộng Lực Sĩ',
-    subtitle: 'Ngực vai nở to, chân siêu nhỏ, phong cách điệp viên hành động phá cách.',
-    aspect: '16:9',
-    targetSize: '2048 × 1152 PNG',
-    imageUrl: '/src/assets/images/seal_dir_c_heroic_1798044732815.jpg',
-    category: 'direction',
-    directionId: 'c',
+    trait: 'Biểu cảm lém lỉnh, tinh ranh (Mặt ngầu, việc hài)',
+    topDownFix:
+      'Từ đôi mắt tròn đáng yêu bản gốc Aniimo, thêm cặp lông mày cau nhẹ tinh nghịch kết hợp khăn cổ xanh cyan + khẩu súng quá cỡ — tạo tương phản cực duyên kiểu "bé bông trắng nhưng rất máu chiến".',
+  },
+];
+
+export const COLOR_PALETTE_SPEC = [
+  {
+    role: 'Lông Hải Cẩu Trắng Ngà',
+    hex: '#F6FAFD',
+    usage: 'Màu sáng nhất trên khung hình, tách nền tức thì trên cả hành lang nhà tù lẫn đất cát sa mạc.',
+  },
+  {
+    role: 'Chóp Tai Xanh Tím (DNA Aniimo)',
+    hex: '#8FA4E0',
+    usage: 'Điểm nhận diện đỉnh đầu khi camera nhìn từ góc top-down 65° giống Duckov.',
+  },
+  {
+    role: 'Chóp Đuôi Xanh Trời + Khăn Cyan',
+    hex: '#38BDF8',
+    usage: 'Xác định hướng quay mặt & phe đồng minh (tông Xanh Dương – Trắng) chỉ qua 1 cái liếc mắt.',
+  },
+  {
+    role: 'Vàng Nhấn (Khăn Blak / Xu / Rương AFK)',
+    hex: '#FACC15',
+    usage: 'Tạo điểm sáng trên bộ lông đen của mèo Blak, đồng thời đánh dấu vàng rơi và rương thưởng.',
+  },
+  {
+    role: 'Đỏ & Tím Mafia (Phe Địch)',
+    hex: '#DC2626',
+    usage: 'Dành riêng cho lính gác Trại Giam, Mafia Sa Mạc và đèn báo động. Không dùng cho phe mình.',
+  },
+  {
+    role: 'Đất Nung Adobe Mexico (Nền Màn 1)',
+    hex: '#D97B48',
+    usage: 'Tông nền ấm độ bão hòa vừa (60% khung hình) giúp cặp Hải Cẩu Trắng + Blak Đen bật hẳn lên.',
+  },
+];
+
+export const MASTER_DIRECTION_A_BOARD: ConceptBoard = {
+  id: 'dir_a_master',
+  code: 'HƯỚNG A · CHUẨN CHÍNH THỨC',
+  title: 'Dàn Nhân Vật Chuẩn Hướng A (Aniimo × Duckov)',
+  subtitle: 'Bảng chốt style toàn dự án: Hải Cẩu Trắng, Mèo Đen Blak và bộ ba Mafia Đỏ-Tím (Chồn, Cáo, Sói).',
+  aspect: '16:9',
+  targetSize: '2048 × 1152 PNG',
+  imageUrl: dirAMasterImg,
+  category: 'master',
+  summary:
+    'Bảng chốt Art Direction chính thức của toàn bộ dự án: giữ trọn vẻ tròn bông trắng, chóp tai xanh tím & đuôi cuộn chóp xanh trời của Aniimo trên trục đứng 2 chân ngắn linh hoạt. Cặp đôi Hải Cẩu Trắng (khăn cyan) & Mèo Đen Blak (khăn vàng) tương phản sắc nét với bộ ba Mafia Đỏ-Tím ở hàng sau.',
+  pros: [
+    'Đứng 2 chân tự nhiên nhưng vẫn giữ 100% độ mềm mại, đáng yêu kiểu Aniimo — dùng chung được 1 bộ rig đi bộ cho Hải Cẩu, Mèo Blak và toàn bộ trợ thủ Gacha.',
+    'Chiếc đuôi cuộn phồng lớn chóp xanh trời cực kỳ nổi bật khi nhìn từ góc top-down 65°, giúp nhận diện nhân vật ngay cả khi chạy quay lưng.',
+    'Tương phản sáng/tối và nóng/lạnh giữa Hải Cẩu Trắng + Blak Đen cực bắt mắt cho icon app, banner store và màn hình mở đầu.',
+  ],
+  honestFlaws: [
+    'Ở bảng lineup tổng này, ba tên Mafia hàng sau đang cầm vũ khí sẵn trên tay thay vì đặt đứng cạnh — đã được tách chuẩn rõ từng góc cầm vũ khí trong 5 bảng Chi Tiết 5 Góc (3D Sheets) bên dưới.',
+    'Khẩu súng lục vàng của Hải Cẩu đặt bên trái hơi dựng đứng; khi dựng 3D khóa chiều dài súng khoảng 0.85× chiều cao thân.',
+  ],
+  rigNote:
+    'Chốt khung xương Hướng A: Toàn bộ nhân vật dùng chung 1 bộ rig 2 chân ngắn, thêm 1 xương phụ nhún đuôi cho Hải Cẩu & Cáo, và scale ngang 1.5× cho Sói Boss.',
+  promptUsed:
+    'Character design lineup sheet on a plain flat light grey background, front three-quarter view. Redesign the white seal hero strictly inspired by the cute chubby white creature in the reference image: plump marshmallow-white body, tiny rounded soft periwinkle-blue ears, big fluffy upward-curled tail tipped with soft sky blue, tiny brown nose, stubby paws, cheeky mischievous furrowed eyebrows, wearing a single bright cyan-blue neck bandana, with an oversized matte yellow and dark grey pistol standing upright beside it. Next to it in the front row: a sleek chunky black cat companion named Blak wearing a bright yellow scarf with a serious expression and a compact blue-grey rifle standing beside her. Back row: three crimson-red and dark-purple mafia enemy animals (a thin weasel thug, a desert fox gunner, and a big heavy wolf bruiser) with angry frowning faces and chunky oversized weapons standing upright beside them. Simple chunky low-poly toy-like 3D game characters, flat matte colors, 2 to 3 tone cel shading, thin dark outline, big readable silhouette, minimal detail, hand-made stylized mobile game model, strictly no text, no labels',
+};
+
+export const TURNAROUND_BOARDS: ConceptBoard[] = [
+  {
+    id: 'sheet_mf04_prison_hound',
+    code: 'MF-04 / PRISON HOUND · MAFIA ĐỊCH (HẦM NGỤC ĐẦU GAME)',
+    title: 'Chó Săn Canh Hầm Ngục — 5 Góc Dựng 3D',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Mũ cai ngục tím, vòng cổ đinh tán & dùi cui chống bạo động chữ T.',
+    aspect: '1:1',
+    targetSize: '2048 × 2048 PNG',
+    imageUrl: sheetPrisonHoundImg,
+    category: 'turnaround',
+    faction: 'enemy',
+    roleTag: 'Lính Gác Hầm Ngục Đầu Game · Khóa Đường Vượt Ngục',
     summary:
-      'Tạo sự đối lập gây cười cực mạnh: chú Hải cẩu trắng ngực nở như vận động viên cử tạ đứng trên hai chân bé xíu, mặc áo giáp xanh chiến thuật cùng Mèo Blak áo khoác vàng cầm song súng. Hợp thị hiếu người chơi thích chất hành động "ngầu lòi".',
+      'Quái canh ngục chủ lực ngay màn mở đầu khi Hải Cẩu Trắng và Mèo Blak phá cửa phòng giam. Thiết kế chó săn Doberman-Bulldog thân đỏ thẫm chuẩn Hướng A: tai nhọn dựng cao kẹp hai bên chiếc mũ kê-pi cai ngục màu tím (huy hiệu vàng), vòng cổ đinh tán tím và tay phải cầm dùi cui chống bạo động chữ T cỡ lớn.',
     pros: [
-      'Bóng đen (Silhouette) chữ V ngược cực khỏe, dễ phân biệt ngay với các game thú dễ thương thông thường trên store.',
-      'Mèo đen Blak mặc áo khoác vàng và Sói Mafia tím đô con nhìn rất có trọng lượng trong đấu trường Arena.',
+      'Dùi cui chữ T (tonfa) có dáng silhouette khác hẳn gậy bóng chày gỗ của MF-01 Chồn — ở cỡ 140px hoặc chế độ Bóng Đen vẫn tách vai trò lính gác ngục ngay tức thì.',
+      'Đồng nhất tay cầm 100% trên cả 5 góc xoay (FRONT, BACK, SIDE, TOP, 3/4 VIEW đều cầm dùi cui bên tay phải, không đảo tay).',
+      'Góc TOP siêu rõ cho camera Duckov 65°: mũ kê-pi tím bản rộng, 2 chóp tai chó săn dựng nhọn hai bên, vai đỏ chắc nịch và dùi cui chữ T hướng lên trước.',
+      'Mảng mõm & bụng màu đỏ cam sáng giúp khuôn mặt cau có "mặt ngầu, việc hài" nổi bật dù thu nhỏ trên màn hình điện thoại.',
     ],
     honestFlaws: [
-      'Lỗi AI artifact: có 1 khẩu súng nhỏ thừa lơ lửng cạnh tay phải Hải cẩu và 3 tên Mafia hàng sau thiếu vũ khí.',
-      'Áo giáp Hải cẩu có nhiều túi ngực hơi vượt mức tối giản 1 phụ kiện; mất bớt sự "dễ thương, lanh lợi" của Hải cẩu khởi đầu.',
+      'Soi lỗi nhỏ ở vũ khí: vị trí ngạnh tay cầm chữ T trên thân dùi cui hơi dịch nhẹ giữa góc FRONT/BACK (cầm gần gốc) và góc SIDE/3/4 VIEW (ngạnh ở giữa thân) — khi dựng 3D khóa 1 mesh dùi cui chữ T thống nhất theo tỷ lệ khung 3/4 VIEW.',
+      'Khung BACK không hiển thị đinh tán mặt sau vòng cổ — artist 3D nên rải đều 6 đinh tán tròn quanh cổ để xoay 360° không bị trống lưng.',
     ],
-    rigNote: 'Đồng bộ trục 2 chân nhưng cần chỉnh lại độ mềm để Hải cẩu không bị cứng quá kiểu siêu anh hùng.',
+    rigNote:
+      'Budget đề xuất: ~1.800–2.200 tris · Dùng chung rig 2 chân ngắn Hướng A với SL-01 · Animation tuần tra dậm bước nặng và đòn vụt dùi cui ngang tầm gần.',
     promptUsed:
-      'Character design lineup sheet on a plain flat light grey background, front three-quarter view. Broad-chested top-heavy heroic proportions with big shoulders, puffed chest, short neck, and tiny feet. Front row: a cheeky puff-chested white seal secret agent with intense grumpy eyebrows, blue tactical vest, oversized heavy revolver standing beside it, next to an agile broad-shouldered black cat partner Blak in a yellow jacket with dual compact blasters standing beside her. Back row: three top-heavy crimson-red and purple mafia animals (weasel brawler, fox sharpshooter, massive wide-shouldered wolf enforcer) all with serious scowling faces. Simple chunky low-poly toy-like 3D mobile game characters, flat matte colors, 2 to 3 tone cel shading, thin dark outline, strong exaggerated silhouette, minimal detail, no text',
+      'Clean 3D-ready orthographic character turnaround sheet on pure white background matching the exact 5-panel layout template (FRONT, BACK, SIDE, TOP, 3/4 VIEW) with thin rounded crimson-red border frames and bold italic header "MF-04 / PRISON HOUND". Direction A chunky upright 2-legged low-poly cel-shaded Mafia Prison Guard Hound (Doberman-bulldog mix) for the opening prison dungeon stage: matte crimson-red fur, lighter red-tan muzzle and chest, grumpy furrowed brows, tall pointed ears framing a chunky dark-purple peaked prison guard cap with small matte yellow badge, dark-purple studded collar, short tail, consistently holding an oversized matte dark-grey T-handle riot baton in right paw across all 5 views.',
+  },
+  {
+    id: 'sheet_sl01_white_seal',
+    code: 'SL-01 / WHITE SEAL · PHE MÌNH (HERO)',
+    title: 'Hải Cẩu Trắng Aniimo — 5 Góc Dựng 3D',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Khăn cyan, tai xanh tím, đuôi bông xanh trời & súng lục vàng.',
+    aspect: '1:1',
+    targetSize: '2048 × 2048 PNG',
+    imageUrl: sheetWhiteSealImg,
+    category: 'turnaround',
+    faction: 'ally',
+    roleTag: 'Nhân Vật Chính · Khởi Đầu Trại Giam',
+    summary:
+      'Bảng kỹ thuật 5 góc chuẩn Hướng A cho nhân vật chính Hải Cẩu Trắng. Giữ nguyên DNA Aniimo với thân trắng ngà tròn lùn, đôi tai tròn chóp xanh tím, đuôi cuộn phồng chóp xanh trời lớn phía sau và khăn cổ xanh cyan. Góc TOP (nhìn thẳng từ trên xuống) chứng minh độ nhận diện tuyệt đối cho camera Duckov.',
+    pros: [
+      'Bố cục 5 khung FRONT · BACK · SIDE · TOP · 3/4 VIEW sạch sẽ, đồng bộ 100% đường nét và tỷ lệ giữa mọi góc xoay.',
+      'Góc TOP cực kỳ xuất sắc: chóp tai xanh tím, nút thắt khăn cyan, nòng súng vàng và chiếc đuôi bông chóp xanh trời tạo thành dáng silhouette không thể nhầm lẫn.',
+      'Biểu cảm mày cau tinh nghịch "mặt ngầu, việc hài" bám rất sát tinh thần nhân vật thích vào nhà trùm Mafia quậy phá.',
+    ],
+    honestFlaws: [
+      'Ở khung BACK, báng súng lục hơi lấp ló sát mép phải của đuôi; ở khung SIDE súng đang nằm phía tay gần camera — artist dựng 3D khóa cố định socket vũ khí vào bàn tay phải (right_hand_socket).',
+    ],
+    rigNote: 'Budget đề xuất: ~1.800–2.400 tris · 1 texture atlas 512px phẳng · 2 xương phụ cho đuôi cuộn và vạt khăn cổ.',
+    promptUsed:
+      'Clean 3D-ready orthographic character turnaround sheet on pure white background matching the exact 5-panel layout template (top-left FRONT, top-right BACK, mid-left SIDE, mid-right TOP overhead view, bottom wide 3/4 VIEW) with thin rounded cyan border frames and bold italic header "SL-01 / WHITE SEAL". Direction A chunky upright 2-legged low-poly cel-shaded white seal hero strictly inspired by Aniimo: plump marshmallow-white body, tiny rounded periwinkle-blue ears, big fluffy upward-curled tail with soft sky-blue tip, cheeky furrowed brows, bright cyan neck bandana, holding oversized matte yellow-and-slate pistol. Flat matte 2-3 tone cel shading, thin dark outline, minimal detail.',
+  },
+  {
+    id: 'sheet_bk02_blak',
+    code: 'BK-02 / BLAK · PHE MÌNH (TRỢ THỦ)',
+    title: 'Mèo Đen Blak — 5 Góc Dựng 3D',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Lông đen lì, khăn vàng rực, mắt vàng sắc & súng trường gọn.',
+    aspect: '1:1',
+    targetSize: '2048 × 2048 PNG',
+    imageUrl: sheetCatBlakImg,
+    category: 'turnaround',
+    faction: 'ally',
+    roleTag: 'Đồng Hành Giải Cứu · Xạ Thủ Hỗ Trợ',
+    summary:
+      'Bảng 5 góc Hướng A cho cô mèo đen Blak — người mở cửa ngục giải cứu Hải Cẩu. Thân mèo đen than lì (không đen kịt bết khối) được tôn lên bởi chiếc khăn quàng vàng rực và đôi mắt vàng sắc lạnh, cầm khẩu súng trường xanh xám gọn gàng.',
+    pros: [
+      'Góc TOP siêu rõ ràng: vòng khăn cổ vàng rực tạo điểm sáng tròn trên đỉnh thân đen, giúp Blak không bao giờ bị chìm vào bóng đổ bản đồ.',
+      'Tỷ lệ đầu-thân-chân đồng bộ hoàn hảo với SL-01 White Seal để dùng chung 1 bộ animation chạy/bắn/né đạn.',
+      'Độ tối lông đen xử lý chuẩn 2 tông xám than lì — nhìn rõ khối tai, chân và đuôi ở cả cỡ 140px.',
+    ],
+    honestFlaws: [
+      'Lỗi tay cầm súng nhẹ: khung FRONT & BACK Blak cầm súng tay trái, nhưng khung 3/4 VIEW lại chuyển sang tay phải — khi rigging 3D khóa cứng súng ở tay phải đồng bộ với Hải Cẩu.',
+    ],
+    rigNote: 'Budget đề xuất: ~1.800–2.200 tris · Dùng chung rig cơ thể SL-01, chỉ thay cụm tai nhọn, đuôi cong nhỏ và xương vạt khăn vàng.',
+    promptUsed:
+      'Clean 3D-ready orthographic character turnaround sheet on pure white background matching the exact 5-panel layout template (FRONT, BACK, SIDE, TOP, 3/4 VIEW) with thin rounded golden-amber border frames and bold italic header "BK-02 / BLAK". Direction A chunky upright 2-legged low-poly cel-shaded sleek matte charcoal-black cat companion named Blak: pointy ears, sharp yellow eyes, cool serious expression, bright golden-yellow bandana scarf, sleek curved tail, holding compact chunky blue-grey rifle. Flat matte 2-3 tone cel shading, thin dark outline, minimal detail.',
+  },
+  {
+    id: 'sheet_mf01_weasel',
+    code: 'MF-01 / WEASEL · MAFIA ĐỊCH (CẬN CHIẾN)',
+    title: 'Chồn Mafia Cận Chiến — 5 Góc Dựng 3D',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Thân mảnh đỏ thẫm, cà vạt tím & gậy gỗ quá khổ.',
+    aspect: '1:1',
+    targetSize: '2048 × 2048 PNG',
+    imageUrl: sheetMafiaWeaselImg,
+    category: 'turnaround',
+    faction: 'enemy',
+    roleTag: 'Lính Trại Giam · Áp Sát Nhanh',
+    summary:
+      'Lính Mafia cấp thấp xuất hiện ngay từ màn vượt ngục Trại Giam và các tiểu khu đầu của Màn 1. Dáng chồn mảnh nhanh nhẹn phủ tông đỏ thẫm đặc trưng phe địch, điểm nhấn nhận diện duy nhất là chiếc cà vạt tím và cây gậy gỗ đánh bóng chày quá cỡ.',
+    pros: [
+      'Đồng nhất vũ khí 100% trên cả 5 góc (FRONT, BACK, SIDE, TOP, 3/4 VIEW đều cầm gậy gỗ bên tay phải, không bị đảo tay).',
+      'Mõm dài + thân mảnh tạo dáng bóng đen (silhouette) khác biệt hẳn so với Cáo đội nón và Sói vai u — người chơi nhận ra ngay đây là quái lao vào cận chiến.',
+      'Góc TOP thể hiện rõ chiều dài gậy gỗ và đuôi chồn đánh sang trái, đọc hướng lao tới cực tốt.',
+    ],
+    honestFlaws: [
+      'Màu bụng kem sáng hơi rộng ở khung FRONT — khi làm texture 3D có thể giảm diện tích vùng bụng khoảng 15% để mảng đỏ Mafia phủ đậm hơn khi đứng gần Hải Cẩu trắng.',
+    ],
+    rigNote: 'Budget đề xuất: ~1.500–1.900 tris · Dùng chung khung xương Hướng A nhưng tăng tốc độ chu kỳ chạy (1.25×) và thêm đòn vung gậy cận chiến.',
+    promptUsed:
+      'Clean 3D-ready orthographic character turnaround sheet on pure white background matching the exact 5-panel layout template (FRONT, BACK, SIDE, TOP, 3/4 VIEW) with thin rounded crimson-red border frames and bold italic header "MF-01 / WEASEL". Direction A chunky upright 2-legged low-poly cel-shaded mafia weasel thug enemy: lean crimson-red fur, pale cream belly, angry scowling brows, oversized dark-purple mafia necktie, holding chunky oversized wooden baseball bat in right paw. Flat matte 2-3 tone cel shading, thin dark outline, minimal detail.',
+  },
+  {
+    id: 'sheet_mf02_desert_fox',
+    code: 'MF-02 / DESERT FOX · MAFIA ĐỊCH (MÀN 1 MEXICO)',
+    title: 'Cáo Sa Mạc Mafia — 5 Góc Dựng 3D',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Nón Sombrero vàng-tím, áo gi-lê tím (logo xương rồng) & súng tầm xa.',
+    aspect: '1:1',
+    targetSize: '2048 × 2048 PNG',
+    imageUrl: sheetMafiaFoxImg,
+    category: 'turnaround',
+    faction: 'enemy',
+    roleTag: 'Xạ Thủ Màn 1 Mexico · Tầm Xa',
+    summary:
+      'Lính bắn tầm xa chủ lực của Màn 1 khu vực Mexico. Dáng cáo đỏ ranh mãnh đội nón Sombrero vành rộng vàng-tím (2 tai cáo chọc xuyên vành nón cực duyên), mặc áo gi-lê tím có hình xương rồng nhỏ sau lưng và đuôi xù chóp tím.',
+    pros: [
+      'Góc TOP là điểm sáng tuyệt đối cho Màn 1: vành nón Sombrero tròn to kèm 2 chóp tai cáo nhô lên giúp nhận diện xạ thủ Mexico từ xa trong tích tắc.',
+      'Chi tiết logo xương rồng vàng nhỏ ở mặt lưng áo gi-lê (khung BACK) tăng độ duyên mà không gây rối mắt ở cỡ nhỏ.',
+      'Mảng màu Đỏ – Tím – Vàng đất giữ đúng mã màu phe địch nhưng hòa hợp bối cảnh Mexico.',
+    ],
+    honestFlaws: [
+      'Soi lỗi quan trọng: AI đang cho Cáo cầm súng 6 nòng (minigun) giống Sói Boss thay vì súng trường dài — khi dựng model 3D nên đổi vũ khí Cáo sang khẩu súng trường nòng dài mảnh (carbine/rifle) để tách biệt rõ vai trò với Sói Boss.',
+    ],
+    rigNote: 'Budget đề xuất: ~2.000–2.400 tris · Tách rời mesh nón Sombrero để có thể tái sử dụng cho biến thể lính Mafia cấp cao hơn.',
+    promptUsed:
+      'Clean 3D-ready orthographic character turnaround sheet on pure white background matching the exact 5-panel layout template (FRONT, BACK, SIDE, TOP, 3/4 VIEW) with thin rounded crimson-red border frames and bold italic header "MF-02 / DESERT FOX". Direction A chunky upright 2-legged low-poly cel-shaded Mexican desert mafia fox gunner: cunning crimson-red fox wearing wide yellow-and-purple sombrero with fox ears poking through, purple vest with tiny yellow cactus icon on back, bushy purple-tipped tail, holding chunky oversized gun. Flat matte 2-3 tone cel shading, thin dark outline, minimal detail.',
+  },
+  {
+    id: 'sheet_mf03_wolf_boss',
+    code: 'MF-03 / WOLF BOSS · MAFIA ĐỊCH (HẠNG NẶNG)',
+    title: 'Sói Trùm Hạng Nặng — 5 Góc Dựng 3D',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Vai rộng 1.5×, giáp/vest đỏ-tím thẫm & súng 6 nòng hạng nặng.',
+    aspect: '1:1',
+    targetSize: '2048 × 2048 PNG',
+    imageUrl: sheetMafiaWolfImg,
+    category: 'turnaround',
+    faction: 'enemy',
+    roleTag: 'Trùm Tiểu Khu · Hỏa Lực Mạnh',
+    summary:
+      'Đấu sĩ hạng nặng & Boss gác chốt các tiểu khu cao cấp. Thân hình rộng gấp 1.5 lần lính thường với bộ lông tím đen pha đỏ thẫm, biểu cảm dữ tợn và khẩu súng máy 6 nòng quá khổ ôm trọn ngang thân.',
+    pros: [
+      'Khối hình tam giác ngược vai cực rộng tạo áp lực thị giác ngay lập tức khi nhìn từ góc TOP — không cần thanh máu to người chơi vẫn biết đây là Boss.',
+      'Hướng nòng súng máy 6 nòng cực kỳ chuẩn kỹ thuật: chỉa sang phải ở khung FRONT và chỉa sang trái tương ứng ở khung BACK (khớp 100% không gian 3D).',
+      'Khối màu tím đậm + vai đỏ thẫm rất sạch, ít chi tiết vụn, chạy test Bóng Đen đạt điểm tuyệt đối.',
+    ],
+    honestFlaws: [
+      'Độ dày đuôi sói ở khung SIDE hơi thon hơn một chút so với khung TOP — khi dựng 3D giữ kích thước đuôi theo khung TOP & 3/4 VIEW để cân xứng với bờ vai rộng.',
+    ],
+    rigNote: 'Budget đề xuất: ~2.400–2.800 tris · Scale thân 1.5× chuẩn Hướng A · Animation bước đi nặng (0.75× tốc độ thường) kèm rung camera nhẹ khi sấy đạn.',
+    promptUsed:
+      'Clean 3D-ready orthographic character turnaround sheet on pure white background matching the exact 5-panel layout template (FRONT, BACK, SIDE, TOP, 3/4 VIEW) with thin rounded dark-purple border frames and bold italic header "MF-03 / WOLF BOSS". Direction A chunky upright 2-legged low-poly cel-shaded heavy mafia wolf boss bruiser (1.5x broader shoulders than normal units): dark purple and deep crimson fur, broad bulky chest, fierce scowling expression, holding huge chunky oversized 6-barrel minigun across torso. Flat matte 2-3 tone cel shading, thin dark outline, minimal detail.',
+  },
+];
+
+export const ENV_ASSET_BOARDS: ConceptBoard[] = [
+  {
+    id: 'env_kit_prison',
+    code: 'ENV-01 · NHÀ NGỤC → CỔNG BÊN NGOÀI',
+    title: 'Bộ Asset Khu Hầm Ngục & Lối Thoát Ra Xe Đón',
+    subtitle: '8 prefab rời chuẩn Hướng A: Phòng giam mở · Tường cắt góc · Còi báo động đỏ · Cổng sắt · Bàn cai ngục · Thùng nấp · Barie · Xe bán tải xanh.',
+    aspect: '16:9',
+    targetSize: '2048 × 1152 PNG',
+    imageUrl: envKitPrisonImg,
+    category: 'env_kit',
+    envZone: 'prison',
+    roleTag: 'Màn Mở Đầu (Tutorial Vượt Ngục) · 8 Prefab Modular',
+    assetItems: [
+      'Khung song sắt & cửa phòng giam mở',
+      'Khối tường bê tông cắt mặt bằng + gạch sàn',
+      'Đèn còi báo động đỏ gắn tường',
+      'Cổng sắt lối thoát ra khu bên ngoài',
+      'Bàn trực cai ngục Mafia + màn hình đỏ',
+      'Cụm thùng gỗ che đạn trong hành lang',
+      'Thùng phuy sắt + barie chốt chặn kẻ sọc',
+      'Xe bán tải xanh đón thoát thân bên ngoài',
+    ],
+    summary:
+      'Trọn bộ vật thể môi trường lắp ghép toàn bộ tuyến đường từ phòng giam nơi Hải Cẩu Trắng bị nhốt, dọc hành lang đọ súng cùng Mèo Blak, vượt qua chốt barie ra tới chiếc xe bán tải xanh đậu ngoài cổng. Tông bê tông xám lì trung tính giúp Hải Cẩu trắng, còi đỏ và Chó Săn Mafia đỏ-tím nổi bật tuyệt đối.',
+    pros: [
+      'Đủ bộ modular từ trong ngục ra ngoài sân: tường cắt thấp không che tầm nhìn camera 65°, đèn báo động đỏ và xe bán tải xanh đồng bộ hoàn toàn với bảng concept Đột Kích Trại Giam.',
+      'Độ dày viền tối và tô bóng 2–3 tông cel-shading phẳng khớp 100% với dàn nhân vật Hướng A.',
+      'Xe bán tải xanh tạo điểm đích (landmark) rõ ràng ở cuối màn hướng dẫn — người chơi thấy xe là hiểu ngay hướng cần chạy tới.',
+    ],
+    honestFlaws: [
+      'Màn hình đỏ trên bàn trực cai ngục đang có quầng sáng mờ nhẹ (soft glow) — khi lên vật liệu 3D tắt bloom và tô mảng đỏ phẳng cho đúng chuẩn cel-shaded lì.',
+      'Cụm thùng gỗ nấp đạn đang bị hở nắp trên (rỗng ruột) — khi dựng mesh 3D đóng kín mặt trên để tiết kiệm đa giác và đọc khối chắc chắn hơn.',
+    ],
+    rigNote:
+      'Modular Grid 2×2m · Tách riêng pivot cửa phòng giam, thanh barie và 4 bánh xe bán tải để làm animation mở cửa, nhấc barie và xe phóng đi.',
+    promptUsed:
+      'Clean 3D-ready game environment prop and modular asset sheet on pure white background, 8 isolated isometric three-quarter props in Direction A stylized low-poly matte cel-shaded style for Mafia Prison Cell to Outside Escape Gate: open iron prison cell door, cutaway concrete wall & floor tile, red wall alarm siren, exterior iron exit gate, mafia guard desk, wooden cover crates, metal barrel & striped barrier gate, bright blue getaway pickup truck.',
+  },
+  {
+    id: 'env_kit_base_buildings',
+    code: 'ENV-02A · KHU CĂN CỨ (5 CÔNG TRÌNH)',
+    title: 'Bộ 5 Công Trình Chính Khu Căn Cứ (Base Hub)',
+    subtitle: 'Nhà Chính (Rương AFK) · Nhà Rèn · Nhà Gacha · Đấu Trường Arena · Nhà Xe (Garage & Xe Địa Hình).',
+    aspect: '16:9',
+    targetSize: '2048 × 1152 PNG',
+    imageUrl: envKitBaseBuildingsImg,
+    category: 'env_kit',
+    envZone: 'base',
+    roleTag: 'Hub Trung Tâm · 5 Công Trình Nhận Diện Bằng Màu Mái & Khối',
+    assetItems: [
+      'Nhà Chính mái xanh dương + Rương Vàng AFK trước cửa',
+      'Nhà Rèn mái cam + đe sắt, biển búa & ống khói',
+      'Nhà Gacha hình máy cầu xoay xanh ngọc – vàng',
+      'Đấu Trường Arena vòng đá tròn cắm cờ Đỏ – Xanh',
+      'Nhà Xe công nghiệp + xe địa hình đi màn đỗ sẵn',
+    ],
+    summary:
+      'Bộ 5 công trình cốt lõi tại Khu Căn Cứ, mỗi công trình sở hữu một màu mái và dáng hình khối (silhouette) độc lập để người chơi nhận biết chức năng chỉ trong 1 giây từ góc nhìn top-down Duckov mà không cần đọc chữ hướng dẫn.',
+    pros: [
+      'Đủ chính xác 5 công trình theo thiết kế game: Nhà Chính có sẵn Rương AFK trước hiên, Nhà Rèn có đe sắt, Nhà Gacha là máy cầu xoay cực bắt mắt, Arena tròn và Nhà Xe kèm xe đi màn.',
+      'Tỷ lệ gọn gàng, sạch chi tiết vụn — xếp vòng tròn quanh sân trung tâm tạo nhịp màu rất vui mắt và ấm cúng.',
+      'Tách biệt rõ nhóm công trình tương tác (mái xanh, cam, xanh ngọc) với màu đất cát nền.',
+    ],
+    honestFlaws: [
+      'Ống dẫn màu xám bên hông phải Nhà Gacha hơi giống ống khói Nhà Rèn — khi dựng 3D rút gọn thành khe trả bóng Gacha có đèn báo nhỏ cho sạch dáng máy cầu.',
+      'Xe địa hình trước Nhà Xe đang đỗ sát cửa cuốn — khi dựng prefab tách riêng mesh Xe và Nhà Xe để làm hiệu ứng xe nổ máy chở Hải Cẩu sang Màn 1 Mexico.',
+    ],
+    rigNote:
+      'Budget đề xuất: ~1.200–2.500 tris/nhà · Gắn xương rung nhẹ cho nắp Rương AFK (Nhà Chính), bóng xoay bên trong lồng kính (Nhà Gacha) và cờ phất (Arena).',
+    promptUsed:
+      'Clean 3D-ready modular game building asset sheet on pure white background, 5 isolated base camp buildings in Direction A low-poly matte cel-shaded style: blue-roofed Main HQ with golden AFK chest outside, orange-roofed Forge Workshop with anvil and chimney, turquoise-and-yellow Gacha Capsule dome machine, circular stone Arena combat ring with flags, industrial Garage with expedition off-road truck parked in front.',
+  },
+  {
+    id: 'env_kit_base_resources',
+    code: 'ENV-02B · RÁC CĂN CỨ & 5 TÀI NGUYÊN CỐT LÕI',
+    title: 'Rác Tài Nguyên Mọc Lại & Vật Phẩm Farm Toàn Game',
+    subtitle: 'Hàng trên: Cây · Bụi cỏ · Đá cuội · Thùng gỗ · Hàng rào — Hàng dưới: Vàng · Kim Loại · Nhựa · Kim Cương · Hộp EXP AFK.',
+    aspect: '16:9',
+    targetSize: '2048 × 1152 PNG',
+    imageUrl: envKitBaseResourcesImg,
+    category: 'env_kit',
+    envZone: 'base',
+    roleTag: 'Tương Tác Căn Cứ & Kinh Tế Game · 10 Prefab Chuẩn 140px',
+    assetItems: [
+      'Cây tròn low-poly (rác mọc lại quanh căn cứ)',
+      'Bụi cỏ phồng (phá kiếm tài nguyên phụ)',
+      'Đống đá cuội xám (phá kiếm Kim Loại/Vàng)',
+      'Thùng gỗ phế liệu (phá rơi đồ)',
+      'Hàng rào gỗ & ô gạch lát lối đi căn cứ',
+      'Xu Vàng (tiền tệ dùng cho hầu hết nâng cấp)',
+      'Kim Loại — bánh răng & tấm sắt (cường hóa súng)',
+      'Nhựa — thùng & khối nhựa xanh cyan (cường hóa súng)',
+      'Kim Cương xanh (quay Gacha súng & trợ thủ)',
+      'Hộp Rương Tích Lũy EXP AFK đặt trong căn cứ',
+    ],
+    summary:
+      'Tách rạch ròi 2 nhóm asset kinh tế quan trọng nhất của game: hàng trên là 5 cụm rác tự nhiên (cây, bụi cỏ, đá cuội, thùng gỗ, hàng rào) định kỳ mọc lại quanh căn cứ cho người chơi bắn phá kiếm đồ; hàng dưới là 5 loại tài nguyên cốt lõi có màu sắc & hình khối không thể nhầm lẫn khi rơi đầy mặt đất.',
+    pros: [
+      'Phân mã màu tài nguyên xuất sắc: Vàng (vàng rực), Kim Loại (xám bánh răng), Nhựa (xanh cyan rực), Kim Cương (xanh băng giác cạnh), Hộp EXP AFK (xanh viền vàng) — thu nhỏ 140px vẫn nhìn phát biết ngay món gì.',
+      'Toàn bộ 10 vật thể đều sạch chữ, nét viền mảnh đồng bộ, phẳng lì không bóng nhựa AI.',
+      'Đặt cạnh nhau cho thấy ngôn ngữ khối tròn mềm cực hợp với Hải Cẩu Aniimo.',
+    ],
+    honestFlaws: [
+      'Cụm hàng rào gỗ (mục 5 hàng trên) đang gộp 2 vách rào song song kẹp viên gạch lát — khi dựng 3D tách riêng thành 3 prefab cơ bản (1 đoạn rào, 1 cột góc, 1 gạch lát) để dễ ghép đường bo căn cứ.',
+    ],
+    rigNote:
+      'Budget đề xuất: ~150–450 tris/prop · Làm thêm hiệu ứng nhún squash-and-stretch khi bị bắn trúng + mảnh vỡ low-poly văng ra khi phá hủy cây/đá/bụi cỏ.',
+    promptUsed:
+      'Clean 3D-ready game props and farmable resource nodes sheet on pure white background, 2 rows of 5 isolated isometric props in Direction A low-poly matte cel-shaded style: top row (round green tree, plump bush, grey boulder/pebbles, wooden scrap crate, wooden fence with stone path); bottom row (gold coin stack, grey scrap metal gears and plates, cyan plastic drums and blocks, bright sky-blue gacha diamond crystal, golden-blue AFK EXP chest).',
+  },
+  {
+    id: 'env_kit_mexico',
+    code: 'ENV-03 · VÙNG 1 (SA MẠC MEXICO)',
+    title: 'Bộ Asset Phân Khu & Môi Trường Vùng 1 — Mexico',
+    subtitle: '8 prefab modular lắp map nhiều tiểu khu: Nhà Adobe · Cổng tường phân khu · Xương rồng · Đá sa mạc · Mái bạt chợ · Thùng nấp · Tháp canh · Gạch cát.',
+    aspect: '16:9',
+    targetSize: '2048 × 1152 PNG',
+    imageUrl: envKitMexicoImg,
+    category: 'env_kit',
+    envZone: 'mexico',
+    roleTag: 'Bản Đồ Màn 1 Chia Nhiều Phân Khu Quái · 8 Prefab Modular',
+    assetItems: [
+      '1. Nhà đất nung Adobe có mái hiên dầm gỗ',
+      '2. Tường đất nung kèm cổng vòm (chia phân khu cấp độ quái)',
+      '3. Xương rồng Saguaro nở hoa đỏ đặc trưng',
+      '4. Khối đá sa mạc đỏ & cụm xương rồng tai thỏ',
+      '5. Mái bạt chợ sọc màu Mexico tạo điểm nhấn phố',
+      '6. Cụm thùng rượu gỗ & thùng hàng che đạn',
+      '7. Tháp canh gỗ tiền đồn của băng Mafia sa mạc',
+      '8. Ô gạch nền cát vàng lát đá đất nung',
+    ],
+    summary:
+      'Bộ kit lắp ghép bản đồ Vùng 1 (Mexico) được thiết kế riêng cho cơ chế chia màn thành nhiều phân khu nối tiếp: dùng khối Tường Cổng Vòm (số 2) để ngăn rõ ranh giới giữa vùng quái cấp thấp và vùng quái cấp cao, kết hợp nhà đất nung Adobe, cụm thùng nấp và tháp canh Mafia tạo nhịp đọ súng liên tục.',
+    pros: [
+      'Khối Tường Cổng Vòm (số 2) giải quyết triệt để bài toán phân chia tiểu khu trong 1 màn chơi lớn: người chơi dễ dàng nhận biết cổng bước sang vùng quái mạnh hơn.',
+      'Tông đất nung ấm (60% nền) tương phản rõ với cả Hải Cẩu Trắng/Cyan lẫn Mèo Blak Đen/Vàng và bầy Cáo Mafia Đỏ/Tím.',
+      'Tháp canh gỗ (số 7) và nhà Adobe (số 1) có chiều cao vừa phải, tối ưu cho góc nhìn từ trên xuống 65° mà không che khuất nhân vật đứng phía sau.',
+    ],
+    honestFlaws: [
+      'AI tự thêm số thứ tự 1–8 bên dưới từng vật thể (lệch nhẹ so với yêu cầu sạch chữ của prompt), nhưng vô tình rất thuận tiện để ghi chú mã prefab cho team 3D — cắt nền là dùng được ngay.',
+      'Mái bạt chợ sọc màu (số 5) có màu xanh-vàng-đỏ hơi rực — khi đưa vào game giảm độ bão hòa xuống khoảng 85% để không hút mắt mạnh hơn nhân vật chính và đạn bay.',
+    ],
+    rigNote:
+      'Modular Tile 4×4m · Dùng chung 1 bảng màu (color palette texture 256px) cho toàn bộ 8 asset Mexico để gom draw call, giữ mượt 60fps trên máy mobile tầm trung.',
+    promptUsed:
+      'Clean 3D-ready game environment prop and modular terrain kit sheet on pure white background, 8 isolated isometric props in Direction A low-poly matte cel-shaded style for Stage 1 Mexican Desert Town: terracotta adobe house, adobe sector divider wall with arched gateway, green saguaro cactus with red flowers, desert red-rock with prickly pear, striped cloth market awning stall, stacked wooden barrels and crates, wooden mafia outpost watchtower, sandy desert ground tile with terracotta pavers.',
+  },
+];
+
+export const WEAPON_BOARDS: ConceptBoard[] = [
+  {
+    id: 'wpn_kit_pistols_smgs',
+    code: 'WPN-01 · SÚNG LỤC & TIỂU LIÊN (PISTOL · SMG)',
+    title: 'Bộ Súng Lục Khởi Đầu & Tiểu Liên Cơ Động (Chuẩn Duckov)',
+    subtitle: 'Hàng trên: PM Khởi Đầu · Glick Vàng-Xám · Desert Eagle — Hàng dưới: PPSh-41 Băng Tròn · Electric MP7 · Vector Trắng-Cyan.',
+    aspect: '16:9',
+    targetSize: '2048 × 1152 PNG',
+    imageUrl: wpnPistolsSmgsImg,
+    category: 'weapon',
+    weaponClass: 'pistol_smg',
+    roleTag: 'Màn Vượt Ngục → Cơ Động Tầm Gần · 6 Mẫu Súng (Thường → Gacha)',
+    assetItems: [
+      'PM / TT-34 (Súng lục khởi đầu Blak đưa trong phòng giam)',
+      'Glick Vàng-Xám (Súng lục nâng cấp đồng bộ màu Hải Cẩu)',
+      'Desert Eagle (Súng lục hạng nặng sát thương cao)',
+      'PPSh-41 Băng Tròn (Tiểu liên sơ cấp băng đạn lớn)',
+      'Electric MP7 (Tiểu liên giật điện đặc sản Duckov)',
+      'Vector Trắng-Cyan (Tiểu liên tốc độ bắn cực cao — Nhà Gacha)',
+    ],
+    summary:
+      'Tuyến vũ khí mở màn giúp người chơi làm quen nhịp di chuyển – bắn súng ngay từ Trại Giam Mafia. Lấy trực tiếp DNA từ kho súng nổi tiếng của Escape from Duckov (PM, Glick, Desert Eagle, PPSh, Electric MP7, Vector) và nén về khối đồ chơi mập mạp, phẳng lì Hướng A để nhìn rõ ngay cả ở cỡ 140px.',
+    pros: [
+      'Khẩu Glick Vàng-Xám khớp 100% với khẩu súng Hải Cẩu Trắng đang cầm trên bảng 5 Góc SL-01, còn Vector Trắng-Cyan sinh ra như vũ khí "trấn phái" của Hải Cẩu.',
+      'Electric MP7 dùng biểu tượng tia sét vàng phẳng lì (không bloom/nhòe) — truyền tải hiệu ứng nguyên tố Điện rất rõ mà giữ nguyên tinh thần cel-shading.',
+      'Cả 6 khẩu có dáng bóng đen (silhouette) khác biệt hoàn toàn: lục nhỏ, lục nòng vuông, băng tròn PPSh, tay cầm dọc MP7, băng nghiêng Vector.',
+    ],
+    honestFlaws: [
+      'Băng đạn của Electric MP7 hơi ngắn nhẹ và đầu nòng hơi mảnh — khi dựng model 3D làm dày đầu nòng thêm ~15% để rõ khi nhìn từ góc 65° trên xuống.',
+    ],
+    rigNote:
+      'Tỷ lệ in-game: Súng Lục dài ~0.55× thân Hải Cẩu, Tiểu Liên dài ~0.75× thân · Gắn 1 socket `muzzle_point` cho tia lửa phẳng 2D và vỏ đạn văng.',
+    promptUsed:
+      'Clean 3D-ready game weapon design concept sheet on pure white background, 6 isolated chunky stylized side-profile guns in Direction A low-poly matte cel-shaded style inspired by Escape from Duckov: top row (PM starter pistol, yellow-slate tactical Glick, heavy silver-blue Desert Eagle); bottom row (wooden PPSh drum-mag SMG, Electric MP7 with matte yellow lightning band, white-and-cyan Vector SMG).',
+  },
+  {
+    id: 'wpn_kit_shotguns',
+    code: 'WPN-02 · SÚNG HOA CẢI (SHOTGUN · CẬN CHIẾN)',
+    title: 'Bộ Shotgun Cận Chiến & Súng Hài Đặc Sản Duckov',
+    subtitle: 'TOZ-106 Sơ Cấp · TOZ Dragon\'s Breath (Lửa) · MP-155 ULTIMA (S-Tier) · Súng Bóng Nước / Pháo Hoa Gacha.',
+    aspect: '16:9',
+    targetSize: '2048 × 1152 PNG',
+    imageUrl: wpnShotgunsImg,
+    category: 'weapon',
+    weaponClass: 'shotgun',
+    roleTag: 'Dọn Quái Áp Sát (Chồn & Chó Săn) · 4 Mẫu Súng + 1 Biến Thể Báng Gập',
+    assetItems: [
+      'TOZ-106 Gỗ (Shotgun săn mồi đầu game, farm dễ)',
+      'TOZ Dragon\'s Breath (Biến thể ốp cam-đỏ bắn đạn lửa đốt quái)',
+      'MP-155 ULTIMA (Shotgun S-Tier Duckov thân xám-xanh cyan — 2 kiểu báng)',
+      'Súng Bóng Nước & Pháo Hoa (Vũ khí Gacha hài hước chuẩn Duckov)',
+    ],
+    summary:
+      'Dòng vũ khí chuyên trị đám quái cận chiến lao vào dồn ép (Chồn Mafia, Chó Săn Canh Hầm Ngục). Giữ trọn bộ tứ shotgun biểu tượng của Duckov từ khẩu TOZ-106 gỗ thô sơ, bản độ Rồng Lửa (Dragon\'s Breath), khẩu MP-155 ULTIMA S-Tier cho tới khẩu Súng Bóng Nước / Pháo Hoa cực hợp vibe "mặt ngầu, việc hài" của Hải Cẩu.',
+    pros: [
+      'Súng Bóng Nước / Pháo Hoa miệng loa vàng-cyan có độ nhận diện đỉnh cao cho sự kiện & banner quay Gacha, tạo khoảnh khắc giải trí đúng chất Duckov.',
+      'Phân bậc độ hiếm bằng màu sắc trực quan: Gỗ mộc (Thường) → Ốp nhiệt cam (Nguyên tố Lửa) → Xám-Cyan chiến thuật (S-Tier).',
+      'Độ dày viền và 2–3 mảng sáng tối phẳng lì đồng bộ tuyệt đối với các bảng còn lại.',
+    ],
+    honestFlaws: [
+      'Soi lỗi bố cục trung thực: AI sinh ra 2 phiên bản MP-155 ULTIMA xếp chồng bên trái (1 bản báng liền + 1 bản báng gập chiến thuật) thay vì lưới 2×2 đều 4 khẩu — team 3D có thể tận dụng luôn làm ngoại hình cấp 1 và cấp nâng cấp tối đa tại Nhà Rèn.',
+    ],
+    rigNote:
+      'Tỷ lệ in-game: dài ~0.85× thân · Tách riêng phần ốp trượt (pump) phía dưới nòng để làm động tác kéo đạn cạch-cạch cực đã tay sau mỗi phát bắn.',
+    promptUsed:
+      'Clean 3D-ready game weapon design concept sheet on pure white background, isolated chunky stylized side-profile shotguns in Direction A low-poly matte cel-shaded style inspired by Escape from Duckov: wooden TOZ-106, matte orange-red TOZ Dragon\'s Breath, modern slate-and-cyan MP-155 ULTIMA tactical shotgun, playful yellow-and-cyan wide-mouth Water-Balloon & Fireworks novelty Gacha shotgun.',
+  },
+  {
+    id: 'wpn_kit_rifles',
+    code: 'WPN-03 · SÚNG TRƯỜNG (ASSAULT RIFLE · TOÀN DIỆN)',
+    title: 'Bộ Súng Trường Tiến Hóa (Cường Hóa Kim Loại & Nhựa)',
+    subtitle: 'AK-47 Cổ Điển · Flame AK-47 (Đạn Lửa) · AK-103 Chiến Thuật · DT MDR-556 Bullpup (S-Tier Duckov).',
+    aspect: '16:9',
+    targetSize: '2048 × 1152 PNG',
+    imageUrl: wpnRiflesImg,
+    category: 'weapon',
+    weaponClass: 'rifle',
+    roleTag: 'Chủ Lực Vùng 1 Mexico & Các Vùng Cao · 4 Mẫu Súng Chuẩn Meta',
+    assetItems: [
+      'AK-47 Cổ Điển (Báng gỗ, băng đạn cong — vũ khí quốc dân dễ tiếp cận)',
+      'Flame AK-47 (Biến thể nguyên tố Lửa cam-đen kèm loa hãm giật to)',
+      'AK-103 Chiến Thuật (Nâng cấp tại Nhà Rèn bằng Kim Loại + Nhựa, gắn ống ngắm hộp)',
+      'DT MDR-556 Bullpup (Súng trường S-Tier toàn diện nhất Duckov — cát vàng & sọc cyan)',
+    ],
+    summary:
+      'Dòng súng chủ lực xuyên suốt từ Vùng 1 Sa Mạc Mexico trở đi, minh họa rõ lộ trình nâng cấp bằng Kim Loại & Nhựa tại Nhà Rèn: từ AK-47 báng gỗ cổ điển lên AK-103 thân polymer có kính ngắm hộp, nhánh nguyên tố Flame AK-47, và đỉnh cao meta là khẩu bullpup DT MDR-556.',
+    pros: [
+      'Bố cục lưới 2×2 sạch tuyệt đối 10/10, mọi đường thẳng nòng súng và tỷ lệ băng đạn đều sắc nét không méo mó.',
+      'Khẩu DT MDR-556 có dáng bullpup (băng đạn nằm sau cò súng) phối màu cát-xám-sọc cyan tách biệt hẳn với nhóm AK — nhìn phát biết ngay hàng S-Tier.',
+      'Màu cam-đen lì của Flame AK-47 truyền tải sức mạnh lửa mà không dùng hiệu ứng phát sáng AI rẻ tiền.',
+    ],
+    honestFlaws: [
+      'Băng đạn của Flame AK-47 đang hơi trơn phẳng so với băng đạn có gân nổi của AK-47 thường — khi dựng 3D dùng chung 1 mesh thân AK cơ bản rồi thay đầu nòng & bộ màu để tối ưu bộ nhớ.',
+    ],
+    rigNote:
+      'Tỷ lệ in-game: dài ~0.9× thân · Toàn bộ 4 khẩu dùng chung 1 tư thế cầm súng trường 2 tay của Hải Cẩu & Mèo Blak.',
+    promptUsed:
+      'Clean 3D-ready game weapon design concept sheet on pure white background, 2x2 grid of 4 isolated chunky stylized side-profile assault rifles in Direction A low-poly matte cel-shaded style inspired by Escape from Duckov: classic wooden AK-47, matte orange-and-black Flame AK-47 with chunky muzzle brake, upgraded dark slate-blue polymer AK-103 with blocky optic sight, S-tier sand-tan and cyan DT MDR-556 bullpup rifle.',
+  },
+  {
+    id: 'wpn_kit_snipers_special',
+    code: 'WPN-04 · BẮN TỈA & VŨ KHÍ GACHA HIẾM (SNIPER · SPECIAL)',
+    title: 'Bộ Súng Bắn Tỉa Diệt Boss & Súng Năng Lượng Gacha',
+    subtitle: 'VPO-215 Sơ Cấp · SV-98 Xanh Ô-liu · M107 Hạng Nặng Diệt Boss · Spectrum / Frost Blaster (SSR Gacha).',
+    aspect: '16:9',
+    targetSize: '2048 × 1152 PNG',
+    imageUrl: wpnSnipersSpecialImg,
+    category: 'weapon',
+    weaponClass: 'sniper_special',
+    roleTag: 'Xuyên Giáp · Săn Sói Trùm & Đích Đến Quay Kim Cương Gacha · 4 Mẫu Súng',
+    assetItems: [
+      'VPO-215 (Súng bắn tỉa săn mồi báng gỗ, mở khóa sớm ở Vùng 1)',
+      'SV-98 (Súng bắn tỉa thân xanh ô-liu chuẩn Duckov kèm chân chống)',
+      'M107 Hạng Nặng (Súng công phá diệt Boss Sói — loa hãm giật vuông khổng lồ)',
+      'Spectrum / Frost Blaster (Súng SSR Nhà Gacha tông Trắng – Xanh Băng – Vàng)',
+    ],
+    summary:
+      'Tuyến vũ khí sát thương đơn mục tiêu cực đại dùng để tiêu diệt Boss tiểu khu (như Sói Trùm MF-03) và làm phần thưởng mơ ước tại Nhà Gacha Kim Cương. Giữ đúng dàn súng bắn tỉa huyền thoại của Duckov (VPO-215, SV-98, M107) cộng thêm khẩu Frost/Spectrum Blaster mang đúng bảng màu của Hải Cẩu Aniimo.',
+    pros: [
+      'Khẩu M107 loa hãm giật vuông khổng lồ và khẩu Frost/Spectrum Blaster tông Trắng–Xanh Băng–Vàng tạo sức hút thị giác cực mạnh cho mục tiêu cày cấp & quay Gacha.',
+      'Cả 4 khẩu có độ dài nòng và dáng ống ngắm khác biệt rõ ràng, không trùng bóng đen với dòng Assault Rifle.',
+      'Màu xanh ô-liu của SV-98 tôn vinh trực tiếp nguyên tác Duckov đồng thời rất dịu mắt trên nền sa mạc vàng.',
+    ],
+    honestFlaws: [
+      'Chân chống chữ V và khe giữa ống ngắm của SV-98 hơi mảnh khi thu nhỏ về cỡ 140px — khi dựng model 3D nên gập gọn chân chống sát thân và làm dày ống ngắm thêm ~25% để tránh mất nét trên màn hình nhỏ.',
+    ],
+    rigNote:
+      'Tỷ lệ in-game: dài ~1.05× thân (cố tình quá khổ để tạo chất hài hước "hải cẩu bé xíu vác khẩu M107 to đùng") · Thêm lực giật lùi (recoil kickback) mạnh khi bắn.',
+    promptUsed:
+      'Clean 3D-ready game weapon design concept sheet on pure white background, 2x2 grid of 4 isolated chunky stylized side-profile sniper and special Gacha weapons in Direction A low-poly matte cel-shaded style inspired by Escape from Duckov: wooden VPO-215 marksman rifle with scope, olive-green SV-98 sniper with bipod, massive boxy dark-slate and sand-tan M107 heavy anti-materiel sniper, rare white-ice-blue-yellow Frost Spectrum Blaster Gacha rifle.',
   },
 ];
 
 export const WORLD_BOARDS: ConceptBoard[] = [
   {
     id: 'world_prison',
-    code: 'MỞ ĐẦU · PROLOGUE',
-    title: 'Đột Kích Trại Giam Mafia',
-    subtitle: 'Mèo đen Blak mở khóa phòng giam, trao súng lục và cùng Hải cẩu phá vòng vây ra xe đón.',
+    code: 'MỞ ĐẦU · TOP-DOWN 65° DUCKOV (HƯỚNG A)',
+    title: 'Đột Kích Trại Giam Mafia (Góc Nhìn Từ Trên Xuống)',
+    subtitle: 'Camera chuẩn góc nhìn Duckov: phòng giam mở toang, còi đỏ hú, Hải Cẩu Hướng A & Blak phá vòng vây ra xe đón.',
     aspect: '16:9',
     targetSize: '2048 × 1152 PNG',
-    imageUrl: '/src/assets/images/scene_prison_escape_1798044734897.jpg',
+    imageUrl: worldPrisonImg,
     category: 'world',
     summary:
-      'Cảnh mở màn 30 giây đầu tiên giữ chân người chơi: đèn còi báo động đỏ nhấp nháy trên nền xi măng xám lạnh, dẫn hướng mắt tự nhiên từ buồng giam mở toang thẳng tới chiếc xe bán tải đang nổ máy ngoài cổng.',
+      'Trình bày đúng góc máy nhìn chéo gắt từ trên xuống (~65°) như game gốc Duckov: tường cắt mặt bằng rõ ràng, không che khuất tầm bắn. Từ góc nhìn này có thể thấy rõ độ hiệu quả của tạo hình Hải Cẩu Hướng A (thân trắng + tai xanh tím + đuôi phồng xanh trời + khăn cyan) bật hẳn trên sàn xi măng xám cạnh Mèo Blak.',
     pros: [
-      'Kể chuyện bằng hình ảnh không cần hộp thoại dài: nhìn thấy ngay cửa ngục mở, đồng đội Blak, lính gác Mafia vest đỏ-tím và xe tẩu thoát.',
-      'Độ tương phản ánh sáng rất tốt: Hải cẩu trắng bật rõ hoàn toàn trên hành lang xám tối.',
+      'Đọc bố cục chiến thuật trong 1 giây: bên trái là phòng giam vừa mở, giữa là hành lang đọ súng có thùng gỗ nấp, bên phải là cổng mở sẵn xe bán tải xanh đang chờ.',
+      'Chứng minh thiết kế Hải Cẩu Hướng A cực kỳ ăn hình ở góc top-down: chỉ cần nhìn từ trên xuống đã thấy ngay đuôi bông xanh trời & tai xanh tím không lẫn vào đâu được.',
     ],
     honestFlaws: [
-      'Biểu cảm Hải cẩu đang hơi cười vui — bản sản xuất cần cau mày tinh ranh đúng tinh thần "mặt ngầu việc hài".',
-      'Số phòng "CELL 3" bị AI lặp ở 2 buồng giam liền nhau (cần xoá sạch chữ trên tường trong model 3D).',
+      'Màu vest của lính gác Mafia đã chuẩn đỏ-tím, nhưng khuôn mặt lính ở ảnh bối cảnh này là bản nháp ban đầu — khi vào game sẽ thay bằng model chuẩn MF-04 Chó Săn Canh Hầm Ngục và MF-01 Chồn từ bộ bảng 5 Góc Hướng A.',
     ],
     promptUsed:
-      'Top-down angled three-quarter view gameplay concept scene of a stylized mobile action game prologue: a cheeky white low-poly seal holding a chunky pistol and a black cat ally in a yellow scarf breaking out of a mafia prison cellblock. Open iron cell door, matte grey concrete corridor, bold red alarm beacon shapes on the wall, three red-and-purple mafia animal guards startled and pushed back, wooden supply crates, and a chunky getaway truck waiting outside the open prison gate. Simple chunky low-poly toy-like 3D stylized mobile game art, flat matte colors, 2 to 3 tone cel shading, thin dark outlines, clean readable shapes at small scale, no UI buttons, no text, no health bars',
+      'Steep high-angle top-down 2.5D video game view exactly like Escape from Duckov, looking almost straight down (65 degree overhead tactical camera) into a mafia prison break scene. Matte grey concrete floor tiles, thick cutaway prison walls, open iron cell door on the left, bright red alarm beacons mounted on walls, wooden cover crates, and a chunky blue getaway pickup truck parked outside the open gate on the right. In the corridor: the chubby marshmallow-white seal hero from Direction A (clearly readable from top-down by its round white body, tiny periwinkle-blue ears, cyan bandana, and big fluffy sky-blue-tipped curled tail) shooting a chunky pistol alongside a compact black cat partner Blak in a bright yellow scarf against four crimson-red and purple mafia animal guards. Simple chunky low-poly toy-like stylized game art, flat matte colors, 2 to 3 tone cel shading, thin dark outlines, high top-down readability, strictly no UI buttons, no text, no health bars',
   },
   {
     id: 'world_base',
-    code: 'KHU CĂN CỨ · BASE HUB',
-    title: 'Căn Cứ 5 Công Trình & Rác Tài Nguyên',
-    subtitle: 'Nhà Chính (Rương AFK) · Nhà Rèn · Nhà Gacha · Arena · Nhà Xe đi màn.',
+    code: 'KHU CĂN CỨ · TOP-DOWN 65° DUCKOV (HƯỚNG A)',
+    title: 'Căn Cứ 5 Công Trình & Rác Tài Nguyên (Top-Down)',
+    subtitle: 'Nhà Chính (Rương AFK) · Nhà Rèn · Nhà Gacha · Arena · Nhà Xe bao quanh sân trung tâm.',
     aspect: '16:9',
     targetSize: '2048 × 1152 PNG',
-    imageUrl: '/src/assets/images/scene_base_hub_1798044735312.jpg',
+    imageUrl: worldBaseImg,
     category: 'world',
     summary:
-      'Mỗi công trình có 1 hình khối & 1 màu mái duy nhất để người chơi không cần đọc chữ vẫn biết đi đâu: Nhà Chính mái xanh + Rương Vàng AFK phát sáng ở cửa, Nhà Rèn mái cam + đe, Nhà Gacha hình máy cầu xoay xanh ngọc, Arena tròn giữa sân, và Nhà Xe với xe bán tải đi màn.',
+      'Bản đồ Căn Cứ góc nhìn top-down giống Duckov, bố trí vòng tròn mở để Hải Cẩu Trắng và Mèo Blak (Hướng A) tự do chạy bộ từ giữa sân tới 5 công trình: Nhà Chính mái xanh (có Rương Vàng tích lũy AFK ngay trước cửa), Nhà Rèn mái cam có đe sắt, Nhà Gacha máy cầu xoay xanh ngọc, sàn Arena tròn và Nhà Xe có xe địa hình.',
     pros: [
-      'Bố cục đường đi hình chữ thập cực thoáng, phù hợp cho nhân vật chạy bộ quanh căn cứ và bắn phá bụi cỏ, đá cuội, thùng gỗ mọc lại định kỳ.',
-      'Rương AFK đặt ngay trước Nhà Chính tạo động lực vào game mỗi ngày (Daily Check-in Hook).',
+      'Đủ chính xác 5 công trình + bãi rác tài nguyên (bụi cỏ xanh, đá cuội xám, thùng gỗ) dọc hàng rào để người chơi chạy ra bắn phá kiếm thêm vàng/kim loại/nhựa.',
+      'Mỗi công trình có 1 màu mái và 1 khối biểu tượng riêng biệt — người chơi không cần chữ hướng dẫn vẫn hiểu ngay chức năng từng nhà.',
+      'Hải Cẩu Hướng A và Mèo Blak đứng giữa sân đúng tỷ lệ thực tế trong game, cực dễ thương và sắc nét.',
     ],
     honestFlaws: [
-      'Hai nhân vật nhỏ bên trong sàn Arena đang có dáng hiệp sĩ áo giáp — bản 3D thực tế sẽ thay bằng đấu trường thú cầm súng.',
+      'Hàng rào gỗ hình tròn trông rất ấm cúng nhưng khi mở rộng thêm công trình ở các bản cập nhật sau sẽ cần thiết kế dạng đảo có cầu gỗ nối mở rộng sang trái/phải.',
     ],
     promptUsed:
-      'Top-down angled isometric stylized 3D mobile game base camp map concept showing five distinct readable chunky buildings arranged around a clean courtyard: a blue-roofed Main Headquarters with a golden treasure crate outside, an orange Forge Workshop with an anvil and metal scraps, a bright turquoise and yellow Gacha Capsule machine building, a circular stone Arena combat ring, and a Garage with an expedition off-road truck parked in front. Scattered breakable chunky green bushes, grey pebbles, and wooden crates around the yard edge. Simple chunky low-poly toy-like mobile game models, flat matte colors, 2 to 3 tone cel shading, thin dark outlines, bright saturated colors, zero UI text or icons',
+      'Steep high-angle top-down 2.5D video game map view exactly like Escape from Duckov (65 degree overhead tactical camera) showing a cozy fortified island base camp courtyard. Five distinct readable chunky buildings arranged around stone pathways: blue-roofed Main HQ with a golden AFK chest outside the door, orange Forge Workshop with anvil and metal pipes, bright turquoise-and-yellow Gacha Capsule dome machine, circular Arena combat ring, and a Garage with an expedition off-road truck parked outside. Scattered breakable chunky green bushes, grey rocks, and wooden scrap crates around the perimeter. In the center courtyard stand the small chubby white Aniimo-style seal hero from Direction A (blue-tipped ears, cyan bandana, fluffy blue-tipped tail) and compact black cat companion Blak in a yellow scarf. Simple chunky low-poly toy-like mobile game art, flat matte colors, 2 to 3 tone cel shading, thin dark outlines, strictly no UI text or buttons',
   },
   {
     id: 'world_mexico',
-    code: 'MÀN 1 · IN-GAME 9:16',
-    title: 'Khu Vực Sa Mạc Mexico (Khung Dọc)',
-    subtitle: 'Mockup góc nhìn thực tế trên điện thoại dọc: Hải cẩu & Blak càn quét băng Mafia đội nón Sombrero.',
+    code: 'MÀN 1 MEXICO · IN-GAME TOP-DOWN 9:16 (HƯỚNG A)',
+    title: 'Khu Vực Sa Mạc Mexico — Khung Dọc Mobile (Top-Down)',
+    subtitle: 'Mockup màn dọc 9:16 chuẩn góc nhìn Duckov: Hải Cẩu Hướng A & Blak bắn Mafia Sombrero giữa các phân khu.',
     aspect: '9:16',
     targetSize: '1080 × 1920 PNG',
-    imageUrl: '/src/assets/images/scene_mexico_stage1_1798044734128.jpg',
+    imageUrl: worldMexicoImg,
     category: 'world',
     summary:
-      'Kiểm chứng khả năng đọc hình thực tế ở khung dọc 9:16: nền cát vàng nhạt ấm, nhà đất nung adobe & xương rồng phân tách các phân khu rõ rệt, bãi phế liệu Kim Loại / Nhựa nằm gọn hai bên đường, và giao tranh giữa Hải cẩu Trắng + Mèo Blak vs Mafia Đỏ-Tím cực sắc nét không cần thanh máu.',
+      'Mockup màn hình chơi dọc 9:16 thực tế: góc máy nhìn chéo từ trên xuống xuyên qua các phân khu tường đất nung Adobe. Cặp đôi Hải Cẩu Hướng A (thấy cực rõ chóp tai xanh tím, khăn cổ cyan và chiếc đuôi bông chóp xanh trời) cùng Mèo Blak bắn lên băng Mafia đội nón Sombrero, hai bên có sẵn bãi phế liệu Kim Loại và thùng Nhựa xanh để phá farm tài nguyên.',
     pros: [
-      'Tỉ lệ nhân vật đúng ~1/14 chiều cao màn hình nhưng vẫn nhận diện tức thì Hải cẩu, Mèo Blak, súng, đồng xu vàng và băng Mafia Sombrero.',
-      'Bãi phế liệu Kim Loại & Nhựa thiết kế trực quan ngay trong môi trường thay vì chỉ là hộp loot nhàm chán.',
+      'Chứng minh tính khả thi 100% ở góc nhìn top-down mobile: nhân vật quay lưng bắn lên nhưng chiếc đuôi bông chóp xanh trời + khăn cyan giúp Hải Cẩu cực kỳ có cá tính và nổi bật.',
+      'Phân khu rõ ràng bằng tường đất nung có cổng hẹp — rất hợp cơ chế chia khu quái nhiều cấp độ (quái yếu khu dưới, quái mạnh khu trên).',
+      'Tài nguyên môi trường trực quan: đống sắt vụn (Kim Loại), thùng nhựa xanh (Nhựa), xu vàng văng ra khi hạ quái.',
     ],
     honestFlaws: [
-      'Một số tên Mafia có thêm thằn lằn xanh đội sombrero (rất hợp không khí Mexico, nhưng nếu muốn giữ chặt hệ động vật Chồn-Cáo-Sói cần đồng bộ lại màu áo tím-đỏ).',
+      'Quái Mafia ở ảnh mockup này màu áo hơi tươi cam — khi vào sản xuất chính thức sẽ thay toàn bộ bằng model MF-02 Cáo Sa Mạc Đỏ-Tím từ bảng 5 Góc để tương phản tối đa với cát vàng.',
     ],
     promptUsed:
-      'Vertical 9:16 mobile game in-game combat mockup shot from a high angled top-down camera looking over a sunny Mexican desert town stage. Warm sandy ground, terracotta adobe buildings, chunky green saguaro cacti, wooden crates, scrap metal and plastic resource piles scattered across sectors. In the lower center, a small chunky white seal hero in blue gear and a black cat partner Blak firing oversized guns upward against a squad of crimson-red and purple mafia desert animal bandits wearing stylized sombreros, stylized comic dust puffs and bright gold coins dropping on the ground. Simple chunky low-poly toy-like 3D mobile game aesthetic, flat matte colors, 2 to 3 tone cel shading, thin dark outlines, high readability at small scale, strictly no UI buttons, no text, no health bars',
+      'Vertical 9:16 mobile game in-game combat mockup shot from a high angled top-down camera looking over a sunny Mexican desert town stage. Warm sandy ground, terracotta adobe buildings, chunky green saguaro cacti, wooden crates, scrap metal and plastic resource piles scattered across sectors. In the lower center, the chubby marshmallow-white seal hero from Direction A (with tiny rounded periwinkle-blue ears, big fluffy sky-blue tipped curled tail, bright cyan bandana) and a black cat ally Blak in a yellow scarf firing oversized chunky guns upward against crimson-red and purple mafia desert animal bandits wearing sombreros, stylized matte comic dust puffs and gold coins dropping on the sand. Simple chunky low-poly toy-like 3D mobile game aesthetic, flat matte colors, 2 to 3 tone cel shading, thin dark outlines, high readability at small scale, strictly no UI buttons, no text, no health bars',
   },
 ];
 
 export const RETENTION_PILLARS = [
   {
     number: '01',
-    title: 'Mục tiêu vượt ải & Cấp độ vùng (Level Cap Push)',
+    title: 'Mục tiêu vượt ải & Cấp độ phân khu',
     detail:
-      'Mở màn 60 giây bằng màn vượt ngục kịch tính với Mèo Blak để chốt cảm xúc. Màn 1 Mexico chia 3 phân khu (Lv.1–2, Lv.3–4, Boss Lv.5+): khi cấp độ người chơi vượt trần vùng, quái nhỏ ngừng rơi EXP/Vàng, tạo lực đẩy tự nhiên buộc người chơi lái xe tiến sâu vào vùng mới thay vì farm lặp gây chán.',
+      'Mở màn bằng pha vượt ngục Trại Giam Mafia cùng Mèo Blak để tạo ấn tượng thị giác tức thì. Màn 1 Mexico tách thành nhiều tiểu khu bằng tường đất nung: khi cấp độ vượt trần khu cũ, quái ngừng rơi EXP/Vàng, buộc người chơi nâng súng và tiến sâu sang khu mới hoặc lái xe ở Nhà Xe sang bản đồ cao hơn.',
   },
   {
     number: '02',
-    title: 'Vòng lặp nâng cấp đa lớp (Cường hóa + Rác Căn Cứ)',
+    title: 'Vòng lặp nâng cấp & Tương tác Căn Cứ',
     detail:
-      '3 tài nguyên tách bạch công năng: Vàng (mọi hoạt động), Kim Loại & Nhựa (cường hóa súng tại Nhà Rèn), Kim Cương (Gacha súng hiếm & trợ thủ). Rác tài nguyên (đá, bụi cỏ, thùng hàng) mọc lại trong Căn Cứ giúp người chơi luôn có việc tay chân vui mắt giữa các trận.',
+      'Tài nguyên tách vai trò rõ rệt cả về màu sắc lẫn hình khối: Vàng (xu vàng sáng), Kim Loại (sắt vụn xám), Nhựa (thùng nhựa xanh ngọc) để cường hóa súng ở Nhà Rèn. Bụi cỏ, đá cuội và thùng rác mọc lại định kỳ quanh Căn Cứ giúp người chơi luôn có việc tay chân thú vị giữa các chuyến đi màn.',
   },
   {
     number: '03',
-    title: 'Giữ chân D1–D30 & Điểm nạp/quảng cáo tinh tế',
+    title: 'Giữ chân lâu dài & Điểm nạp / Xem quảng cáo tự nhiên',
     detail:
-      'Rương tích lũy EXP & Vàng AFK tại Nhà Chính kéo người chơi quay lại mỗi 4–8 tiếng (xem quảng cáo để X2 nhận thưởng AFK). Nhà Gacha có bảo hiểm quay (Pity) tạo mục tiêu tích Kim Cương; Arena hằng ngày là nơi phô diễn đội hình và tạo động lực nạp nhẹ nâng lực chiến.',
+      'Rương AFK đặt ngay trước Nhà Chính tích lũy EXP & Vàng khi tắt game — kéo người chơi quay lại đều đặn (xem quảng cáo để X2 rương AFK). Nhà Gacha (Kim Cương) là đích đến cho bộ sưu tập Súng hiếm & Trợ thủ thú bông cùng style Hướng A (Aniimo × Duckov); Arena là nơi so kè đội hình tạo động lực nâng lực chiến.',
   },
 ];
 
-export function buildArtBibleMarkdown(chosenDir: ConceptDirectionId): string {
-  const chosen = DIRECTION_BOARDS.find((b) => b.directionId === chosenDir) || DIRECTION_BOARDS[0];
-  const allBoards = [...DIRECTION_BOARDS, ...WORLD_BOARDS];
+export function buildArtBibleMarkdown(): string {
+  const allBoards: ConceptBoard[] = [
+    MASTER_DIRECTION_A_BOARD,
+    ...TURNAROUND_BOARDS,
+    ...WEAPON_BOARDS,
+    ...ENV_ASSET_BOARDS,
+    ...WORLD_BOARDS,
+  ];
 
-  return `# BÁO CÁO THIẾT KẾ ART — DỰ ÁN HẢI CẨU TRẮNG & MÈO BLAK (STYLE DUCKOV)
+  return `# HỒ SƠ THIẾT KẾ ART CHÍNH THỨC — HƯỚNG A (HẢI CẨU ANIIMO × TOP-DOWN DUCKOV)
 
-## 1. Hướng tạo hình đang chọn
-- **Lựa chọn đề xuất hiện tại:** ${chosen.title} (${chosen.code})
-- **Tóm tắt:** ${chosen.summary}
-- **Ghi chú Rig / Animation:** ${chosen.rigNote || 'Đồng bộ khung xương đơn giản.'}
+## 1. Hướng tạo hình đã chốt duy nhất: HƯỚNG A
+- **Tên hướng:** ${MASTER_DIRECTION_A_BOARD.title}
+- **Tóm tắt:** ${MASTER_DIRECTION_A_BOARD.summary}
+- **Quy chuẩn Rig / Animation:** ${MASTER_DIRECTION_A_BOARD.rigNote}
+${DIRECTION_A_SPECS.map((s) => `- **${s.label}:** ${s.value} — ${s.note}`).join('\n')}
 
-## 2. Quy chuẩn Art Style (3D Low-Poly Cel-Shaded)
+## 2. Chuyển ngữ từ Reference Aniimo sang góc nhìn Top-Down 65° giống Duckov
+${ANIMO_TRANSLATION_RULES.map((r) => `- **${r.trait}:** ${r.topDownFix}`).join('\n')}
+
+## 3. Quy chuẩn Art Style & Bảng màu Hướng A
 - **Prompt nền tảng:** \`${CORE_STYLE_PROMPT}\`
-- **Từ khóa cấm tuyệt đối:** \`${FORBIDDEN_PROMPT_TERMS.join(', ')}\`
-- **Quy tắc màu sắc (60-30-10):**
+- **Từ khóa cấm:** \`${FORBIDDEN_PROMPT_TERMS.join(', ')}\`
+- **Bảng màu cốt lõi:**
 ${COLOR_PALETTE_SPEC.map((c) => `  - **${c.role}** (${c.hex}): ${c.usage}`).join('\n')}
 
-## 3. Chi tiết 6 Concept Board & Tự Soi Lỗi Trung Thực
+## 4. Trọn bộ ${allBoards.length} Bảng Art Chính Thức (1 Lineup Hướng A · ${TURNAROUND_BOARDS.length} Bảng 5 Góc 3D · ${WEAPON_BOARDS.length} Bộ Vũ Khí Duckov · ${ENV_ASSET_BOARDS.length} Bộ Asset Môi Trường · ${WORLD_BOARDS.length} Bối Cảnh Top-Down)
 ${allBoards
   .map(
     (b, idx) => `### ${idx + 1}. ${b.title} (${b.code} · ${b.targetSize})
-- **Mô tả:** ${b.summary}
+- **Mô tả:** ${b.summary}${b.assetItems ? `\n- **Danh mục Asset / Mẫu Súng:** ${b.assetItems.join(' · ')}` : ''}${b.rigNote ? `\n- **Kỹ thuật 3D / Rig:** ${b.rigNote}` : ''}
 - **Điểm đạt:**
 ${b.pros.map((p) => `  - ${p}`).join('\n')}
-- **Điểm chưa đạt (soi lỗi trung thực):**
+- **Soi lỗi trung thực cần chỉnh khi dựng 3D:**
 ${b.honestFlaws.map((f) => `  - ${f}`).join('\n')}
 - **Prompt gốc:**
   > ${b.promptUsed}`
   )
   .join('\n\n')}
 
-## 4. Chiến lược Art phục vụ Giữ chân & Doanh thu
+## 5. Chiến lược Art phục vụ Giữ chân & Monetization
 ${RETENTION_PILLARS.map((p) => `- **${p.number}. ${p.title}:** ${p.detail}`).join('\n')}
 `;
 }

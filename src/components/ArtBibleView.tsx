@@ -1,59 +1,89 @@
 import React, { useState } from 'react';
 import {
-  Check,
   Download,
   Eye,
   FileText,
-  Gamepad2,
+  Layers,
   Maximize2,
   Smartphone,
   X,
 } from 'lucide-react';
 import {
+  ANIMO_REFERENCE_URL,
+  ANIMO_TRANSLATION_RULES,
   buildArtBibleMarkdown,
+  CharacterFaction,
   COLOR_PALETTE_SPEC,
   ConceptBoard,
-  ConceptDirectionId,
   CORE_STYLE_PROMPT,
-  DIRECTION_BOARDS,
+  DIRECTION_A_SPECS,
+  ENV_ASSET_BOARDS,
+  EnvZoneId,
   FORBIDDEN_PROMPT_TERMS,
+  MASTER_DIRECTION_A_BOARD,
   RETENTION_PILLARS,
+  TURNAROUND_BOARDS,
+  TURNAROUND_TEMPLATE_URL,
+  WEAPON_BOARDS,
+  WeaponClassId,
   WORLD_BOARDS,
 } from '../art/artData';
 
-export type ArtSection = 'overview' | 'directions' | 'worlds';
+export type ArtSection = 'weapons' | 'turnarounds' | 'assets' | 'worlds' | 'overview';
 type QaMode = 'normal' | 'scale140' | 'silhouette';
+type TurnaroundFilter = 'all' | CharacterFaction;
+type EnvFilter = 'all' | EnvZoneId;
+type WeaponFilter = 'all' | WeaponClassId;
 
 interface ArtBibleViewProps {
   activeSection: ArtSection;
-  selectedDirection: ConceptDirectionId;
   onChangeSection: (s: ArtSection) => void;
-  onSelectDirection: (d: ConceptDirectionId) => void;
-  onOpenTestbed: () => void;
 }
 
 export const ArtBibleView: React.FC<ArtBibleViewProps> = ({
   activeSection,
-  selectedDirection,
   onChangeSection,
-  onSelectDirection,
-  onOpenTestbed,
 }) => {
   const [qaModes, setQaModes] = useState<Record<string, QaMode>>({});
   const [lightboxBoard, setLightboxBoard] = useState<ConceptBoard | null>(null);
   const [expandedPromptId, setExpandedPromptId] = useState<string | null>(null);
+  const [turnaroundFilter, setTurnaroundFilter] = useState<TurnaroundFilter>('all');
+  const [envFilter, setEnvFilter] = useState<EnvFilter>('all');
+  const [weaponFilter, setWeaponFilter] = useState<WeaponFilter>('all');
+  const [showTemplateCompare, setShowTemplateCompare] = useState(false);
 
   const getQaMode = (id: string): QaMode => qaModes[id] || 'normal';
   const setQaMode = (id: string, mode: QaMode) =>
     setQaModes((prev) => ({ ...prev, [id]: mode }));
 
+  const allyCount = TURNAROUND_BOARDS.filter((b) => b.faction === 'ally').length;
+  const enemyCount = TURNAROUND_BOARDS.filter((b) => b.faction === 'enemy').length;
+  const totalBoardCount =
+    1 +
+    TURNAROUND_BOARDS.length +
+    WEAPON_BOARDS.length +
+    ENV_ASSET_BOARDS.length +
+    WORLD_BOARDS.length;
+
+  const filteredTurnarounds = TURNAROUND_BOARDS.filter((board) =>
+    turnaroundFilter === 'all' ? true : board.faction === turnaroundFilter
+  );
+
+  const filteredEnvKits = ENV_ASSET_BOARDS.filter((board) =>
+    envFilter === 'all' ? true : board.envZone === envFilter
+  );
+
+  const filteredWeapons = WEAPON_BOARDS.filter((board) =>
+    weaponFilter === 'all' ? true : board.weaponClass === weaponFilter
+  );
+
   const handleDownloadReport = () => {
-    const md = buildArtBibleMarkdown(selectedDirection);
+    const md = buildArtBibleMarkdown();
     const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'BAO_CAO_ART_HAI_CAU_DUCKOV.md';
+    a.download = 'BAO_CAO_ART_HUONG_A_HAI_CAU_DUCKOV.md';
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -66,8 +96,12 @@ export const ArtBibleView: React.FC<ArtBibleViewProps> = ({
       img.onload = () => resolve();
       img.onerror = () => reject();
     }).catch(() => {});
-    const targetW = board.aspect === '9:16' ? 1080 : 2048;
-    const targetH = board.aspect === '9:16' ? 1920 : 1152;
+
+    const targetW =
+      board.aspect === '1:1' ? 2048 : board.aspect === '9:16' ? 1080 : 2048;
+    const targetH =
+      board.aspect === '1:1' ? 2048 : board.aspect === '9:16' ? 1920 : 1152;
+
     const canvas = document.createElement('canvas');
     canvas.width = targetW;
     canvas.height = targetH;
@@ -82,28 +116,41 @@ export const ArtBibleView: React.FC<ArtBibleViewProps> = ({
     }
   };
 
-  const renderBoardCard = (board: ConceptBoard, isDirection: boolean) => {
+  const renderBoardCard = (board: ConceptBoard) => {
     const mode = getQaMode(board.id);
-    const isChosen = isDirection && board.directionId === selectedDirection;
     const isPromptOpen = expandedPromptId === board.id;
+    const isSquareSheet = board.aspect === '1:1';
+    const isVerticalWorld = board.aspect === '9:16';
+    const isWhiteCanvasSheet =
+      isSquareSheet || board.category === 'env_kit' || board.category === 'weapon';
 
     return (
       <article
         key={board.id}
-        className={`rounded-2xl overflow-hidden border transition-colors bg-[#1B2126] flex flex-col ${
-          isChosen ? 'border-sky-400 ring-1 ring-sky-400/40' : 'border-[#2D363F]'
-        }`}
+        className="rounded-2xl overflow-hidden border border-[#2A333D] bg-[#181E24] flex flex-col"
       >
         {/* Interactive QA Toolbar */}
-        <div className="px-4 py-3 border-b border-[#29323B] flex flex-wrap items-center justify-between gap-2 bg-[#161B20]">
+        <div className="px-4 py-3 border-b border-[#252E37] flex flex-wrap items-center justify-between gap-2 bg-[#14191F]">
           <div className="min-w-0">
-            <p className="text-xs font-medium text-sky-400">{board.code}</p>
+            <p
+              className={`text-xs font-medium ${
+                board.faction === 'enemy'
+                  ? 'text-rose-400'
+                  : board.envZone === 'mexico' || board.weaponClass === 'shotgun'
+                    ? 'text-amber-400'
+                    : board.envZone === 'base' || board.weaponClass === 'rifle'
+                      ? 'text-emerald-400'
+                      : 'text-sky-400'
+              }`}
+            >
+              {board.code}
+            </p>
             <h3 className="font-display text-xl font-bold text-[#F4F7FA] truncate">
               {board.title}
             </h3>
           </div>
 
-          <div className="flex items-center gap-1 p-1 rounded-lg bg-[#0F1317] border border-[#262F38]">
+          <div className="flex items-center gap-1 p-1 rounded-lg bg-[#0E1216] border border-[#242D36]">
             {(
               [
                 { id: 'normal', label: 'Chuẩn', icon: Eye },
@@ -119,8 +166,8 @@ export const ArtBibleView: React.FC<ArtBibleViewProps> = ({
                   onClick={() => setQaMode(board.id, btn.id)}
                   className={`min-h-[32px] px-2.5 rounded-md text-xs font-medium transition whitespace-nowrap ${
                     active
-                      ? 'bg-sky-500 text-[#0E1318] font-bold'
-                      : 'text-[#9BA8B4] hover:text-white'
+                      ? 'bg-sky-400 text-[#0D1115] font-bold'
+                      : 'text-[#9BA8B5] hover:text-white'
                   }`}
                 >
                   {btn.label}
@@ -133,30 +180,46 @@ export const ArtBibleView: React.FC<ArtBibleViewProps> = ({
         {/* Visual Preview Stage */}
         <div
           className={`relative w-full overflow-hidden flex items-center justify-center ${
-            mode === 'silhouette' ? 'bg-[#D3D8DC]' : 'bg-[#111519]'
-          } ${board.aspect === '9:16' ? 'min-h-[380px] sm:min-h-[460px]' : 'aspect-video'}`}
+            mode === 'silhouette'
+              ? 'bg-[#D3D8DC]'
+              : isWhiteCanvasSheet && mode === 'normal'
+                ? 'bg-white'
+                : 'bg-[#101418]'
+          } ${
+            isSquareSheet
+              ? 'aspect-square'
+              : isVerticalWorld
+                ? 'min-h-[380px] sm:min-h-[480px]'
+                : 'aspect-video'
+          }`}
         >
           {mode === 'scale140' ? (
             <div className="p-5 flex flex-col items-center justify-center gap-3 w-full">
-              <div className="w-[320px] max-w-full rounded-2xl border-2 border-[#3A4652] bg-[#1E252C] p-3 shadow-xl">
-                <p className="text-[11px] text-[#9BA8B4] text-center mb-2 font-mono-num">
-                  Mô phỏng cỡ nhân vật ~140px trên màn điện thoại
+              <div className="w-[320px] max-w-full rounded-2xl border-2 border-[#394552] bg-[#1C232A] p-3 shadow-xl">
+                <p className="text-[11px] text-[#9BA8B5] text-center mb-2 font-mono-num">
+                  Kiểm thử độ rõ ở cỡ ~140px trên màn hình điện thoại
                 </p>
-                <div className="flex items-center justify-center bg-[#2A3138] rounded-xl p-2 overflow-hidden">
+                <div
+                  className={`flex items-center justify-center rounded-xl p-2 overflow-hidden ${
+                    isWhiteCanvasSheet ? 'bg-white' : 'bg-[#262E36]'
+                  }`}
+                >
                   <img
                     src={board.imageUrl}
                     alt={`${board.title} cỡ 140px`}
                     referrerPolicy="no-referrer"
                     className={
-                      board.aspect === '9:16'
-                        ? 'h-[310px] w-auto object-contain rounded'
-                        : 'h-[155px] w-auto object-contain rounded'
+                      isVerticalWorld
+                        ? 'h-[320px] w-auto object-contain rounded'
+                        : isSquareSheet
+                          ? 'h-[210px] w-auto object-contain rounded'
+                          : 'h-[155px] w-auto object-contain rounded'
                     }
                   />
                 </div>
               </div>
-              <p className="text-xs text-[#9BA8B4] text-center max-w-md">
-                Kiểm tra đọc hình trong 1 giây: vẫn phân biệt ngay Hải cẩu trắng, Mèo Blak vàng-đen và băng Mafia đỏ-tím.
+              <p className="text-xs text-[#9BA8B5] text-center max-w-md">
+                Ở kích thước chơi thực tế (~140px), mảng màu lì + dáng khối rõ ràng giúp đọc hình tức thì không bị rối.
               </p>
             </div>
           ) : (
@@ -170,18 +233,19 @@ export const ArtBibleView: React.FC<ArtBibleViewProps> = ({
                   : undefined
               }
               className={
-                board.aspect === '9:16'
-                  ? 'max-h-[460px] w-auto object-contain mx-auto'
-                  : 'w-full h-full object-cover'
+                isWhiteCanvasSheet
+                  ? 'w-full h-full object-contain'
+                  : isVerticalWorld
+                    ? 'max-h-[480px] w-auto object-contain mx-auto'
+                    : 'w-full h-full object-cover'
               }
             />
           )}
 
-          {/* Subtle Lightbox Expand Button */}
           <button
             type="button"
             onClick={() => setLightboxBoard(board)}
-            className="absolute bottom-3 right-3 min-w-[38px] min-h-[38px] rounded-lg bg-[#0F1317]/80 hover:bg-[#0F1317] border border-white/15 text-white flex items-center justify-center"
+            className="absolute bottom-3 right-3 min-w-[38px] min-h-[38px] rounded-lg bg-[#0D1115]/85 hover:bg-[#0D1115] border border-white/15 text-white flex items-center justify-center"
             aria-label="Phóng to ảnh"
           >
             <Maximize2 className="w-4 h-4" />
@@ -191,15 +255,37 @@ export const ArtBibleView: React.FC<ArtBibleViewProps> = ({
         {/* Art Director Critique & Honest QA */}
         <div className="p-5 flex-1 flex flex-col justify-between gap-4">
           <div className="space-y-3.5">
-            <p className="text-sm text-[#D5DEE6] leading-relaxed">{board.summary}</p>
+            {board.roleTag && (
+              <p className="text-xs font-semibold text-[#9BA8B5]">
+                {board.roleTag} · {board.targetSize}
+              </p>
+            )}
+            <p className="text-sm text-[#D6DFE7] leading-relaxed">{board.summary}</p>
+
+            {board.assetItems && board.assetItems.length > 0 && (
+              <div className="p-3.5 rounded-xl bg-[#12171C] border border-[#242E38] space-y-2">
+                <p className="text-xs font-semibold text-sky-400">
+                  {board.category === 'weapon'
+                    ? `Danh sách mẫu súng Duckov (${board.assetItems.length} mẫu)`
+                    : `Danh mục Prefab 3D trong bộ (${board.assetItems.length} vật thể)`}
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-xs text-[#C6D2DC]">
+                  {board.assetItems.map((item, idx) => (
+                    <p key={idx} className="leading-relaxed">
+                      · {item}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {board.rigNote && (
-              <p className="text-xs text-sky-300/90 font-medium">
-                Ghi chú Rig 3D: {board.rigNote}
+              <p className="text-xs text-sky-300 font-medium leading-relaxed">
+                Kỹ thuật 3D & Rig: {board.rigNote}
               </p>
             )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-[#29323B] text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-[#26303A] text-xs">
               <div className="space-y-1.5">
                 <p className="font-semibold text-emerald-400">Điểm đạt chuẩn</p>
                 <ul className="space-y-1.5 text-[#C3CFD9] leading-relaxed">
@@ -219,45 +305,38 @@ export const ArtBibleView: React.FC<ArtBibleViewProps> = ({
             </div>
 
             {isPromptOpen && (
-              <div className="p-3 rounded-xl bg-[#111519] border border-[#2A333C] text-xs font-mono-num text-[#A8B6C2] leading-relaxed">
+              <div className="p-3 rounded-xl bg-[#0F1317] border border-[#27313B] text-xs font-mono-num text-[#A8B6C2] leading-relaxed">
                 {board.promptUsed}
               </div>
             )}
           </div>
 
-          <div className="pt-3 border-t border-[#29323B] flex flex-wrap items-center justify-between gap-2">
+          <div className="pt-3 border-t border-[#26303A] flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setExpandedPromptId(isPromptOpen ? null : board.id)}
-                className="min-h-[38px] px-3 rounded-lg bg-[#232B33] hover:bg-[#2C3640] text-xs font-medium text-[#D5DEE6]"
+                className="min-h-[38px] px-3 rounded-lg bg-[#222B33] hover:bg-[#2B3640] text-xs font-medium text-[#D6DFE7]"
               >
                 {isPromptOpen ? 'Ẩn Prompt' : 'Xem Prompt Gốc'}
               </button>
               <button
                 type="button"
                 onClick={() => handleDownloadBoardPng(board)}
-                className="min-h-[38px] px-3 rounded-lg bg-[#232B33] hover:bg-[#2C3640] text-xs font-medium text-[#D5DEE6] flex items-center gap-1.5"
+                className="min-h-[38px] px-3 rounded-lg bg-[#222B33] hover:bg-[#2B3640] text-xs font-medium text-[#D6DFE7] flex items-center gap-1.5"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Tải PNG ({board.targetSize.split(' ')[0]})</span>
               </button>
             </div>
 
-            {isDirection && board.directionId && (
-              <button
-                type="button"
-                onClick={() => onSelectDirection(board.directionId!)}
-                className={`min-h-[40px] px-4 rounded-lg text-xs font-bold flex items-center gap-1.5 transition whitespace-nowrap ${
-                  isChosen
-                    ? 'bg-sky-500 text-[#0E1318]'
-                    : 'bg-[#26313B] hover:bg-sky-500/20 text-sky-300 border border-sky-500/40'
-                }`}
-              >
-                {isChosen && <Check className="w-4 h-4 stroke-[3]" />}
-                <span>{isChosen ? 'Đã Chọn Hướng Này' : 'Chọn Hướng Này'}</span>
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => setLightboxBoard(board)}
+              className="min-h-[38px] px-3.5 rounded-lg bg-[#1F2A35] hover:bg-[#283644] text-xs font-semibold text-sky-300"
+            >
+              Soi Toàn Màn Hình
+            </button>
           </div>
         </div>
       </article>
@@ -265,24 +344,26 @@ export const ArtBibleView: React.FC<ArtBibleViewProps> = ({
   };
 
   return (
-    <div className="min-h-[100dvh] bg-[#101418] text-[#F4F7FA] pb-16">
+    <div className="min-h-[100dvh] bg-[#0F1317] text-[#F4F7FA] pb-16">
       {/* Strict 3-Zone Top Bar Contract */}
-      <header className="sticky top-0 z-30 h-15 bg-[#101418]/95 backdrop-blur-md border-b border-[#252E37]">
-        <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-8">
+      <header className="sticky top-0 z-30 h-15 bg-[#0F1317]/95 backdrop-blur-md border-b border-[#232C35]">
+        <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-6">
           <button
             type="button"
-            onClick={() => onChangeSection('overview')}
+            onClick={() => onChangeSection('weapons')}
             className="font-display text-2xl font-extrabold tracking-wide text-[#F4F7FA] whitespace-nowrap shrink-0"
           >
-            SEALOV STUDIO
+            SEALOV ART · HƯỚNG A
           </button>
 
-          <nav className="hidden md:flex items-center gap-7 text-sm font-medium">
+          <nav className="hidden lg:flex items-center gap-6 text-sm font-medium">
             {(
               [
-                { id: 'overview', label: 'Định Hướng Art' },
-                { id: 'directions', label: '3 Hướng Nhân Vật' },
-                { id: 'worlds', label: 'Bối Cảnh & Màn 1' },
+                { id: 'weapons', label: `Kho Súng (${WEAPON_BOARDS.length})` },
+                { id: 'turnarounds', label: `5 Góc 3D (${TURNAROUND_BOARDS.length})` },
+                { id: 'assets', label: `Môi Trường (${ENV_ASSET_BOARDS.length})` },
+                { id: 'worlds', label: 'Top-Down Duckov' },
+                { id: 'overview', label: 'Tổng Quan & Màu' },
               ] as const
             ).map((link) => {
               const active = activeSection === link.id;
@@ -294,40 +375,35 @@ export const ArtBibleView: React.FC<ArtBibleViewProps> = ({
                   className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 ${
                     active
                       ? 'text-sky-400 border-sky-400 font-semibold'
-                      : 'text-[#9EABB7] border-transparent hover:text-white'
+                      : 'text-[#9DAAB7] border-transparent hover:text-white'
                   }`}
                 >
                   {link.label}
                 </button>
               );
             })}
-            <button
-              type="button"
-              onClick={onOpenTestbed}
-              className="py-1 text-amber-400 hover:text-amber-300 border-b-2 border-transparent transition-colors whitespace-nowrap shrink-0 font-semibold"
-            >
-              Test Gameplay
-            </button>
           </nav>
 
           <button
             type="button"
-            onClick={onOpenTestbed}
-            className="min-h-[40px] px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-[#111519] font-bold text-xs sm:text-sm flex items-center gap-2 transition whitespace-nowrap shrink-0"
+            onClick={handleDownloadReport}
+            className="min-h-[40px] px-4 py-2 rounded-lg bg-sky-400 hover:bg-sky-300 text-[#0D1115] font-bold text-xs sm:text-sm flex items-center gap-2 transition whitespace-nowrap shrink-0"
           >
-            <Gamepad2 className="w-4 h-4 shrink-0" />
-            <span>Mở Web Test Gameplay</span>
+            <FileText className="w-4 h-4 shrink-0" />
+            <span>Tải Báo Cáo Hướng A</span>
           </button>
         </div>
       </header>
 
-      {/* Mobile Compact Section Tabs */}
-      <div className="md:hidden sticky top-15 z-20 bg-[#14191F]/95 backdrop-blur-md border-b border-[#252E37] px-3 py-2 flex items-center gap-1.5 overflow-x-auto">
+      {/* Mobile & Tablet Compact Section Tabs */}
+      <div className="lg:hidden sticky top-15 z-20 bg-[#13181E]/95 backdrop-blur-md border-b border-[#232C35] px-3 py-2 flex items-center gap-1.5 overflow-x-auto">
         {(
           [
-            { id: 'overview', label: 'Định Hướng' },
-            { id: 'directions', label: '3 Hướng Nhân Vật' },
-            { id: 'worlds', label: 'Bối Cảnh & Màn 1' },
+            { id: 'weapons', label: `Kho Súng (${WEAPON_BOARDS.length})` },
+            { id: 'turnarounds', label: `5 Góc 3D (${TURNAROUND_BOARDS.length})` },
+            { id: 'assets', label: `Môi Trường (${ENV_ASSET_BOARDS.length})` },
+            { id: 'worlds', label: 'Top-Down' },
+            { id: 'overview', label: 'Tổng Quan & Màu' },
           ] as const
         ).map((tab) => (
           <button
@@ -336,8 +412,8 @@ export const ArtBibleView: React.FC<ArtBibleViewProps> = ({
             onClick={() => onChangeSection(tab.id)}
             className={`min-h-[38px] px-3.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 ${
               activeSection === tab.id
-                ? 'bg-sky-500 text-[#0E1318]'
-                : 'bg-[#1D242C] text-[#A4B1BD]'
+                ? 'bg-sky-400 text-[#0D1115]'
+                : 'bg-[#1C232B] text-[#A4B1BD]'
             }`}
           >
             {tab.label}
@@ -346,109 +422,413 @@ export const ArtBibleView: React.FC<ArtBibleViewProps> = ({
       </div>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-7 sm:pt-10 space-y-12">
-        {/* === HERO OVERVIEW SECTION === */}
+        {/* === TAB 0 (DEFAULT): DUCKOV-INSPIRED WEAPON ARSENAL (DIRECTION A) === */}
+        {activeSection === 'weapons' && (
+          <section className="space-y-7">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-5 border-b border-[#202932]">
+              <div className="space-y-2 max-w-2xl">
+                <p className="text-xs font-medium text-sky-400">
+                  Kho Vũ Khí Hướng A · Tham Khảo Trực Tiếp Các Dòng Súng Kinh Điển Của Escape from Duckov
+                </p>
+                <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.06] text-[#F4F7FA]">
+                  18 Mẫu Súng Chuẩn 3D (Lục · SMG · Shotgun · Rifle · Tỉa)
+                </h1>
+                <p className="text-sm sm:text-base text-[#B6C3CE] leading-relaxed">
+                  Phủ đủ lộ trình từ khẩu <strong className="text-white">PM khởi đầu</strong> trong trại giam, cường hóa bằng Kim Loại/Nhựa tại Nhà Rèn lên <strong className="text-white">AK-103 / MP-155 ULTIMA / DT MDR-556</strong>, đến các dòng súng nguyên tố & hài hước quay tại <strong className="text-white">Nhà Gacha</strong>.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-1 p-1 rounded-xl bg-[#14191F] border border-[#26303A] overflow-x-auto max-w-full">
+                {(
+                  [
+                    { id: 'all', label: `Tất cả (${WEAPON_BOARDS.length})` },
+                    { id: 'pistol_smg', label: 'Lục & SMG' },
+                    { id: 'shotgun', label: 'Shotgun' },
+                    { id: 'rifle', label: 'Súng Trường' },
+                    { id: 'sniper_special', label: 'Bắn Tỉa & Gacha' },
+                  ] as const
+                ).map((f) => {
+                  const active = weaponFilter === f.id;
+                  return (
+                    <button
+                      key={f.id}
+                      type="button"
+                      onClick={() => setWeaponFilter(f.id)}
+                      className={`min-h-[38px] px-3.5 rounded-lg text-xs font-semibold transition whitespace-nowrap shrink-0 ${
+                        active
+                          ? 'bg-sky-400 text-[#0D1115]'
+                          : 'text-[#A4B1BD] hover:text-white'
+                      }`}
+                    >
+                      {f.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-7">
+              {filteredWeapons.map((board) => renderBoardCard(board))}
+            </div>
+          </section>
+        )}
+
+        {/* === TAB 1: ENVIRONMENT ASSET KITS (PRISON -> BASE -> MEXICO) === */}
+        {activeSection === 'assets' && (
+          <section className="space-y-7">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-5 border-b border-[#202932]">
+              <div className="space-y-2 max-w-2xl">
+                <p className="text-xs font-medium text-sky-400">
+                  Bộ Asset Môi Trường Modular Hướng A · Nhà Ngục → Cổng Ngoài · Khu Căn Cứ · Vùng 1 Mexico
+                </p>
+                <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.06] text-[#F4F7FA]">
+                  4 Bộ Asset Môi Trường & Tài Nguyên Dựng 3D
+                </h1>
+                <p className="text-sm sm:text-base text-[#B6C3CE] leading-relaxed">
+                  Tất cả vật thể được tách rời trên nền trắng chuẩn studio, giữ đồng bộ <strong className="text-white">cel-shading lì + viền tối mảnh Hướng A</strong> để lắp ghép trực tiếp bản đồ góc nhìn từ trên xuống 65° giống Duckov.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-1 p-1 rounded-xl bg-[#14191F] border border-[#26303A] overflow-x-auto max-w-full">
+                {(
+                  [
+                    { id: 'all', label: `Tất cả (${ENV_ASSET_BOARDS.length})` },
+                    { id: 'prison', label: 'Nhà Ngục → Ngoài (1)' },
+                    { id: 'base', label: 'Căn Cứ & Tài Nguyên (2)' },
+                    { id: 'mexico', label: 'Vùng 1 Mexico (1)' },
+                  ] as const
+                ).map((f) => {
+                  const active = envFilter === f.id;
+                  return (
+                    <button
+                      key={f.id}
+                      type="button"
+                      onClick={() => setEnvFilter(f.id)}
+                      className={`min-h-[38px] px-3.5 rounded-lg text-xs font-semibold transition whitespace-nowrap shrink-0 ${
+                        active
+                          ? 'bg-sky-400 text-[#0D1115]'
+                          : 'text-[#A4B1BD] hover:text-white'
+                      }`}
+                    >
+                      {f.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-7">
+              {filteredEnvKits.map((board) => renderBoardCard(board))}
+            </div>
+          </section>
+        )}
+
+        {/* === TAB 1: 5-VIEW ORTHOGRAPHIC CHARACTER SHEETS (DIRECTION A LOCKED) === */}
+        {activeSection === 'turnarounds' && (
+          <section className="space-y-7">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-5 border-b border-[#202932]">
+              <div className="space-y-2 max-w-2xl">
+                <p className="text-xs font-medium text-sky-400">
+                  Đã Chốt Duy Nhất Hướng A · Bảng Kỹ Thuật 5 Góc Dựng 3D (FRONT · BACK · SIDE · TOP · 3/4 VIEW)
+                </p>
+                <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.06] text-[#F4F7FA]">
+                  Chi Tiết {TURNAROUND_BOARDS.length} Nhân Vật Hướng A Chuẩn 5 Góc
+                </h1>
+                <p className="text-sm sm:text-base text-[#B6C3CE] leading-relaxed">
+                  Toàn bộ dự án tập trung 100% vào <strong className="text-white">Hướng A (Thú Khối Aniimo × Duckov)</strong>. Mỗi nhân vật đều được xuất đủ 5 góc chuẩn chỉnh theo bố cục mẫu, kèm góc nhìn <strong className="text-white">TOP</strong> từ trên xuống phục vụ camera game gốc Duckov.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="flex items-center gap-1 p-1 rounded-xl bg-[#14191F] border border-[#26303A]">
+                  {(
+                    [
+                      { id: 'all', label: `Tất cả (${TURNAROUND_BOARDS.length})` },
+                      { id: 'ally', label: `Phe Mình (${allyCount})` },
+                      { id: 'enemy', label: `Mafia Địch (${enemyCount})` },
+                    ] as const
+                  ).map((f) => {
+                    const active = turnaroundFilter === f.id;
+                    return (
+                      <button
+                        key={f.id}
+                        type="button"
+                        onClick={() => setTurnaroundFilter(f.id)}
+                        className={`min-h-[38px] px-3.5 rounded-lg text-xs font-semibold transition whitespace-nowrap ${
+                          active
+                            ? 'bg-sky-400 text-[#0D1115]'
+                            : 'text-[#A4B1BD] hover:text-white'
+                        }`}
+                      >
+                        {f.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setShowTemplateCompare((prev) => !prev)}
+                  className={`min-h-[46px] px-4 rounded-xl text-xs font-semibold border flex items-center gap-2 transition whitespace-nowrap ${
+                    showTemplateCompare
+                      ? 'bg-sky-500/15 border-sky-400 text-sky-300'
+                      : 'bg-[#161C22] border-[#2B3540] text-[#C5D1DC] hover:text-white'
+                  }`}
+                >
+                  <Layers className="w-4 h-4 shrink-0" />
+                  <span>{showTemplateCompare ? 'Ẩn So Sánh Bố Cục Mẫu' : 'Đối Chiếu Hình Mẫu 5 Góc'}</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Optional Side-by-Side Comparison with User's Layout Reference */}
+            {showTemplateCompare && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 p-5 rounded-2xl bg-[#14191F] border border-sky-500/40">
+                <div className="space-y-2.5">
+                  <p className="text-xs font-semibold text-[#9BA8B5]">
+                    01. Bố Cục Mẫu Bạn Gửi (5 Khung Chuẩn 3D)
+                  </p>
+                  <div className="aspect-square rounded-xl overflow-hidden bg-white border border-[#2A333D]">
+                    <img
+                      src={TURNAROUND_TEMPLATE_URL}
+                      alt="Bố cục 5 góc tham chiếu SR-19"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                </div>
+                <div className="space-y-2.5">
+                  <p className="text-xs font-semibold text-sky-400">
+                    02. Bản Áp Dụng Hướng A (SL-01 / WHITE SEAL)
+                  </p>
+                  <div className="aspect-square rounded-xl overflow-hidden bg-white border border-sky-400/60">
+                    <img
+                      src={TURNAROUND_BOARDS[0].imageUrl}
+                      alt="Bảng 5 góc Hải Cẩu Trắng Hướng A"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* 5 Turnaround Sheets Grid */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+              {filteredTurnarounds.map((board) => renderBoardCard(board))}
+            </div>
+          </section>
+        )}
+
+        {/* === TAB 2: OVERVIEW & DIRECTION A DNA === */}
         {activeSection === 'overview' && (
           <>
             <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-              <div className="lg:col-span-6 flex flex-col justify-center space-y-5">
+              <div className="lg:col-span-5 flex flex-col justify-center space-y-5">
                 <p className="text-xs font-medium text-sky-400">
-                  Hồ Sơ Art Direction · 3D Low-Poly Cel-Shaded · Hải Cẩu Trắng & Mèo Đen Blak
+                  Art Direction Bible Chính Thức · Khóa 100% Hướng A (Aniimo × Duckov)
                 </p>
                 <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.04] text-[#F4F7FA] text-balance">
-                  Concept Art & Bản Test Gameplay Thực Tế
+                  Chuẩn Tạo Hình Hướng A Cho Toàn Dự Án
                 </h1>
                 <p className="text-base text-[#C2CED8] leading-relaxed">
-                  Thiết kế trọn bộ định hướng hình ảnh theo tinh thần <strong className="text-white">Duckov × Supercent/Habby</strong>: khối trơn dễ đọc ở 140px, màu sắc tương phản mạnh giữa Hải cẩu trắng (phe mình xanh-vàng) và băng đảng Mafia đỏ-tím, kèm trang web test riêng đầy đủ mạch Trại Giam → Căn Cứ 5 công trình → Sa mạc Mexico.
+                  Đã loại bỏ các phương án phụ và khóa chặt toàn bộ dây chuyền sản xuất theo <strong className="text-white">Hướng A</strong>: giữ trọn nét bầu bĩnh đáng yêu của <strong className="text-white">Aniimo</strong> (thân bông trắng, tai chóp xanh tím, đuôi cuộn xanh trời) trên trục đứng 2 chân gọn gàng, tối ưu cho góc nhìn từ trên xuống 65° giống Duckov.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   <button
                     type="button"
-                    onClick={() => onChangeSection('directions')}
-                    className="min-h-[46px] px-5 rounded-xl bg-sky-500 hover:bg-sky-400 text-[#0E1318] font-bold text-sm transition whitespace-nowrap"
+                    onClick={() => onChangeSection('turnarounds')}
+                    className="min-h-[46px] px-5 rounded-xl bg-sky-400 hover:bg-sky-300 text-[#0D1115] font-bold text-sm transition whitespace-nowrap"
                   >
-                    So Sánh 3 Hướng Nhân Vật
+                    Xem {TURNAROUND_BOARDS.length} Bảng Chi Tiết 5 Góc
                   </button>
                   <button
                     type="button"
-                    onClick={handleDownloadReport}
-                    className="min-h-[46px] px-4 rounded-xl bg-[#1D242C] hover:bg-[#27313C] border border-[#323E4B] text-[#E8EFF5] font-medium text-sm flex items-center gap-2 transition whitespace-nowrap"
+                    onClick={() => onChangeSection('worlds')}
+                    className="min-h-[46px] px-5 rounded-xl bg-[#1C232B] hover:bg-[#252F3A] border border-[#303C49] text-[#F4F7FA] font-semibold text-sm transition whitespace-nowrap"
                   >
-                    <FileText className="w-4 h-4 text-sky-400" />
-                    <span>Tải Báo Cáo Art (.md)</span>
+                    Xem 3 Bối Cảnh Top-Down
                   </button>
                 </div>
               </div>
 
-              <div className="lg:col-span-6 rounded-2xl overflow-hidden border border-[#2D3741] bg-[#181E24] relative min-h-[280px]">
-                <img
-                  src={DIRECTION_BOARDS[0].imageUrl}
-                  alt="Concept Hải Cẩu Trắng và Mèo Đen Blak hướng A"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#0D1115]/95 via-[#0D1115]/60 to-transparent flex items-center justify-between gap-3">
-                  <div>
-                    <p className="text-xs text-sky-400 font-semibold">Đề xuất nổi bật · Hướng A</p>
-                    <p className="text-sm font-semibold text-white">
-                      Hải Cẩu Trắng + Mèo Đen Blak đối đầu Mafia Chồn, Cáo, Sói
-                    </p>
+              {/* Side-by-side Reference Aniimo -> Direction A Master Lineup */}
+              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
+                <div className="rounded-2xl overflow-hidden border border-[#2B3540] bg-[#161C22] flex flex-col">
+                  <div className="px-4 py-2.5 border-b border-[#242D36] text-xs font-semibold text-[#A4B1BD]">
+                    01. Ảnh Tham Chiếu Gốc (Aniimo)
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setLightboxBoard(DIRECTION_BOARDS[0])}
-                    className="min-h-[36px] px-3 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold text-white whitespace-nowrap"
-                  >
-                    Soi chi tiết
-                  </button>
+                  <div className="flex-1 bg-[#0E1216] min-h-[210px]">
+                    <img
+                      src={ANIMO_REFERENCE_URL}
+                      alt="Ảnh tham chiếu hải cẩu trắng Aniimo"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="p-3.5 text-xs text-[#B6C3CE] leading-relaxed">
+                    Thân tròn trắng bông · Tai tròn chóp xanh tím · Đuôi cuộn phồng chóp xanh trời · Chân ngắn dễ thương.
+                  </div>
+                </div>
+
+                <div className="rounded-2xl overflow-hidden border border-sky-500/60 bg-[#161C22] flex flex-col">
+                  <div className="px-4 py-2.5 border-b border-[#242D36] text-xs font-semibold text-sky-400">
+                    02. Bảng Chốt Hướng A Chính Thức
+                  </div>
+                  <div className="flex-1 bg-[#0E1216] min-h-[210px]">
+                    <img
+                      src={MASTER_DIRECTION_A_BOARD.imageUrl}
+                      alt="Dàn nhân vật chuẩn Hướng A Aniimo Duckov"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="p-3.5 text-xs text-[#D3DDE6] leading-relaxed">
+                    Khóa tỷ lệ 2 chân ngắn đồng bộ · Viền tối mảnh · 2–3 tông cel-shading lì · Phân biệt phe trong 0.2 giây.
+                  </div>
                 </div>
               </div>
             </section>
 
-            {/* 3 Strategic Retention & Monetization Pillars */}
-            <section className="space-y-5 pt-2 border-t border-[#222B33]">
-              <div className="max-w-2xl">
+            {/* Official Direction A Master Board with Full QA Controls */}
+            <section className="space-y-4 pt-2 border-t border-[#202932]">
+              <div>
                 <h2 className="font-display text-3xl font-bold text-[#F4F7FA]">
-                  Trả Lời Bài Toán Giữ Chân & Thiết Kế Art Thu Hút
+                  Bảng Lineup Tổng Thể — Hướng A
                 </h2>
-                <p className="text-sm text-[#9AA8B5] mt-1">
-                  Mọi quyết định tạo hình và màu sắc đều gắn trực tiếp vào 3 mục tiêu: vượt ải, nâng cấp và điểm nạp/quảng cáo tự nhiên.
+                <p className="text-sm text-[#99A7B4] mt-1">
+                  Dùng làm chuẩn so sánh tỷ lệ và màu sắc chung cho mọi nhân vật, trợ thủ Gacha và quái Mafia bổ sung về sau.
                 </p>
               </div>
+              {renderBoardCard(MASTER_DIRECTION_A_BOARD)}
+            </section>
+
+            {/* 3 Locked Direction A Technical Specs + 3 Top-Down Translation Rules */}
+            <section className="space-y-5 pt-2 border-t border-[#202932]">
+              <div>
+                <h2 className="font-display text-3xl font-bold text-[#F4F7FA]">
+                  Quy Chuẩn Kỹ Thuật Hướng A & Góc Nhìn Top-Down 65°
+                </h2>
+                <p className="text-sm text-[#99A7B4] mt-1">
+                  Camera game gốc Duckov nhìn chéo gắt từ trên xuống — mọi chi tiết Hướng A đều được tối ưu cho đỉnh đầu, lưng và đuôi.
+                </p>
+              </div>
+
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                {RETENTION_PILLARS.map((item) => (
+                {DIRECTION_A_SPECS.map((spec, i) => (
                   <div
-                    key={item.number}
-                    className="p-5 rounded-2xl bg-[#171C22] border border-[#28313A] space-y-2.5"
+                    key={i}
+                    className="p-5 rounded-2xl bg-[#161C22] border border-sky-500/30 space-y-2"
+                  >
+                    <p className="font-mono-num text-xs font-bold text-sky-400">
+                      {spec.label}
+                    </p>
+                    <h3 className="text-base font-bold text-[#F4F7FA]">{spec.value}</h3>
+                    <p className="text-sm text-[#B8C5D0] leading-relaxed">{spec.note}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                {ANIMO_TRANSLATION_RULES.map((rule, i) => (
+                  <div
+                    key={i}
+                    className="p-5 rounded-2xl bg-[#161C22] border border-[#26303A] space-y-2.5"
                   >
                     <p className="font-mono-num text-xs font-bold text-amber-400">
-                      {item.number}. Chiến lược cốt lõi
+                      0{i + 1}. Chuyển ngữ Top-Down
                     </p>
-                    <h3 className="text-base font-bold text-[#F4F7FA]">{item.title}</h3>
-                    <p className="text-sm text-[#B8C5D0] leading-relaxed">{item.detail}</p>
+                    <h3 className="text-base font-bold text-[#F4F7FA]">{rule.trait}</h3>
+                    <p className="text-sm text-[#B8C5D0] leading-relaxed">{rule.topDownFix}</p>
                   </div>
                 ))}
               </div>
             </section>
 
-            {/* Color System & Anti-AI-Slop Spec */}
-            <section className="space-y-5 pt-2 border-t border-[#222B33]">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-                <div>
-                  <h2 className="font-display text-3xl font-bold text-[#F4F7FA]">
-                    Hệ Thống Màu Sắc & Quy Chuẩn 3D Low-Poly
-                  </h2>
-                  <p className="text-sm text-[#9AA8B5] mt-1">
-                    Quy tắc phân phe trong 0.2 giây: Phe mình Xanh Dương – Trắng – Vàng · Mafia Đỏ – Tím.
-                  </p>
-                </div>
+            {/* Full Preview Strip of All Official Direction A Boards */}
+            <section className="space-y-5 pt-2 border-t border-[#202932]">
+              <div>
+                <h2 className="font-display text-3xl font-bold text-[#F4F7FA]">
+                  Trọn Bộ {totalBoardCount} Bảng Art Hướng A Đã Hoàn Thiện
+                </h2>
+                <p className="text-sm text-[#99A7B4] mt-1">
+                  Bao gồm 1 Lineup Tổng · {TURNAROUND_BOARDS.length} Bảng 5 Góc Nhân Vật · {WEAPON_BOARDS.length} Bộ Kho Súng Duckov · {ENV_ASSET_BOARDS.length} Bộ Asset Môi Trường · {WORLD_BOARDS.length} Bối Cảnh Top-Down.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {[
+                  MASTER_DIRECTION_A_BOARD,
+                  ...TURNAROUND_BOARDS,
+                  ...WEAPON_BOARDS,
+                  ...ENV_ASSET_BOARDS,
+                  ...WORLD_BOARDS,
+                ].map((b) => {
+                  const isWhiteThumb =
+                    b.aspect === '1:1' || b.category === 'env_kit' || b.category === 'weapon';
+                  return (
+                    <button
+                      key={b.id}
+                      type="button"
+                      onClick={() => setLightboxBoard(b)}
+                      className="text-left group rounded-2xl overflow-hidden border border-[#28323C] hover:border-sky-400/70 bg-[#161C22] transition flex flex-col"
+                    >
+                      <div
+                        className={`aspect-video w-full overflow-hidden flex items-center justify-center ${
+                          isWhiteThumb ? 'bg-white' : 'bg-[#0E1216]'
+                        }`}
+                      >
+                        <img
+                          src={b.imageUrl}
+                          alt={b.title}
+                          referrerPolicy="no-referrer"
+                          className={`w-full h-full group-hover:scale-[1.02] transition-transform duration-200 ${
+                            isWhiteThumb ? 'object-contain' : 'object-cover'
+                          }`}
+                        />
+                      </div>
+                      <div className="p-4 space-y-1">
+                        <p
+                          className={`text-[11px] font-semibold ${
+                            b.faction === 'enemy'
+                              ? 'text-rose-400'
+                              : b.envZone === 'mexico' || b.weaponClass === 'shotgun'
+                                ? 'text-amber-400'
+                                : b.envZone === 'base' || b.weaponClass === 'rifle'
+                                  ? 'text-emerald-400'
+                                  : 'text-sky-400'
+                          }`}
+                        >
+                          {b.code}
+                        </p>
+                        <h3 className="font-display text-lg font-bold text-white truncate">
+                          {b.title}
+                        </h3>
+                        <p className="text-xs text-[#9AA8B5] line-clamp-2">{b.subtitle}</p>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+
+            {/* Palette, Prompts & Retention Pillars */}
+            <section className="space-y-5 pt-4 border-t border-[#202932]">
+              <div>
+                <h2 className="font-display text-3xl font-bold text-[#F4F7FA]">
+                  Hệ Thống Màu Sắc & Quy Chuẩn Sản Xuất Hướng A
+                </h2>
+                <p className="text-sm text-[#99A7B4] mt-1">
+                  Quy tắc 60-30-10 cho góc nhìn Top-Down: Nền trung tính ấm (60%) · Công trình & vật cản (30%) · Nhân vật & đạn/vàng (10%).
+                </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {COLOR_PALETTE_SPEC.map((swatch) => (
                   <div
                     key={swatch.hex}
-                    className="p-4 rounded-xl bg-[#171C22] border border-[#28313A] flex items-start gap-3.5"
+                    className="p-4 rounded-xl bg-[#161C22] border border-[#26303A] flex items-start gap-3.5"
                   >
                     <div
                       style={{ backgroundColor: swatch.hex }}
@@ -464,17 +844,17 @@ export const ArtBibleView: React.FC<ArtBibleViewProps> = ({
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-2">
-                <div className="p-4 rounded-xl bg-[#171C22] border border-[#28313A] space-y-2">
+                <div className="p-4 rounded-xl bg-[#161C22] border border-[#26303A] space-y-2">
                   <h3 className="text-sm font-bold text-emerald-400">
-                    Công thức Prompt chuẩn cùng một nét tay
+                    Prompt Nền Tảng Hướng A (Dùng Chung Cho Mọi Asset Sau Này)
                   </h3>
                   <p className="font-mono-num text-xs text-[#C7D3DD] leading-relaxed">
                     {CORE_STYLE_PROMPT}
                   </p>
                 </div>
-                <div className="p-4 rounded-xl bg-[#171C22] border border-[#28313A] space-y-2">
+                <div className="p-4 rounded-xl bg-[#161C22] border border-[#26303A] space-y-2">
                   <h3 className="text-sm font-bold text-red-400">
-                    Từ khóa cấm (Chống cảm giác "nhựa AI")
+                    Danh Sách Từ Khóa Cấm (Chống Mùi "Nhựa AI")
                   </h3>
                   <p className="font-mono-num text-xs text-[#B3BFC9] leading-relaxed">
                     {FORBIDDEN_PROMPT_TERMS.join(' · ')}
@@ -483,101 +863,54 @@ export const ArtBibleView: React.FC<ArtBibleViewProps> = ({
               </div>
             </section>
 
-            {/* Quick Teaser to Directions & Worlds */}
-            <section className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2 border-t border-[#222B33]">
-              <button
-                type="button"
-                onClick={() => onChangeSection('directions')}
-                className="text-left p-6 rounded-2xl bg-[#171C22] hover:bg-[#1C232A] border border-[#2A343E] transition space-y-2"
-              >
-                <p className="text-xs font-semibold text-sky-400">01 · Character Lineup</p>
-                <h3 className="font-display text-2xl font-bold text-white">
-                  Xem 3 Hướng Tạo Hình (A · B · C) + Test 140px & Bóng Đen
-                </h3>
-                <p className="text-sm text-[#9FAEB9]">
-                  Đặt 3 hướng Hải Cẩu Trắng, Mèo Blak và Mafia Chồn/Cáo/Sói cạnh nhau để chủ dự án chốt 1 hướng.
+            <section className="space-y-5 pt-4 border-t border-[#202932]">
+              <div>
+                <h2 className="font-display text-3xl font-bold text-[#F4F7FA]">
+                  Cách Art Hỗ Trợ Giữ Chân Người Chơi & Điểm Nạp / Quảng Cáo
+                </h2>
+                <p className="text-sm text-[#99A7B4] mt-1">
+                  Tối ưu trực quan cho vòng lặp Vượt ải → Cường hóa (Kim Loại/Nhựa) → Gacha (Kim Cương) → Rương AFK.
                 </p>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onChangeSection('worlds')}
-                className="text-left p-6 rounded-2xl bg-[#171C22] hover:bg-[#1C232A] border border-[#2A343E] transition space-y-2"
-              >
-                <p className="text-xs font-semibold text-amber-400">02 · World & Stage Mockups</p>
-                <h3 className="font-display text-2xl font-bold text-white">
-                  Xem Bối Cảnh Trại Giam, Căn Cứ 5 Công Trình & Màn 1 Mexico
-                </h3>
-                <p className="text-sm text-[#9FAEB9]">
-                  Trọn bộ key art mở đầu vượt ngục, bản đồ Căn Cứ và mockup màn dọc 9:16 sa mạc Mexico.
-                </p>
-              </button>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                {RETENTION_PILLARS.map((item) => (
+                  <div
+                    key={item.number}
+                    className="p-5 rounded-2xl bg-[#161C22] border border-[#26303A] space-y-2.5"
+                  >
+                    <p className="font-mono-num text-xs font-bold text-amber-400">
+                      {item.number}. Trụ cột thiết kế
+                    </p>
+                    <h3 className="text-base font-bold text-[#F4F7FA]">{item.title}</h3>
+                    <p className="text-sm text-[#B8C5D0] leading-relaxed">{item.detail}</p>
+                  </div>
+                ))}
+              </div>
             </section>
           </>
         )}
 
-        {/* === 3 CHARACTER DIRECTIONS SECTION === */}
-        {activeSection === 'directions' && (
-          <section className="space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div>
-                <p className="text-xs font-medium text-sky-400">
-                  Bước 1 · Chọn 1 trong 3 hướng dáng nhân vật để dựng 3D
-                </p>
-                <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#F4F7FA] mt-1">
-                  3 Phương Án Tạo Hình: Hải Cẩu Trắng & Mèo Blak
-                </h1>
-                <p className="text-sm text-[#A4B1BD] mt-1 max-w-2xl">
-                  Bấm nút <strong className="text-white">140px</strong> hoặc <strong className="text-white">Bóng đen</strong> trên từng ảnh để tự kiểm khả năng nhận diện trong 1 giây trước khi chốt hướng.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={handleDownloadReport}
-                className="min-h-[42px] px-4 rounded-xl bg-[#1D242C] hover:bg-[#27313C] border border-[#323E4B] text-xs font-semibold text-[#F4F7FA] flex items-center gap-2 whitespace-nowrap shrink-0"
-              >
-                <Download className="w-4 h-4 text-sky-400" />
-                <span>Xuất Báo Cáo Chọn Hướng (.md)</span>
-              </button>
-            </div>
-
-            <div className="grid grid-cols-1 gap-7">
-              {DIRECTION_BOARDS.map((board) => renderBoardCard(board, true))}
-            </div>
-          </section>
-        )}
-
-        {/* === WORLD & IN-GAME MOCKUPS SECTION === */}
+        {/* === TAB 3: TOP-DOWN DUCKOV WORLDS (DIRECTION A) === */}
         {activeSection === 'worlds' && (
           <section className="space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div>
-                <p className="text-xs font-medium text-amber-400">
-                  Mạch Trải Nghiệm Chính · Mở Đầu → Căn Cứ → Màn 1 Mexico
-                </p>
-                <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#F4F7FA] mt-1">
-                  Bối Cảnh Cốt Truyện, Căn Cứ & In-Game 9:16
-                </h1>
-                <p className="text-sm text-[#A4B1BD] mt-1 max-w-2xl">
-                  Toàn bộ đều áp dụng chung 1 ngôn ngữ khối low-poly cel-shaded và bảng màu tách nền để nhân vật nổi bật khi chiến đấu đông quái.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={onOpenTestbed}
-                className="min-h-[44px] px-5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#111519] font-bold text-xs flex items-center gap-2 whitespace-nowrap shrink-0"
-              >
-                <Gamepad2 className="w-4 h-4" />
-                <span>Chơi Thử Mạch Game Này Ngay</span>
-              </button>
+            <div>
+              <p className="text-xs font-medium text-amber-400">
+                Góc Máy Chuẩn Duckov (Top-Down ~65°) · Áp Dụng Nhân Vật Hướng A
+              </p>
+              <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[#F4F7FA] mt-1">
+                3 Bối Cảnh & Mockup In-Game Nhìn Từ Trên Xuống
+              </h1>
+              <p className="text-sm text-[#A4B1BD] mt-1 max-w-2xl">
+                Kiểm chứng khả năng đọc hình thực tế của Hải Cẩu Trắng & Mèo Blak (Hướng A) trên từng khu vực cốt lõi: Trại Giam → Căn Cứ 5 Công Trình → Màn 1 Sa Mạc Mexico.
+              </p>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
               <div className="space-y-6">
-                {renderBoardCard(WORLD_BOARDS[0], false)}
-                {renderBoardCard(WORLD_BOARDS[1], false)}
+                {renderBoardCard(WORLD_BOARDS[0])}
+                {renderBoardCard(WORLD_BOARDS[1])}
               </div>
-              <div>{renderBoardCard(WORLD_BOARDS[2], false)}</div>
+              <div>{renderBoardCard(WORLD_BOARDS[2])}</div>
             </div>
           </section>
         )}
@@ -590,10 +923,10 @@ export const ArtBibleView: React.FC<ArtBibleViewProps> = ({
           onClick={() => setLightboxBoard(null)}
         >
           <div
-            className="max-w-5xl w-full bg-[#151A20] border border-[#2F3A45] rounded-2xl overflow-hidden shadow-2xl"
+            className="max-w-5xl w-full bg-[#14191F] border border-[#2C3743] rounded-2xl overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-5 py-3.5 border-b border-[#28313B] flex items-center justify-between gap-4">
+            <div className="px-5 py-3.5 border-b border-[#252E37] flex items-center justify-between gap-4">
               <div className="min-w-0">
                 <p className="text-xs text-sky-400 font-medium">{lightboxBoard.code}</p>
                 <h3 className="font-display text-xl font-bold text-white truncate">
@@ -604,22 +937,30 @@ export const ArtBibleView: React.FC<ArtBibleViewProps> = ({
                 <button
                   type="button"
                   onClick={() => handleDownloadBoardPng(lightboxBoard)}
-                  className="min-h-[38px] px-3.5 rounded-lg bg-sky-500 text-[#0E1318] font-bold text-xs flex items-center gap-1.5"
+                  className="min-h-[38px] px-3.5 rounded-lg bg-sky-400 text-[#0D1115] font-bold text-xs flex items-center gap-1.5"
                 >
                   <Download className="w-4 h-4" />
-                  <span>Tải PNG</span>
+                  <span>Tải PNG ({lightboxBoard.targetSize.split(' ')[0]})</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setLightboxBoard(null)}
-                  className="min-w-[38px] min-h-[38px] rounded-lg bg-[#242D36] text-white flex items-center justify-center"
+                  className="min-w-[38px] min-h-[38px] rounded-lg bg-[#232C35] text-white flex items-center justify-center"
                   aria-label="Đóng"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
             </div>
-            <div className="bg-[#0D1115] p-4 flex items-center justify-center max-h-[80dvh] overflow-auto">
+            <div
+              className={`p-4 flex items-center justify-center max-h-[80dvh] overflow-auto ${
+                lightboxBoard.aspect === '1:1' ||
+                lightboxBoard.category === 'env_kit' ||
+                lightboxBoard.category === 'weapon'
+                  ? 'bg-white'
+                  : 'bg-[#0C1014]'
+              }`}
+            >
               <img
                 src={lightboxBoard.imageUrl}
                 alt={lightboxBoard.title}
