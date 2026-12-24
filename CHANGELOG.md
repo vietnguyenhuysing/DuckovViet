@@ -4,6 +4,30 @@ Ghi nhận đầy đủ mọi đợt thiết kế Art, tài sản hình ảnh v�
 
 ---
 
+## [2026-12-24] — Bổ Sung 3 Quái Mới (`MF-08`, `MF-09`, `MF-10`), 3 Bộ Đồ Vật Môi Trường (`Mỏ Bạc · Dinh Thự · Nhà Giam`) & Bộ Bản Xoay `game/turnaround/`
+
+### Đã hoàn thiện
+- **Ưu tiên 1 — 3 Bảng 5 Góc Quái Mới (Lưu đúng tên file trong `src/assets/images/` & xuất PNG vào `game/turnaround/`):**
+  - `sheet_mafia_scorpion.jpg` (**MF-08 / SCORPION**): Bọ cạp sa mạc mập đỏ thẫm, càng lớn, ngòi độc tím & nơ cổ tím (Rừng Xương Rồng & Mỏ Bạc).
+  - `sheet_mafia_vulture.jpg` (**MF-09 / VULTURE**): Kền kền bắn tỉa đầu hói hồng, vòng lông cổ trắng, áo lông tím & súng bắn tỉa nòng dài (Làng · Mỏ Bạc · Dinh Thự).
+  - `sheet_mafia_el_toro.jpg` (**MF-10 / EL TORO**): Trùm Bò Dinh Thự vai khổng lồ, cặp sừng kem, khuyên mũi vàng, vest đỏ thẫm, xích vàng & nắm đấm tay không.
+- **Ưu tiên 2 (Đợt 1) — 3 Bộ Đồ Vật Môi Trường Tách Rời Nền Trắng (`16:9`):**
+  - `env_kit_mexico_mine.jpg` (**ENV-06A · Khu Mỏ Bạc**): 8 prefab (lưới 4×2) — cửa hầm mỏ, xe goòng đầy/lật, đường ray, khung chống treo đèn, cụm quặng tinh thể xanh, xẻng cuốc mũ, thùng thuốc nổ.
+  - `env_kit_mexico_mansion.jpg` (**ENV-06B · Dinh Thự El Toro**): 10 prefab (lưới 5×2) — tường thẳng/góc mái ngói tím, cổng vòm cờ tím, cột đá, đài phun nước 2 tầng, chậu Agave, hàng rào hoa, tượng bò vàng, cửa kho báu, thảm tím viền vàng.
+  - `env_kit_prison_interior.jpg` (**ENV-06C · Đồ Trong Nhà Giam**): 10 prefab (lưới 5×2) — giường tầng, dãy tủ sắt, cổng laser đỏ, chòi gác đèn pha, ụ bao cát, tường kẽm gai, lưới sàn, bảng nút đỏ, bàn băng sắt, xô cây lau.
+- **Bản Xoay Chuẩn Dựng `.glb` Không Vũ Khí (`game/turnaround/*.png` cho `tools/pull_art.sh`):**
+  - Xuất đủ 9 file PNG sạch tên không số ngẫu nhiên: `seal.png`, `blak.png`, `weasel.png`, `fox.png`, `wolf.png`, `weapons.png`, `vulture.png`, `scorpion.png`, `el_toro.png`.
+
+### Files đã thêm / chỉnh sửa
+- `src/assets/images/sheet_mafia_vulture.jpg`, `sheet_mafia_scorpion.jpg`, `sheet_mafia_el_toro.jpg` *(mới)*
+- `src/assets/images/env_kit_mexico_mine.jpg`, `env_kit_mexico_mansion.jpg`, `env_kit_prison_interior.jpg` *(mới)*
+- `src/assets/images/turnaround_seal.jpg`, `turnaround_blak.jpg`, `turnaround_weasel.jpg`, `turnaround_fox.jpg`, `turnaround_wolf.jpg`, `turnaround_weapons.jpg` *(mới)*
+- `game/turnaround/{seal,blak,weasel,fox,wolf,weapons,vulture,scorpion,el_toro}.png` *(mới — 9 file PNG chuẩn `pull_art.sh`)*
+- `src/art/artData.ts` *(sửa)* — Tích hợp toàn bộ 12 bảng art mới vào `TURNAROUND_BOARDS`, `ENV_ASSET_BOARDS`, `WEAPON_BOARDS`
+- `CHANGELOG.md` *(sửa)* — Ghi nhận chi tiết đợt cập nhật
+
+---
+
 ## [2026-12-23] — Thêm Kẻ Địch Heo Rừng Mặc Vest Cầm Shotgun (`MF-07 / MAFIA BOAR`)
 
 ### Đã hoàn thiện

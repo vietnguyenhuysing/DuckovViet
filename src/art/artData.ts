@@ -8,10 +8,22 @@ import sheetPrisonHoundImg from '../assets/images/sheet_prison_hound_v1_17980470
 import sheetCowboyGeckoImg from '../assets/images/sheet_cowboy_gecko_v2_1798048826240.jpg';
 import sheetMafiaRabbitImg from '../assets/images/sheet_mafia_rabbit_v2_1798049178444.jpg';
 import sheetMafiaBoarImg from '../assets/images/sheet_mafia_boar_v2_1798082053754.jpg';
+import sheetMafiaVultureImg from '../assets/images/sheet_mafia_vulture.jpg';
+import sheetMafiaScorpionImg from '../assets/images/sheet_mafia_scorpion.jpg';
+import sheetMafiaElToroImg from '../assets/images/sheet_mafia_el_toro.jpg';
+import turnaroundSealImg from '../assets/images/turnaround_seal.jpg';
+import turnaroundBlakImg from '../assets/images/turnaround_blak.jpg';
+import turnaroundWeaselImg from '../assets/images/turnaround_weasel.jpg';
+import turnaroundFoxImg from '../assets/images/turnaround_fox.jpg';
+import turnaroundWolfImg from '../assets/images/turnaround_wolf.jpg';
+import turnaroundWeaponsImg from '../assets/images/turnaround_weapons.jpg';
 import envKitPrisonImg from '../assets/images/env_kit_prison_escape_1798047272464.jpg';
+import envKitPrisonInteriorImg from '../assets/images/env_kit_prison_interior.jpg';
 import envKitBaseBuildingsImg from '../assets/images/env_kit_base_buildings_1798047274676.jpg';
 import envKitBaseResourcesImg from '../assets/images/env_kit_base_resources_1798047274823.jpg';
 import envKitMexicoImg from '../assets/images/env_kit_mexico_stage1_1798047278844.jpg';
+import envKitMexicoMineImg from '../assets/images/env_kit_mexico_mine.jpg';
+import envKitMexicoMansionImg from '../assets/images/env_kit_mexico_mansion.jpg';
 import envKitMexicoLogisticsImg from '../assets/images/env_kit_mexico_logistics_1798048814612.jpg';
 import envKitMexicoDecorImg from '../assets/images/env_kit_mexico_decor_1798048819267.jpg';
 import envKitMexicoTerrainImg from '../assets/images/env_kit_mexico_terrain_1798080404609.jpg';
@@ -237,6 +249,84 @@ export const MASTER_DIRECTION_A_BOARD: ConceptBoard = {
 };
 
 export const TURNAROUND_BOARDS: ConceptBoard[] = [
+  {
+    id: 'sheet_mf10_el_toro',
+    code: 'MF-10 / EL TORO · TRÙM DINH THỰ (BOSS)',
+    title: 'Trùm Bò El Toro — 5 Góc Dựng 3D (`sheet_mafia_el_toro`)',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Vai khổng lồ, cặp sừng kem rộng, khuyên mũi vàng, vest đỏ thẫm & xích vàng.',
+    aspect: '1:1',
+    targetSize: '1024 × 1024 PNG',
+    imageUrl: sheetMafiaElToroImg,
+    category: 'turnaround',
+    faction: 'enemy',
+    roleTag: 'Trùm Cuối Dinh Thự Mexico · Húc Sừng & Đấm Tay Không',
+    summary:
+      'Ông trùm tối cao của khu Dinh Thự Mexico — El Toro. Thiết kế bò tót lông tím đậm chuẩn Hướng A với cặp vai khổng lồ gấp đôi lính thường, đôi chân móng ngắn chắc nịch, cặp sừng màu kem vươn rộng, khuyên mũi vàng, áo vest Mafia đỏ thẫm kèm sợi dây chuyền xích vàng và đôi nắm đấm tay không khổng lồ.',
+    pros: [
+      'Đạt điểm 10/10 đồng bộ không gian 3D trên cả 5 góc FRONT · BACK · SIDE · TOP · 3/4 VIEW, hoàn toàn sạch chữ và đồng nhất tuyệt đối với gia đình MF-01 → MF-07.',
+      'Góc TOP siêu ấn tượng cho camera Duckov 65°: cặp sừng kem cong rộng + bờ vai vest đỏ khổng lồ + đuôi bò phía sau — nhìn lướt 0.1 giây là biết ngay Boss húc thẳng.',
+      'Chân đế gọn gàng, tay không vũ khí rất dễ làm animation cào đất lấy đà, lao húc sừng và dậm đất gây chấn động.',
+    ],
+    honestFlaws: [
+      'Áo vest đỏ thẫm đang gài cúc cổ chữ V khoe ngực tím và xích vàng thay vì mở toang hai vạt — thực tế lại gọn khối và dễ skinning/rigging low-poly hơn rất nhiều.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/sheet_mafia_el_toro.jpg & game/turnaround/el_toro.png · Budget ~2.600–3.000 tris · Cao gấp 2× lính thường · 4 động tác chính: cào đất, húc sừng, dậm chân, choáng ngồi bệt.',
+    promptUsed:
+      'Clean orthographic character turnaround sheet on pure white background, 1024x1024, matching the exact 5-panel layout template (top-left FRONT, top-right BACK, mid-left SIDE facing right, mid-right TOP overhead view, bottom wide 3/4 VIEW) with thin rounded crimson border frames and bold italic header "MF-10 / EL TORO". A gigantic bull mafia boss, enormous shoulders and tiny legs, wide cream horns, gold nose ring, purple fur, open dark red suit jacket with one gold chain, big bare fists, furious. Same family as MF-01 Weasel and MF-03 Wolf Boss: mafia red and purple, angry frown. Flat matte 2-3 tone cel shading, thin closed dark outline, minimal detail, no shadow on the ground.',
+  },
+  {
+    id: 'sheet_mf09_vulture',
+    code: 'MF-09 / VULTURE · XẠ THỦ BẮN TỈA (LÀNG · MỎ BẠC · DINH THỰ)',
+    title: 'Kền Kền Bắn Tỉa — 5 Góc Dựng 3D (`sheet_mafia_vulture`)',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Đầu hói hồng, cổ cong dài, cổ lông trắng xù, áo lông tím & súng bắn tỉa ống ngắm.',
+    aspect: '1:1',
+    targetSize: '1024 × 1024 PNG',
+    imageUrl: sheetMafiaVultureImg,
+    category: 'turnaround',
+    faction: 'enemy',
+    roleTag: 'Lính Bắn Tỉa Tầm Xa · Làng, Mỏ Bạc & Dinh Thự',
+    summary:
+      'Xạ thủ bắn tỉa cực khó chịu xuất hiện từ khu Làng, Mỏ Bạc đến Dinh Thự El Toro. Tạo hình kền kền sa mạc lưng gù chuẩn Hướng A với đầu hói hồng, mỏ vàng khoằm, đôi mắt nheo đa nghi, vòng lông cổ trắng xù nổi bật trên nền áo cánh lông tím đậm và đôi cánh ôm khẩu súng bắn tỉa nòng siêu dài có ống ngắm.',
+    pros: [
+      'Cả 4 góc trực diện FRONT · BACK · SIDE · 3/4 VIEW khớp chuẩn 100% hướng nòng súng (chĩa phải ở FRONT/SIDE/3/4, chĩa trái đối xứng ở BACK).',
+      'Vòng lông cổ trắng xù + đầu hồng hói + nòng súng bắn tỉa siêu dài tạo dáng bóng đen (silhouette) đọc được ngay từ xa trên góc nhìn TOP 65°.',
+      'Cực khớp dòng màu đỏ–tím gia đình Mafia nhưng vẫn có bản sắc loài chim săn mồi không thể lẫn với bất kỳ quái thú nào khác.',
+    ],
+    honestFlaws: [
+      'Ở khung TOP, nòng súng bắn tỉa đang hướng sang trái (ngược chiều nhẹ so với khung FRONT) — khi dựng 3D chỉ cần gắn mesh súng bắn tỉa vào socket cánh và xoay đúng trục ngắm là chuẩn 100%.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/sheet_mafia_vulture.jpg & game/turnaround/vulture.png · Budget ~2.000–2.400 tris · Tách rời mesh súng bắn tỉa có tia laser đỏ báo trước phát bắn.',
+    promptUsed:
+      'Clean orthographic character turnaround sheet on pure white background, 1024x1024, matching the exact 5-panel layout template (top-left FRONT, top-right BACK, mid-left SIDE facing right, mid-right TOP overhead view, bottom wide 3/4 VIEW) with thin rounded crimson border frames and bold italic header "MF-09 / VULTURE". A hunched desert vulture sniper standing on two legs, bald pink head, long bent neck, hooked yellow beak, dark purple feather coat, white fluffy collar, holding a very long scoped rifle with both wings, narrow suspicious eyes. Same family as MF-01 Weasel and MF-03 Wolf Boss: mafia red and purple, angry frown. Flat matte 2-3 tone cel shading, thin closed dark outline, minimal detail, no shadow on the ground.',
+  },
+  {
+    id: 'sheet_mf08_scorpion',
+    code: 'MF-08 / SCORPION · QUÁI BẦY ĐÀN (RỪNG XƯƠNG RỒNG · MỎ BẠC)',
+    title: 'Bọ Cạp Mafia — 5 Góc Dựng 3D (`sheet_mafia_scorpion`)',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Thân mập đỏ thẫm, hai càng quá khổ, đuôi cong ngòi độc tím & nơ cổ tím nhỏ.',
+    aspect: '1:1',
+    targetSize: '1024 × 1024 PNG',
+    imageUrl: sheetMafiaScorpionImg,
+    category: 'turnaround',
+    faction: 'enemy',
+    roleTag: 'Quái Lao Bầy Đàn Tầm Gần · Rừng Xương Rồng & Mỏ Bạc',
+    summary:
+      'Loài quái đi theo bầy chuyên áp sát cắn/chích ở khu Rừng Xương Rồng và Mỏ Bạc. Thân bọ cạp mập tròn đỏ thẫm chuẩn Hướng A, đeo chiếc nơ cổ màu tím bé xíu cực duyên ("mặt ngầu, việc hài"), cặp càng kẹp to bản hai bên và chiếc đuôi đốt cong vút trên lưng gắn ngòi độc tím sáng.',
+    pros: [
+      'Cực kỳ sạch nét và cân xứng trên cả 5 góc FRONT · BACK · SIDE · TOP · 3/4 VIEW, giữ nguyên phong cách đồ chơi mập mạp không bị ghê rợn.',
+      'Góc TOP đạt điểm tuyệt đối cho camera Duckov: hai càng lớn + ngòi độc tím nổi bật ở đuôi giúp nhận diện quái bầy đàn ngay lập tức kể cả khi đông 20 con trên màn hình.',
+      'Chiếc nơ cổ tím nhỏ là chi tiết kể chuyện cực đắt giá, nối liền DNA băng đảng Mafia từ đầu tới cuối game.',
+    ],
+    honestFlaws: [
+      'Khung SIDE đang quay mặt sang trái thay vì quay sang phải như các bảng khác — chỉ cần lật ngang (flip horizontal) khi đặt làm ảnh nền dựng 3D.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/sheet_mafia_scorpion.jpg & game/turnaround/scorpion.png · Budget ~1.400–1.800 tris (tối ưu thấp để spawn theo bầy) · 3 xương đuôi cong cho animation vẩy ngòi chích độc.',
+    promptUsed:
+      'Clean orthographic character turnaround sheet on pure white background, 1024x1024, matching the exact 5-panel layout template (top-left FRONT, top-right BACK, mid-left SIDE facing right, mid-right TOP overhead view, bottom wide 3/4 VIEW) with thin rounded crimson border frames and bold italic header "MF-08 / SCORPION". A small fat red desert scorpion with two oversized claws, a thick tail curled over its back with one big purple stinger, short legs, tiny purple bow tie. Same family as MF-01 Weasel and MF-03 Wolf Boss: mafia red and purple, angry frown. Flat matte 2-3 tone cel shading, thin closed dark outline, minimal detail, no shadow on the ground.',
+  },
   {
     id: 'sheet_mf07_mafia_boar',
     code: 'MF-07 / MAFIA BOAR · MAFIA ĐỊCH (VEST & SHOTGUN)',
@@ -469,9 +559,246 @@ export const TURNAROUND_BOARDS: ConceptBoard[] = [
     promptUsed:
       'Clean 3D-ready orthographic character turnaround sheet on pure white background matching the exact 5-panel layout template (FRONT, BACK, SIDE, TOP, 3/4 VIEW) with thin rounded dark-purple border frames and bold italic header "MF-03 / WOLF BOSS". Direction A chunky upright 2-legged low-poly cel-shaded heavy mafia wolf boss bruiser (1.5x broader shoulders than normal units): dark purple and deep crimson fur, broad bulky chest, fierce scowling expression, holding huge chunky oversized 6-barrel minigun across torso. Flat matte 2-3 tone cel shading, thin dark outline, minimal detail.',
   },
+  {
+    id: 'rig_game_seal',
+    code: 'GAME RIG · SEAL (NẰM BỤNG · 5 TƯ THẾ · `game/turnaround/seal.png`)',
+    title: 'Bản Xoay Rig-Ready Hải Cẩu Nằm Bụng + 5 Động Tác In-Game',
+    subtitle: 'Hàng 1: Trước · Bên · Sau · Nhìn thẳng trên xuống (không vũ khí) — Hàng 2: Nhích · Trượt bụng · Giơ vây ngắm · Bị đánh · Gục.',
+    aspect: '16:9',
+    targetSize: '1376 × 768 PNG',
+    imageUrl: turnaroundSealImg,
+    category: 'turnaround',
+    faction: 'ally',
+    roleTag: 'Bản Xoay Dựng Model .glb (`game/turnaround/seal.png`)',
+    summary:
+      'Bản xoay orthographic nền xám phẳng chuẩn 100% quy cách dựng model `.glb` cho repo DuckovViet: Hải Cẩu trắng nằm sấp bụng trên 2 vây trước, khăn xanh cyan duy nhất và đủ 5 tư thế động tác (idle/run/slide/aim/hit/down) trên cùng đường mặt đất.',
+    pros: [
+      'Đủ chính xác 4 góc nhìn trực giao đồng tỷ lệ ở hàng trên và đủ 5 tư thế hành động hàng dưới, cực kỳ sạch chữ và không bóng đổ nền.',
+      'Rất rõ nét đặc trưng Hải Cẩu thật (vây trước, đuôi vây chẻ đôi, ria mép, nụ cười nhếch tinh quái) và tư thế trượt bụng (`slide`) siêu biểu cảm.',
+    ],
+    honestFlaws: [
+      'Ở tư thế số 3 hàng dưới (giơ vây ngắm), AI có vẽ kèm 1 mẩu súng xám nhỏ trên vây — khi dựng model `.glb` bỏ mẩu súng đó để tay cầm trống hoàn toàn theo đúng quy cách.',
+    ],
+    rigNote:
+      'File pull_art.sh: game/turnaround/seal.png · Không vũ khí trên tay · Động tác: idle, run, slide, strike, down · Tối đa 3.000 tris.',
+    promptUsed:
+      'Character turnaround sheet of one single character on a plain flat light grey background, orthographic views with no perspective, all views the same scale and aligned on one ground line: front view, left side view, back view, and straight top-down view. White seal lying on belly with cyan bandana, plus second row 5 action poses.',
+  },
+  {
+    id: 'rig_game_blak',
+    code: 'GAME RIG · BLAK (A-POSE · 3 TƯ THẾ · `game/turnaround/blak.png`)',
+    title: 'Bản Xoay Rig-Ready Mèo Đen Blak A-Pose + 3 Động Tác',
+    subtitle: 'Hàng 1: Trước · Bên · Sau · Trên xuống (A-Pose tay trống) — Hàng 2: Chạy · Giơ hai tay ngắm trống · Ngã gục.',
+    aspect: '16:9',
+    targetSize: '1376 × 768 PNG',
+    imageUrl: turnaroundBlakImg,
+    category: 'turnaround',
+    faction: 'ally',
+    roleTag: 'Bản Xoay Dựng Model .glb (`game/turnaround/blak.png`)',
+    summary:
+      'Bản xoay orthographic A-pose sạch vũ khí dành riêng cho pipeline dựng model `.glb` của Mèo Đen Blak: chiều cao 2.5 đầu, lông đen lì, mắt vàng sắc, khăn quàng vàng duy nhất và 3 tư thế động tác chuẩn chạy/ngắm/gục.',
+    pros: [
+      'Tư thế A-pose cực chuẩn để auto-rig hoặc skin xương 3D, tay hoàn toàn trống không dính súng.',
+      'Hàng dưới có đủ 3 động tác chạy, ngắm 2 tay và ngã gục cùng tỷ lệ trên 1 đường mặt đất.',
+    ],
+    honestFlaws: [
+      'Tư thế chạy ở góc trái hàng dưới Blak đang chạy bằng 4 chân hơi chồm thấp hơn so với dáng đứng 2 chân A-pose — có thể chọn dáng chạy 2 chân như hình giữa để giữ nhất quán bộ xương.',
+    ],
+    rigNote:
+      'File pull_art.sh: game/turnaround/blak.png · A-pose không vũ khí · 1 texture 512×512 · Tối đa 3.000 tris.',
+    promptUsed:
+      'Character turnaround sheet of sleek chunky black cat Blak in neutral A-pose with yellow scarf, no weapon, 4 orthographic views + 3 side action poses on plain flat light grey background.',
+  },
+  {
+    id: 'rig_game_weasel',
+    code: 'GAME RIG · WEASEL (A-POSE + 2 MŨ RỜI · `game/turnaround/weasel.png`)',
+    title: 'Bản Xoay Rig-Ready Chồn Mafia A-Pose + Mũ Fedora & Sombrero Rời',
+    subtitle: '4 góc trực giao A-pose không vũ khí, không mũ trên đầu · Kèm 2 mũ rời đồng tỷ lệ (Fedora đỏ & Sombrero rơm).',
+    aspect: '16:9',
+    targetSize: '1376 × 768 PNG',
+    imageUrl: turnaroundWeaselImg,
+    category: 'turnaround',
+    faction: 'enemy',
+    roleTag: 'Bản Xoay Dựng Model .glb (`game/turnaround/weasel.png`)',
+    summary:
+      'Bản xoay A-pose tay trống, đầu trần cho Chồn Mafia cổ siêu dài cao 3 đầu mặc vest đỏ thẫm, kèm riêng 2 mẫu mũ tách rời (Fedora đỏ cho Nhà Giam & Sombrero rơm cho Mexico) để dùng chung 1 model nhiều màn.',
+    pros: [
+      'Tách hoàn toàn mũ và vũ khí khỏi thân nhân vật — cực kỳ tiết kiệm công dựng `.glb` khi đổi mũ theo từng màn chơi.',
+      'Đủ cả 4 góc Trước · Bên · Sau · Trên xuống sắc nét trên nền xám phẳng.',
+    ],
+    honestFlaws: [
+      'Góc nhìn từ trên xuống (góc dưới phải) bị đặt sát đường chân đế bên dưới 2 chiếc mũ thay vì thẳng hàng trên cùng — không ảnh hưởng tới việc dựng 3D.',
+    ],
+    rigNote:
+      'File pull_art.sh: game/turnaround/weasel.png · Tách riêng 2 mesh phụ kiện mũ gắn vào socket đầu (`head_hat_socket`).',
+    promptUsed:
+      'Character turnaround sheet of thin tall crimson weasel thug in A-pose wearing dark red mafia suit jacket, no weapon, no hat on head, plus red fedora and straw sombrero separately beside it.',
+  },
+  {
+    id: 'rig_game_fox',
+    code: 'GAME RIG · FOX (A-POSE + 2 MŨ RỜI · `game/turnaround/fox.png`)',
+    title: 'Bản Xoay Rig-Ready Cáo Sa Mạc A-Pose + Mũ Fedora & Sombrero Rời',
+    subtitle: '4 góc trực giao A-pose không vũ khí, tai lớn, đuôi xù & 2 mũ rời đồng tỷ lệ.',
+    aspect: '16:9',
+    targetSize: '1376 × 768 PNG',
+    imageUrl: turnaroundFoxImg,
+    category: 'turnaround',
+    faction: 'enemy',
+    roleTag: 'Bản Xoay Dựng Model .glb (`game/turnaround/fox.png`)',
+    summary:
+      'Bản xoay A-pose chuẩn dựng `.glb` cho Cáo Sa Mạc lông cam đỏ, đôi tai nhọn lớn, bàn chân tối màu và đuôi bông to, đầu trần tay trống kèm 2 mũ Fedora & Sombrero rời.',
+    pros: [
+      'Tỷ lệ 2.5 đầu cực duyên, tai lớn và đuôi xù tách khối siêu rõ ở cả 4 góc nhìn.',
+      'Đầu trần hoàn toàn giúp dev gắn mũ Fedora hay Sombrero linh hoạt theo khu vực.',
+    ],
+    honestFlaws: [
+      'Áo vest đỏ hơi tối nhẹ ở khung mặt sau — khi làm texture 512px giữ cùng tông đỏ gạch của mặt trước để đồng bộ ánh sáng.',
+    ],
+    rigNote:
+      'File pull_art.sh: game/turnaround/fox.png · A-pose không vũ khí · Dùng chung bộ mũ tách rời với Weasel/Wolf.',
+    promptUsed:
+      'Character turnaround sheet of small cunning orange-red desert fox gunner in A-pose wearing dark red mafia suit jacket, no weapon, no hat, plus separate red fedora and straw sombrero.',
+  },
+  {
+    id: 'rig_game_wolf',
+    code: 'GAME RIG · WOLF (A-POSE + 2 MŨ RỜI · `game/turnaround/wolf.png`)',
+    title: 'Bản Xoay Rig-Ready Sói Trâu A-Pose + Mũ Fedora & Sombrero Rời',
+    subtitle: 'Vai rộng gấp đôi, cao 1.5×, lông tím + đầu đỏ thẫm, vest đỏ tay trống & 2 mũ rời đồng tỷ lệ.',
+    aspect: '16:9',
+    targetSize: '1376 × 768 PNG',
+    imageUrl: turnaroundWolfImg,
+    category: 'turnaround',
+    faction: 'enemy',
+    roleTag: 'Bản Xoay Dựng Model .glb (`game/turnaround/wolf.png`)',
+    summary:
+      'Bản xoay A-pose không vũ khí cho Sói Trâu hạng nặng (vai cực rộng, nắm đấm lớn, thân tím `#7E22CE`, đầu đỏ thẫm, áo vest đỏ xắn tay) kèm 2 mũ rời đồng tỷ lệ.',
+    pros: [
+      'Cả 4 góc Trước · Bên · Sau · Trên xuống đều rõ khối cơ bắp và dáng vai vạm vỡ đặc trưng hạng nặng.',
+      'Tay trống dáng A-pose mở rộng, rất dễ gắn socket súng máy hạng nặng hoặc làm đòn đập tay.',
+    ],
+    honestFlaws: [
+      'Góc nhìn từ trên xuống (TOP) nằm ở hàng dưới bên trái (dư khoảng trắng bên phải) — không ảnh hưởng chất lượng model 3D.',
+    ],
+    rigNote:
+      'File pull_art.sh: game/turnaround/wolf.png · Scale 1.5× cao, 2× rộng · A-pose không vũ khí.',
+    promptUsed:
+      'Character turnaround sheet of huge heavy wolf bruiser with dark crimson head and purple body wearing dark red mafia suit jacket in A-pose, no weapon, no hat, plus red fedora and straw sombrero separately.',
+  },
 ];
 
 export const ENV_ASSET_BOARDS: ConceptBoard[] = [
+  {
+    id: 'env_kit_mexico_mine',
+    code: 'ENV-06A · ĐỒ KHU MỎ BẠC MEXICO (`env_kit_mexico_mine`)',
+    title: 'Bộ Đồ Vật Khu Mỏ Bạc — 8 Prefab Độc Lập (4×2)',
+    subtitle: 'Cửa hầm mỏ gỗ · Xe goòng đầy quặng bạc · Xe goòng lật rỗng · Đường ray · Khung chống treo đèn · Cụm tinh thể quặng xanh · Xẻng cuốc mũ · Thùng thuốc nổ.',
+    aspect: '16:9',
+    targetSize: '1376 × 768 PNG',
+    imageUrl: envKitMexicoMineImg,
+    category: 'env_kit',
+    envZone: 'mexico',
+    roleTag: 'Khu Mỏ Bạc (Màn 1 Mexico) · 8 Prefab Tách Rời',
+    assetItems: [
+      'Cửa hầm mỏ gỗ gắn vào vách đá nâu tím',
+      'Xe goòng sắt chở đầy quặng bạc lấp lánh',
+      'Xe goòng rỗng bị lật nghiêng (vật cản che đạn)',
+      'Đoạn đường ray sắt thẳng có tà vẹt gỗ (lặp nối dài)',
+      'Khung gỗ chống hầm có treo đèn lồng mỏ',
+      'Cụm đá nâu tím mọc tinh thể quặng xanh nhạt',
+      'Đống dụng cụ khai thác: xẻng, cuốc chim & mũ bảo hộ',
+      'Thùng thuốc nổ gỗ có cuộn dây cháy chậm trên nắp',
+    ],
+    summary:
+      'Bộ 8 đồ vật chuyên dụng cho tiểu khu **Mỏ Bạc** trong Màn 1 Mexico. Tách riêng sạch sẽ trên nền trắng tinh theo lưới 4×2 cùng một góc isometric 3/4 từ trên xuống, tông đá nâu tím – gỗ ấm – thép xám – tinh thể xanh nhạt tạo không khí hầm mỏ đặc trưng tách biệt hẳn khu phố sa mạc.',
+    pros: [
+      'Đủ 8/8 vật thể đúng mô tả, khoảng cách đều, hoàn toàn không chồng lấn, không chữ, không bóng đổ nền.',
+      'Thùng thuốc nổ có cuộn dây cháy chậm là prop tương tác bắn nổ diện rộng siêu trực quan cho gameplay.',
+      'Xe goòng đầy quặng & xe goòng lật tạo bộ cặp vật cản chiến thuật cực sinh động dọc đường ray.',
+    ],
+    honestFlaws: [
+      'Ở ô xe goòng rỗng bị lật nghiêng (hàng 1, cột 3), cạnh dưới có thừa 2 thanh sắt nhỏ thò ra — khi dựng model 3D cắt bỏ 2 thanh thừa đó là hoàn hảo.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/env_kit_mexico_mine.jpg · Đồ vật tối đa 800 tris/prop · Đường ray làm thành module snap lưới 2m.',
+    promptUsed:
+      'Environment prop sheet for a top-down mobile game, eight separate objects in a 4 by 2 grid. Objects: wooden mine entrance set into a purple-brown rock face, iron mine cart full of silver ore, the same mine cart empty and tipped over, straight piece of rail track with wooden sleepers, wooden pit prop frame with a hanging lantern, rock cluster with pale blue ore crystals growing out of it, pile of shovels pickaxes and a helmet, dynamite crate with a coil of fuse. Colors: dusty purple-brown rock, warm wood, steel grey, pale blue crystals. Isometric three-quarter view from above, same angle and scale for every object, evenly spaced, not overlapping, plain pure white background. Hand-drawn cartoon game asset style, flat matte colors, 2 to 3 tone cel shading, thin dark brown outline, chunky rounded shapes, minimal detail, no characters, no text, no labels, no numbers, no ground shadow. 16:9, 1376x768',
+  },
+  {
+    id: 'env_kit_mexico_mansion',
+    code: 'ENV-06B · ĐỒ DINH THỰ EL TORO (`env_kit_mexico_mansion`)',
+    title: 'Bộ Đồ Vật Dinh Thự Trùm El Toro — 10 Prefab Độc Lập (5×2)',
+    subtitle: 'Tường kem mái ngói tím · Góc tường · Cổng vòm cờ tím · Cột đá · Đài phun nước 2 tầng · Chậu Agave · Hàng rào hoa hồng · Tượng bò vàng · Cửa kho báu · Thảm tím viền vàng.',
+    aspect: '16:9',
+    targetSize: '1376 × 768 PNG',
+    imageUrl: envKitMexicoMansionImg,
+    category: 'env_kit',
+    envZone: 'mexico',
+    roleTag: 'Khu Dinh Thự Boss El Toro · 10 Prefab Tách Rời',
+    assetItems: [
+      'Đoạn tường trát vữa kem lợp mái ngói tím Mafia (thẳng)',
+      'Khối góc vuông 90° của tường Dinh Thự mái ngói tím',
+      'Cổng vòm rộng hai cánh treo cặp cờ rủ tím biểu tượng vàng',
+      'Cột đá vuông màu kem viền chỉ vàng',
+      'Đài phun nước tròn hai tầng chứa nước xanh mát',
+      'Chậu đá vuông trồng cây thùa Agave',
+      'Bụi hàng rào cắt tỉa vuông nở hoa hồng',
+      'Tượng Bò Tót bằng vàng ròng đặt trên bệ đá',
+      'Cửa kho báu bọc thép tím và khóa vàng cỡ lớn',
+      'Tấm thảm dài màu tím tua rua viền vàng',
+    ],
+    summary:
+      'Trọn bộ 10 đồ vật xa hoa mang đậm dấu ấn ông trùm **El Toro** cho khu vực cuối Màn 1 (Dinh Thự). Kết hợp tường vữa kem, mái ngói tím Mafia, chi tiết dát vàng (tượng bò vàng, cửa kho báu, thảm tím) và mảng xanh sân vườn (đài phun nước, chậu Agave, hàng rào hoa) tạo không khí "sào huyệt ông trùm" rõ nét ngay khi bước qua cổng.',
+    pros: [
+      'Đạt điểm 10/10 sạch lỗi trên cả 10/10 vật thể trong lưới 5×2: đồng nhất hoàn toàn góc máy, tỷ lệ, độ dày nét viền nâu đậm và bảng màu phẳng lì.',
+      'Có đủ cặp Tường thẳng + Góc tường + Cổng vòm + Cột đá để dev bao trọn khuôn viên Dinh Thự cực nhanh.',
+      'Tượng Bò Vàng và Cửa Kho Báu Tím-Vàng tạo mốc định hướng thị giác siêu mạnh dẫn lối tới phòng đấu Boss El Toro.',
+    ],
+    honestFlaws: [
+      'Không phát hiện lỗi thừa nét hay chồng lấn nào — toàn bộ 10 prefab đều có thể cắt tách đưa thẳng sang dựng 3D hoặc sprite 2.5D.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/env_kit_mexico_mansion.jpg · Budget ≤ 800 tris/prop · Thảm tím viền vàng dùng dạng decal/plane nằm phẳng trên sàn không collider.',
+    promptUsed:
+      'Environment prop sheet for a top-down mobile game, ten separate objects in a 5 by 2 grid. Objects: straight cream plaster wall with a purple tiled top, corner piece of the same wall, wide arched gate with purple banners, square cream stone column, round two-tier fountain with blue water, square planter with an agave, trimmed hedge with pink flowers, golden bull statue on a stone base, purple and gold treasure vault door, long purple carpet with gold trim. Colors: cream plaster, mafia purple, gold, garden green. Isometric three-quarter view from above, same angle and scale for every object, evenly spaced, not overlapping, plain pure white background. Hand-drawn cartoon game asset style, flat matte colors, 2 to 3 tone cel shading, thin dark brown outline, chunky rounded shapes, minimal detail, no characters, no text, no labels, no numbers, no ground shadow. 16:9, 1376x768',
+  },
+  {
+    id: 'env_kit_prison_interior',
+    code: 'ENV-06C · ĐỒ TRONG NHÀ GIAM (`env_kit_prison_interior`)',
+    title: 'Bộ Đồ Vật Nội Thất & An Ninh Nhà Giam — 10 Prefab Độc Lập (5×2)',
+    subtitle: 'Giường tầng · Tủ sắt 3 ngăn · Cổng tia laser đỏ · Chòi gác đèn pha · Ụ bao cát · Tường kẽm gai · Lưới thoát sàn · Bảng điều khiển nút đỏ · Bàn băng sắt · Xô cây lau.',
+    aspect: '16:9',
+    targetSize: '1376 × 768 PNG',
+    imageUrl: envKitPrisonInteriorImg,
+    category: 'env_kit',
+    envZone: 'prison',
+    roleTag: 'Màn Mở Đầu Vượt Ngục · 10 Prefab Nội Thất & Chướng Ngại',
+    assetItems: [
+      'Giường tầng sắt nhà giam kèm chăn sọc tù nhân',
+      'Dãy 3 tủ khóa thép xám phòng cai ngục',
+      'Cổng tia laser an ninh 2 trụ thép bắn 3 tia đỏ',
+      'Chòi gác bê tông có thang leo và đèn pha xoay',
+      'Ụ tường bao cát uốn cong làm góc nấp bắn súng',
+      'Đoạn tường bê tông rào dây thép gai cuộn phía trên',
+      'Lưới cống thoát nước gắn phẳng trên mặt sàn nhà giam',
+      'Bảng điều khiển điện tử có 1 nút nhấn ĐỎ cỡ lớn (tắt laser)',
+      'Bàn ăn kèm băng ghế sắt cố định xuống sàn',
+      'Xô nước và cây lau sàn hành lang',
+    ],
+    summary:
+      'Bộ bổ sung 10 đồ vật chi tiết cho màn mở đầu **Vượt Ngục** (bổ trợ hoàn hảo cho bộ `ENV-01`). Bảng màu bê tông & thép xám xanh lạnh tách biệt hoàn toàn hai điểm tương tác gameplay quan trọng nhất bằng màu Đỏ rực duy nhất: **Cổng tia laser đỏ** và **Nút bấm đỏ trên bảng điều khiển** để mở đường.',
+    pros: [
+      'Cặp cơ chế Cổng Laser Đỏ ↔ Bảng Điều Khiển Nút Đỏ nhìn phát hiểu ngay luật chơi không cần chữ hướng dẫn.',
+      'Đủ trọn bộ từ buồng giam (giường tầng, lưới thoát sàn, bàn ghế sắt, xô lau) tới sân ngoài (chòi gác đèn pha, ụ bao cát, tường kẽm gai).',
+      'Lưới 5×2 cực kỳ gọn gàng, sạch nền trắng, không chữ, không bóng đổ nền.',
+    ],
+    honestFlaws: [
+      'Ở ô Xô & Cây lau sàn (hàng 2, cột 5), bên trong xô có thêm 1 cán gậy gỗ phụ cắm chéo bên cạnh cán cây lau — khi dựng model 3D chỉ giữ 1 cây lau duy nhất.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/env_kit_prison_interior.jpg · Budget ≤ 800 tris/prop · Tách riêng 3 tia laser đỏ thành mesh bật/tắt bằng code khi người chơi nhấn Nút Đỏ.',
+    promptUsed:
+      'Environment prop sheet for a top-down mobile game, ten separate objects in a 5 by 2 grid. Objects: metal bunk bed with a striped blanket, row of three grey steel lockers, laser gate made of two metal posts with three red beams, concrete watchtower with a searchlight, sandbag wall, wall section with barbed wire on top, floor drain grate, control panel with one big red button, metal bench table fixed to the floor, bucket and mop. Colors: cold grey-blue concrete and steel, red accents only on the laser and the button. Isometric three-quarter view from above, same angle and scale for every object, evenly spaced, not overlapping, plain pure white background. Hand-drawn cartoon game asset style, flat matte colors, 2 to 3 tone cel shading, thin dark brown outline, chunky rounded shapes, minimal detail, no characters, no text, no labels, no numbers, no ground shadow. 16:9, 1376x768',
+  },
   {
     id: 'env_kit_mexico_tiles_roads',
     code: 'ENV-05A · BỘ Ô VUÔNG CẮT SẴN — NỀN ĐẤT · ĐƯỜNG ĐÁ · QUẢNG TRƯỜNG',
@@ -938,6 +1265,38 @@ export const ENV_ASSET_BOARDS: ConceptBoard[] = [
 ];
 
 export const WEAPON_BOARDS: ConceptBoard[] = [
+  {
+    id: 'wpn_kit_game_five_ortho',
+    code: 'WPN-00 · BỘ 5 KHẨU SÚNG CHUẨN DỰNG 3D (`game/turnaround/weapons.png`)',
+    title: '5 Khẩu Súng Cốt Lõi — Góc Ngang & Góc Từ Trên Xuống (Orthographic)',
+    subtitle: 'Súng lục Vàng-Xám · Tiểu liên SMG · Shotgun 2 nòng báng gỗ · Súng trường băng cong · Bắn tỉa ống ngắm tròn.',
+    aspect: '16:9',
+    targetSize: '1376 × 768 PNG',
+    imageUrl: turnaroundWeaponsImg,
+    category: 'weapon',
+    weaponClass: 'pistol_smg',
+    roleTag: 'Bản Xoay Dựng Model .glb (`pistol · smg · shotgun · rifle · sniper`)',
+    assetItems: [
+      'pistol — Súng lục mập quá khổ vàng lì (#FACC15) & xám đậm',
+      'smg — Tiểu liên gọn xanh-xám băng thẳng ngắn',
+      'shotgun — Shotgun 2 nòng rộng báng gỗ nâu',
+      'rifle — Súng trường xanh-xám băng đạn cong',
+      'sniper — Súng bắn tỉa nòng siêu dài kèm ống ngắm tròn lớn',
+    ],
+    summary:
+      'Bảng kỹ thuật orthographic đồng tỷ lệ cho 5 khẩu súng nền tảng của repo DuckovViet (`pistol`, `smg`, `shotgun`, `rifle`, `sniper`) trên nền xám phẳng — không tay cầm, không chữ, phân biệt dáng bóng đen rõ rệt giữa cả 5 dòng.',
+    pros: [
+      'Cả 5 khẩu có tỷ lệ kích thước tương quan rất chuẩn (từ lục ngắn → SMG → shotgun → rifle → sniper siêu dài) và màu sắc phẳng lì khớp 100% Hướng A.',
+      'Có hình chiếu nhìn thẳng từ trên xuống cho Lục, SMG và Shotgun 2 nòng (thấy rõ hai nòng song song).',
+    ],
+    honestFlaws: [
+      'AI lặp lại thêm 1 hàng góc ngang ở giữa và chỉ vẽ hình chiếu từ trên xuống cho 3 khẩu đầu (Lục, SMG, Shotgun), trong khi khẩu Sniper ở hàng dưới cùng vẫn là góc ngang — khi dựng 3D chỉ cần lấy bề dày nòng từ 3 khẩu đầu để suy ra góc nhìn trên xuống cho Rifle & Sniper.',
+    ],
+    rigNote:
+      'File pull_art.sh: game/turnaround/weapons.png · Mỗi khẩu ≤ 600–800 tris · Đặt pivot tại tay cầm (grip) để gắn trực tiếp vào socket nhân vật.',
+    promptUsed:
+      'Weapon sheet on a plain flat light grey background: five separate toy-like chunky guns (yellow pistol, blue-grey SMG, double-barrel brown-stock shotgun, blue-grey assault rifle with curved mag, long sniper rifle with round scope), side view and top-down view, orthographic, same scale, flat matte 2-3 tone cel shading.',
+  },
   {
     id: 'wpn_kit_pistols_smgs',
     code: 'WPN-01 · SÚNG LỤC & TIỂU LIÊN (PISTOL · SMG)',
