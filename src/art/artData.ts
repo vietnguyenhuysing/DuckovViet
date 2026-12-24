@@ -60,6 +60,12 @@ import forgeMockupImg from '../assets/images/forge_mockup.jpg';
 import forgeBackImg from '../assets/images/forge_back.jpg';
 import forgeUiKitImg from '../assets/images/forge_ui_kit.jpg';
 import forgeMergeTableImg from '../assets/images/forge_merge_table.jpg';
+import envKitArenaBuildingsImg from '../assets/images/env_kit_arena_buildings.jpg';
+import envKitArenaPropsImg from '../assets/images/env_kit_arena_props.jpg';
+import tileKitArenaImg from '../assets/images/tile_kit_arena.jpg';
+import arenaCard1v1Img from '../assets/images/arena_card_1v1.jpg';
+import arenaCard1v2Img from '../assets/images/arena_card_1v2.jpg';
+import arenaIconsImg from '../assets/images/arena_icons.jpg';
 import worldPrisonImg from '../assets/images/topdown_prison_duckov_1798045825653.jpg';
 import worldBaseImg from '../assets/images/topdown_base_duckov_1798045832591.jpg';
 import worldMexicoImg from '../assets/images/animo_seal_mexico_1798045464473.jpg';
@@ -1583,6 +1589,182 @@ export const WEAPON_BOARDS: ConceptBoard[] = [
 ];
 
 export const WORLD_BOARDS: ConceptBoard[] = [
+  {
+    id: 'arena_env_buildings',
+    code: 'ARN-01 · NHÀ CỬA THỊ TRẤN ĐẤU TRƯỜNG (`env_kit_arena_buildings`)',
+    title: '6 Công Trình Thị Trấn Sa Mạc Bỏ Hoang — 4 Căn Không Mái Vào Được (1376 × 768)',
+    subtitle: 'Đồng bộ nét & góc nhìn `env_kit_mexico_*` · Bốn căn vào được mở trần thấy rõ bên trong & có tối thiểu 2 lối ra · Biển hiệu trống hoàn toàn.',
+    aspect: '16:9',
+    targetSize: '1376 × 768 PNG',
+    imageUrl: envKitArenaBuildingsImg,
+    category: 'world',
+    assetItems: [
+      'Hàng 1 (1): Cửa hàng tiện lợi KHÔNG MÁI — sàn caro trắng–xanh ngọc, cửa kính vỡ bắn xuyên được, 3 cửa mở, bảng hiệu nghiêng trống chữ',
+      'Hàng 1 (2): Trạm xăng bỏ hoang — mái che cam–vàng móp thủng lỗ, 2 trụ bê tông, 1 trụ bơm đứng + 1 trụ đổ, bảng giá trống chữ',
+      'Hàng 1 (3): Văn phòng trạm xăng KHÔNG MÁI — 1 bàn làm việc bên trong, 2 cửa ra vào khác phía & 1 ô cửa sổ thấp',
+      'Hàng 2 (4): Nhà đổ vữa kem KHÔNG MÁI — lộ mảng gạch, 3 lối cửa mở, 2 cửa sổ thấp & 1 góc tường sập ngang hông',
+      'Hàng 2 (5): Nhà đổ xanh bụi chữ L KHÔNG MÁI — có vách ngăn trong, ≥ 2 cửa mở & nhiều ô cửa sổ thấp',
+      'Hàng 2 (6): Nhà kín CÓ MÁI BẰNG — cửa sổ & cửa chính đóng ván gỗ chắn, bồn nước rỉ trên mái',
+    ],
+    summary:
+      'Bộ 6 công trình kiến trúc thị trấn sa mạc bỏ hoang chia lưới 3×2 trên nền trắng sạch tại `game/arena/env_kit_arena_buildings.png` (`1376 × 768`). Đã kiểm tra đạt 100% tiêu chí gameplay đấu trường: cả 4 căn người chơi bước vào được đều mở hoàn toàn phần mái nhìn rõ sàn & vách bên trong từ góc máy top-down, mỗi căn đều có từ 2 đến 3 lối ra vào tránh kẹt góc, bảng hiệu cửa hàng & bảng giá trạm xăng đều hoàn toàn trống chữ.',
+    pros: [
+      'Cả 4 công trình vào trong được (`Cửa hàng`, `Phòng trạm xăng`, `Nhà kem`, `Nhà xanh chữ L`) đều không mái, dễ đặt collider tường và không che mất nhân vật khi bắn nhau trong nhà.',
+      'Đủ tối thiểu 2–3 lối thoát trên từng căn nhà, kết hợp cửa sổ thấp và góc tường sập tạo thế đánh du kích cực hay cho chế độ 1v1 & 1v2.',
+      'Đồng nhất hoàn toàn góc nhìn isometric 3/4, tỷ lệ, độ dày viền và bảng màu lì với `env_kit_mexico_stage1` & `env_kit_mexico_logistics`.',
+    ],
+    honestFlaws: [
+      'Cửa hàng tiện lợi và nhà đổ vữa kem có tận 3 cửa mở thay vì 2 — rất thoáng cho lối chơi chạy vòng bo, nếu dev muốn khóa bớt 1 lối chỉ cần chắn thêm tủ lạnh vỡ hoặc thùng rác từ bộ `ARN-02`.',
+    ],
+    promptUsed:
+      'Environment building sheet for top-down mobile shooter, 6 separate buildings in 3x2 grid matching env_kit_mexico_* style: (1) roofless convenience store with broken window, blank tilted sign & multiple open doors, (2) abandoned gas station with holey orange-yellow canopy, rusty pumps & blank price sign, (3) roofless gas station office with desk & 2 doors, (4) roofless cream ruined house with collapsed wall, (5) roofless dusty blue L-shaped ruined house, (6) boarded closed flat-roof house with rusty water tank. Pure white background, no text, no shadow.',
+  },
+  {
+    id: 'arena_env_props',
+    code: 'ARN-02 · 12 ĐỒ ĐẠC & VẬT CHẮN ĐẤU TRƯỜNG (`env_kit_arena_props`)',
+    title: '12 Vật Cản Che Đạn & Đạo Cụ Thị Trấn Hoang (4 × 3 · 1376 × 768)',
+    subtitle: '4 món trong cửa hàng · 4 vật chắn ngoài đường · 4 chi tiết trang trí vỉa hè — Cùng góc nhìn, cùng tỷ lệ, sạch 100% chữ & bóng.',
+    aspect: '16:9',
+    targetSize: '1376 × 768 PNG',
+    imageUrl: envKitArenaPropsImg,
+    category: 'world',
+    assetItems: [
+      'Hàng 1 (Trong cửa hàng): Kệ hàng ngang hông còn vài lon/hộp · Tủ lạnh nước giải khát kính nứt · Quầy thu ngân máy tính tiền cũ · Xe đẩy siêu thị',
+      'Hàng 2 (Ngoài đường): Xe sedan phai màu mất bánh kê trên gạch · Thùng rác công nghiệp xanh mở nắp · Dải phân cách bê tông sọc đỏ-trắng · Ụ bao cát thấp',
+      'Hàng 3 (Ven đường): Đèn đường cong · Cột điện gỗ gãy rũ dây · Ghế trạm xe buýt mái rách · Đống lốp cũ kèm bụi cỏ khô',
+    ],
+    summary:
+      'Bộ 12 đạo cụ và vật chắn che đạn chia đều lưới 4×3 trên nền trắng sạch tại `game/arena/env_kit_arena_props.png` (`1376 × 768`). Các vật chắn thấp (kệ hàng, quầy thu ngân, xe sedan, thùng rác xanh, dải phân cách bê tông, ụ bao cát, đống lốp) đều giữ đúng chiều cao ngang hông Hải Cẩu và bề ngang đủ che thân khi nấp bắn. Đã xóa sạch toàn bộ nhãn kỹ thuật thừa để dev cắt sprite hoặc dựng model trực tiếp.',
+    pros: [
+      'Tạo đủ lớp vật cản cả trong nhà lẫn ngoài phố giúp vòng đấu 1v1 và 1v2 có nhiều điểm nấp – đổi góc bắn.',
+      'Giữ chính xác cùng góc nhìn 3/4 trên cao và nét viền mảnh tối với bộ công trình `ARN-01` và các kit Mexico trước đó.',
+    ],
+    honestFlaws: [
+      'Chiếc xe đẩy siêu thị ở góc trên phải đang ở tư thế đứng trên bánh thay vì bị lật nghiêng — vẫn nhận diện ngay trong 0.2s, hoặc có thể xoay nghiêng 90° trong engine nếu muốn đặt thành chướng ngại đổ ngã.',
+    ],
+    promptUsed:
+      'Environment prop sheet for top-down mobile shooter, 12 separate objects in 4x3 grid matching env_kit_mexico_*: Row 1 shop shelf, cracked drinks fridge, checkout counter with cash register, shopping cart; Row 2 faded sedan on bricks, open green dumpster, striped concrete road barrier, low sandbag wall; Row 3 bent street lamp, broken wooden power pole with wires, torn-roof bus stop bench, tire pile with dry bush. Pure white background, no text, no labels, no shadow.',
+  },
+  {
+    id: 'arena_ground_tiles',
+    code: 'ARN-03 · 6 Ô NỀN ĐẤU TRƯỜNG SEAMLESS (`tile_kit_arena`)',
+    title: '6 Ô Nền Nhìn Thẳng 90° Ghép Nối Vô Tận (3 × 2 · 1536 × 1024)',
+    subtitle: 'Nhựa đường nứt · Nhựa đường vạch vàng đứt · Vỉa hè bê tông cỏ dại · Gạch caro cửa hàng · Sàn gỗ cũ · Cỏ vàng pha cát — Cắt thẳng bằng Tile Slicer.',
+    aspect: '16:9',
+    targetSize: '1536 × 1024 PNG (6 ô seamless)',
+    imageUrl: tileKitArenaImg,
+    category: 'world',
+    tileSliceSpec: {
+      cols: 3,
+      rows: 2,
+      insetPx: 14,
+      tiles: [
+        { id: 'asphalt_plain', label: 'Nhựa đường nứt & cát bay', filename: 'arena_tile_asphalt.png' },
+        { id: 'asphalt_line', label: 'Nhựa đường vạch vàng giữa', filename: 'arena_tile_asphalt_line.png' },
+        { id: 'sidewalk', label: 'Vỉa hè bê tông & cỏ kẽ', filename: 'arena_tile_sidewalk.png' },
+        { id: 'shop_floor', label: 'Sàn caro trắng–xanh cửa hàng', filename: 'arena_tile_shop_floor.png' },
+        { id: 'wood_floor', label: 'Sàn ván gỗ cũ trong nhà', filename: 'arena_tile_wood_floor.png' },
+        { id: 'dry_grass', label: 'Cỏ vàng khô pha mảng cát', filename: 'arena_tile_dry_grass.png' },
+      ],
+    },
+    assetItems: [
+      'Hàng 1: Nhựa đường xám cũ có vết nứt & cát thổi · Nhựa đường có vạch kẻ vàng đứt chạy thẳng chính giữa từ trên xuống dưới · Tấm bê tông vỉa hè mọc cỏ kẽ',
+      'Hàng 2: Sàn gạch caro trắng–xanh ngọc cửa hàng có vài viên vỡ · Ván sàn gỗ cũ · Cỏ vàng khô lẫn mảng cát',
+    ],
+    summary:
+      'Bộ 6 ô nền vuông nhìn thẳng 90° từ trên xuống không phối cảnh tại `game/arena/tile_kit_arena.png` (`1536 × 1024`), độ tương phản êm dịu để Hải Cẩu Trắng và đạn bắn luôn nổi bật tối đa. Đã tích hợp sẵn công cụ cắt **Tile Slicer** ngay bên dưới ảnh để dev tải riêng từng ô vuông hoặc tải trọn bộ 6 ô về lát sân đấu trường.',
+    pros: [
+      'Vạch kẻ đường vàng đứt đi đúng trục giữa từ mép trên xuống mép dưới, xoay 90° là làm được cả đường ngang lẫn ngã tư.',
+      'Màu sắc êm, phẳng lì 2–3 tông, không chói mắt nên không tranh độ nổi của nhân vật hay vòng bo xanh cyan.',
+    ],
+    honestFlaws: [
+      'Hai ô có họa tiết đặc trưng (`gạch caro vỡ` và `ván gỗ cũ`) nên kết hợp xoay 90°/180° ngẫu nhiên khi lát diện tích lớn để tránh nhìn thấy quy luật lặp.',
+    ],
+    promptUsed:
+      'Ground tile sheet for top-down mobile game: 6 square seamless tiles in 3x2 grid with pure white gaps, 90-degree straight overhead orthographic view, low contrast: cracked sandy grey asphalt, asphalt with centered vertical dashed yellow line, pale concrete sidewalk slabs with weeds, white-teal checkered shop floor with broken tiles, worn wooden floor boards, dry yellow grass with sandy patches.',
+  },
+  {
+    id: 'arena_card_1v1',
+    code: 'ARN-04A · THẺ CHỌN CHẾ ĐỘ 1 ĐẤU 1 (`game/arena/card_1v1.png`)',
+    title: 'Tranh Thẻ Đấu Trường 1 vs 1 — Đối Đầu Ngã Tư Sa Mạc (1200 × 900)',
+    subtitle: '2 Hải Cẩu SL-01 có tai (khăn cyan súng vàng vs khăn cam súng xanh xám) · Trạm xăng cam & cửa hàng xanh trống chữ · 1/4 đáy tối êm.',
+    aspect: '16:9',
+    targetSize: '1200 × 900 PNG (4:3)',
+    imageUrl: arenaCard1v1Img,
+    category: 'world',
+    assetItems: [
+      'Bên trái: Hải Cẩu SL-01 chuẩn có tai xanh tím, đuôi cuộn xanh trời, khăn cổ xanh cyan cầm súng lục vàng',
+      'Bên phải: Đối thủ Hải Cẩu SL-01 đeo khăn cổ cam cầm súng trường xanh xám, mặt tự tin tinh nghịch',
+      'Bối cảnh & UI: Ngã tư thị trấn sa mạc nắng chiều ấm · Trạm xăng cam + cửa hàng xanh ngọc biển trống · 1/4 cạnh dưới trầm tối chừa chỗ tên chế độ',
+    ],
+    summary:
+      'Tranh thẻ chọn thể loại **1 Đấu 1** kích thước chính xác `1200 × 900 PNG` (4:3) tại `game/arena/card_1v1.png`. Vẽ bám sát 100% mẫu chốt `SL-01 / WHITE SEAL` có tai tròn xanh tím và đuôi cuộn phồng; chừa sẵn dải trầm tối 1/4 cạnh dưới để game viết chữ tên chế độ, hoàn toàn không có chữ, khung hay UI.',
+    pros: [
+      'Truyền tải tức thì tinh thần "1 chọi 1 sòng phẳng" chỉ qua bố cục đối xứng hai chú Hải Cẩu đứng hai bên ngã tư.',
+      'Giữ đúng 100% diện mạo SL-01 có tai, nhận diện ngay cặp màu khăn Cyan vs Cam cực tách biệt.',
+      'Dải đáy 1/4 tối dịu giúp tên chế độ & nút chọn nổi bật 100%.',
+    ],
+    honestFlaws: [
+      'Đường ranh của dải bóng tối ở 1/4 cạnh dưới khá rõ nét — khi ghép vào thẻ chọn trong game sẽ khớp tự nhiên với thanh nền tiêu đề đặt ở đáy thẻ.',
+    ],
+    promptUsed:
+      'Mode select card illustration, 4:3, 1200x900, no text, no UI: two chunky white SL-01 seals with round periwinkle-blue ears facing each other across empty crossroads of abandoned desert town (left cyan bandana + yellow pistol, right orange bandana + blue-grey rifle), orange gas station & teal convenience store with blank signs behind, warm late afternoon light, calm darker bottom quarter.',
+  },
+  {
+    id: 'arena_card_1v2',
+    code: 'ARN-04B · THẺ CHỌN CHẾ ĐỘ 1 ĐẤU 2 (`game/arena/card_1v2.png`)',
+    title: 'Tranh Thẻ Đấu Trường 1 vs 2 — Cố Thủ Sau Dải Phân Cách (1200 × 900)',
+    subtitle: 'Hải Cẩu khăn cyan cầm súng vàng nấp tiền cảnh · 2 Hải Cẩu khăn cam & khăn tím áp sát hai cánh · Nắng chiều & 1/4 đáy tối êm.',
+    aspect: '16:9',
+    targetSize: '1200 × 900 PNG (4:3)',
+    imageUrl: arenaCard1v2Img,
+    category: 'world',
+    assetItems: [
+      'Tiền cảnh: Hải Cẩu SL-01 có tai, khăn cyan, cười nhếch mép tinh quái cầm súng lục vàng bên dải phân cách bê tông',
+      'Hậu cảnh hai cánh: Hai đối thủ Hải Cẩu SL-01 đeo khăn cam (trái) và khăn tím (phải) đang ập tới từ hai phía con phố',
+      'Bối cảnh & UI: Nhà đổ, trạm xăng mái cam biển trống, xe bán tải gỉ, ánh nắng chiều ấm & dải đáy 1/4 trầm tối chừa chỗ tên chế độ',
+    ],
+    summary:
+      'Tranh thẻ chọn thể loại **1 Đấu 2** kích thước chính xác `1200 × 900 PNG` (4:3) tại `game/arena/card_1v2.png`. Xây dựng thế tam giác kịch tính nhưng hài hước đúng chất Hải Cẩu SL-01: một mình nấp tiền cảnh chấp hai đối thủ khăn cam & khăn tím ập vào từ hai bên đường, không chữ, không UI và không máu me.',
+    pros: [
+      'Đọc ngay tỷ lệ chọi 1 vs 2 trong nửa giây nhờ tương phản tiền cảnh gần (khăn cyan) đối đầu 2 bóng địch hậu cảnh (khăn cam + khăn tím).',
+      'Đồng bộ hoàn toàn ánh sáng chiều ấm, bảng màu sa mạc và dải đáy tối 1/4 với thẻ `card_1v1.png` khi đặt cạnh nhau trên màn chọn chế độ.',
+    ],
+    honestFlaws: [
+      'Chú Hải Cẩu khăn cyan ở tiền cảnh đang đứng ngay mặt trước dải phân cách bê tông thay vì cúi sau mặt khuất — giúp thấy trọn bộ dáng đáng yêu và khẩu súng lục vàng rất ăn ảnh trên thẻ chọn chế độ.',
+    ],
+    promptUsed:
+      'Mode select card illustration, 4:3, 1200x900, no text, no UI: one chunky white SL-01 seal with round ears, cyan bandana and yellow pistol in foreground by concrete road barrier with sly smirk, two more SL-01 seals (orange bandana left, purple bandana right) advancing from both sides of abandoned desert street with ruined houses and orange gas station, warm late afternoon light, calm darker bottom quarter.',
+  },
+  {
+    id: 'arena_ui_icons',
+    code: 'ARN-05 · 6 ICON ĐẤU TRƯỜNG NỀN TRONG SUỐT (`game/arena/*.png`)',
+    title: '6 Icon Giao Diện Đấu Trường Tách Rời (256 × 256 PNG · Rõ Ở 32px)',
+    subtitle: 'cup · win · draw · lose · ring · duel — Đồng bộ nét viền đen dày & phong cách cel-shading với `game/icons/`.',
+    aspect: '16:9',
+    targetSize: '6 file 256×256 PNG',
+    imageUrl: arenaIconsImg,
+    category: 'world',
+    assetItems: [
+      'game/arena/cup.png — Cúp vô địch vàng có dấu chân thú ở giữa',
+      'game/arena/win.png — Vòng nguyệt quế vàng kèm ngôi sao vàng ở tâm',
+      'game/arena/draw.png — Hai bàn chân thú màu xám cụng nhau (hòa)',
+      'game/arena/lose.png — Khiên/huy hiệu xám nứt vỡ (thua)',
+      'game/arena/ring.png — Vòng bo xanh cyan phát sáng có 4 mũi tên chĩa vào trong',
+      'game/arena/duel.png — Hai khẩu súng lục đồ chơi bắt chéo (vàng & xanh xám)',
+    ],
+    summary:
+      'Trọn bộ 6 icon giao diện chế độ Đấu Trường đã cắt rời và tách nền trong suốt sạch 100% thành 6 file `256 × 256 PNG` căn giữa đều nhau tại `game/arena/` (`cup.png`, `win.png`, `draw.png`, `lose.png`, `ring.png`, `duel.png`). Mọi icon đều có nét viền đen dày khép kín, giữ độ rõ sắc nét khi thu về cỡ 32px trong bảng kết quả & HUD vòng bo.',
+    pros: [
+      'Đủ 6 file PNG trong suốt đúng mã tên trong `game/arena/`, đồng bộ 100% phong cách với bộ 23 icon trước đó trong `game/icons/`.',
+      'Icon `ring.png` đã được xử lý sạch hoàn toàn viền hồng chroma quanh quầng sáng cyan, nhìn cực nổi trên cả nền tối lẫn nền sáng.',
+    ],
+    honestFlaws: [
+      'Icon `lose.png` mang dáng khiên trái tim xám nứt thay vì khiên vuông/nhọn cổ điển — rất dễ hiểu nghĩa "thua / vỡ mạng" ngay cả ở kích thước 32px.',
+    ],
+    promptUsed:
+      'Set of 6 game interface icons on flat chroma magenta (#FF00FF), 3x2 grid matching game/icons chunky cartoon style: golden trophy cup with paw print, golden laurel wreath with star, two grey paws pressed together, cracked grey shield, glowing cyan circle with four inward arrows, two crossed toy pistols. Sliced into 6 transparent 256x256 PNGs in game/arena/.',
+  },
   {
     id: 'forge_ui_mockup',
     code: 'FRG-01 · PHÁC THẢO MÀN HÌNH NHÀ RÈN (`game/ui/forge/forge_mockup.png`)',

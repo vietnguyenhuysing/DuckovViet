@@ -4,6 +4,24 @@ Ghi nhận đầy đủ mọi đợt thiết kế Art, tài sản hình ảnh v�
 
 ---
 
+## [2026-12-24] — Hoàn Thiện Trọn Bộ Hình Ảnh Màn Đấu Trường (`game/arena/`)
+
+### Đã hoàn thiện
+- **Công trình thị trấn đấu trường (`game/arena/env_kit_arena_buildings.png` — `1376 × 768` & `src/assets/images/env_kit_arena_buildings.jpg`):** 6 công trình lưới 3×2 đồng bộ góc nhìn & nét viền `env_kit_mexico_*`. Cả 4 căn vào được (`Cửa hàng tiện lợi`, `Phòng trạm xăng`, `Nhà đổ vữa kem`, `Nhà đổ xanh bụi chữ L`) đều **không mái**, thấy rõ bên trong từ trên xuống và có từ 2–3 lối mở; bảng hiệu cửa hàng & bảng giá trạm xăng hoàn toàn trống chữ.
+- **Đồ đạc & vật chắn che đạn (`game/arena/env_kit_arena_props.png` — `1376 × 768` & `src/assets/images/env_kit_arena_props.jpg`):** 12 đạo cụ lưới 4×3 (kệ hàng, tủ lạnh nứt, quầy thu ngân, xe đẩy, sedan kê gạch, thùng rác xanh mở nắp, dải phân cách bê tông, ụ bao cát, đèn đường cong, cột điện gãy, ghế trạm xe buýt, đống lốp + bụi cỏ), đã làm sạch hoàn toàn chữ & nhãn trên nền trắng.
+- **6 ô nền seamless nhìn thẳng 90° (`game/arena/tile_kit_arena.png` — `1536 × 1024` & `src/assets/images/tile_kit_arena.jpg`):** Nhựa đường nứt, nhựa đường vạch vàng giữa, vỉa hè bê tông cỏ dại, gạch caro cửa hàng vỡ, ván gỗ cũ, cỏ vàng pha cát — kèm cấu hình **Tile Slicer** để dev cắt trực tiếp từng ô.
+- **Hai tranh thẻ chọn thể loại (`game/arena/card_1v1.png`, `game/arena/card_1v2.png` — `1200 × 900 PNG` 4:3):** Vẽ đúng chuẩn `SL-01 / WHITE SEAL` có tai tròn xanh tím & đuôi cuộn phồng; dải 1/4 đáy trầm tối chừa chỗ tên chế độ, không chữ và không khung UI.
+- **6 icon đấu trường tách nền trong suốt (`game/arena/*.png` — `256 × 256 PNG`):** `cup.png`, `win.png`, `draw.png`, `lose.png`, `ring.png`, `duel.png` đồng bộ nét viền dày với `game/icons/`, rõ nét ở cỡ `32px`.
+
+### Files đã thêm / chỉnh sửa
+- `game/arena/env_kit_arena_buildings.png` (`1376×768`), `game/arena/env_kit_arena_props.png` (`1376×768`), `game/arena/tile_kit_arena.png` (`1536×1024`) *(mới)*
+- `game/arena/card_1v1.png` (`1200×900`), `game/arena/card_1v2.png` (`1200×900`) *(mới)*
+- `game/arena/{cup,win,draw,lose,ring,duel}.png` *(mới — 6 file PNG `256×256` nền trong suốt)*
+- `src/assets/images/{env_kit_arena_buildings,env_kit_arena_props,tile_kit_arena,arena_card_1v1,arena_card_1v2,arena_icons}.jpg` *(mới)*
+- `src/art/artData.ts`, `CHANGELOG.md` *(sửa)*
+
+---
+
 ## [2026-12-24] — Thiết Kế Lại Trọn Bộ Giao Diện Màn Hình Nhà Rèn (`game/ui/forge/`)
 
 ### Đã hoàn thiện
