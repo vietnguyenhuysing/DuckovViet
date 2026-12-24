@@ -2,13 +2,17 @@ import dirAMasterImg from '../assets/images/animo_seal_dir_a_1798045462911.jpg';
 import sheetWhiteSealImg from '../assets/images/sheet_white_seal_1798046465507.jpg';
 import sheetCatBlakImg from '../assets/images/sheet_cat_blak_1798046467200.jpg';
 import sheetMafiaWeaselImg from '../assets/images/sheet_mafia_weasel_1798046474198.jpg';
-import sheetMafiaFoxImg from '../assets/images/sheet_mafia_fox_1798046483204.jpg';
+import sheetMafiaFoxImg from '../assets/images/sheet_mafia_fox_rifle_v1_1798049180886.jpg';
 import sheetMafiaWolfImg from '../assets/images/sheet_mafia_wolf_1798046474213.jpg';
 import sheetPrisonHoundImg from '../assets/images/sheet_prison_hound_v1_1798047060951.jpg';
+import sheetCowboyGeckoImg from '../assets/images/sheet_cowboy_gecko_v2_1798048826240.jpg';
+import sheetMafiaRabbitImg from '../assets/images/sheet_mafia_rabbit_v2_1798049178444.jpg';
 import envKitPrisonImg from '../assets/images/env_kit_prison_escape_1798047272464.jpg';
 import envKitBaseBuildingsImg from '../assets/images/env_kit_base_buildings_1798047274676.jpg';
 import envKitBaseResourcesImg from '../assets/images/env_kit_base_resources_1798047274823.jpg';
 import envKitMexicoImg from '../assets/images/env_kit_mexico_stage1_1798047278844.jpg';
+import envKitMexicoLogisticsImg from '../assets/images/env_kit_mexico_logistics_1798048814612.jpg';
+import envKitMexicoDecorImg from '../assets/images/env_kit_mexico_decor_1798048819267.jpg';
 import wpnPistolsSmgsImg from '../assets/images/wpn_kit_pistols_smgs_1798047680600.jpg';
 import wpnShotgunsImg from '../assets/images/wpn_kit_shotguns_1798047662187.jpg';
 import wpnRiflesImg from '../assets/images/wpn_kit_rifles_1798047663578.jpg';
@@ -164,6 +168,84 @@ export const MASTER_DIRECTION_A_BOARD: ConceptBoard = {
 
 export const TURNAROUND_BOARDS: ConceptBoard[] = [
   {
+    id: 'sheet_mf06_bandit_rabbit',
+    code: 'MF-06 / BANDIT RABBIT · MAFIA ĐỊCH (SÚNG NGẮN)',
+    title: 'Thỏ Băng Đảng Cầm Súng Ngắn — 5 Góc Dựng 3D',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Đôi tai thỏ lệch 1 bên, khăn cổ tím & súng ngắn quá khổ tay phải.',
+    aspect: '1:1',
+    targetSize: '2048 × 2048 PNG',
+    imageUrl: sheetMafiaRabbitImg,
+    category: 'turnaround',
+    faction: 'enemy',
+    roleTag: 'Lính Súng Ngắn Cơ Động · Bắn Tỉa Tầm Gần',
+    summary:
+      'Lính súng ngắn cơ động mới gia nhập đội hình phe Mafia. Thiết kế chú thỏ lông đỏ thẫm chuẩn Hướng A với đôi tai dài bất đối xứng (một tai dựng thẳng, một tai gập chóp cực lém lỉnh), khuôn mặt cau có nghiêm túc, đuôi bông tròn màu kem, khăn cổ tím và tay phải cầm khẩu súng ngắn quá khổ.',
+    pros: [
+      'Đã tự loại bản thử v1 (mất súng ở góc SIDE và bị lặp 2 súng ở góc TOP) để chọn bản v2 chuẩn 100% đúng 1 khẩu súng ngắn bên tay phải trên cả 5 góc FRONT, BACK, SIDE, TOP, 3/4 VIEW.',
+      'Đôi tai thỏ dài lệch 1 bên kết hợp đuôi bông tròn tạo dáng bóng đen (silhouette) đọc được ngay từ góc nhìn TOP 65° — không bao giờ nhầm với Chồn, Chó Săn hay Cáo.',
+      'Hoàn thiện đủ 5 vai trò chiến đấu cho phe Mafia: Cận chiến (Chồn, Chó Săn) → Súng ngắn (Thỏ) → Súng trường (Cáo) → Song súng (Tắc Kè) → Hạng nặng (Sói Boss).',
+    ],
+    honestFlaws: [
+      'Dây buộc trán màu tím xuất hiện ở 4 góc trực diện (FRONT, BACK, SIDE, TOP) nhưng bị khuyết ở khung 3/4 VIEW — khi dựng 3D chốt giữ 1 món duy nhất là khăn cổ tím (bỏ dây trán) để đạt độ tối giản tối đa ở cỡ 140px, hoặc thêm dây trán đồng bộ cả model.',
+    ],
+    rigNote:
+      'Budget đề xuất: ~1.700–2.100 tris · Dùng chung rig 2 chân Hướng A · Thêm 2 xương mềm cho chóp tai dài nhún nhịp theo bước chạy nhảy nhanh.',
+    promptUsed:
+      'Clean 3D-ready orthographic character turnaround sheet on pure white background matching the exact 5-panel layout template (FRONT, BACK, SIDE, TOP, 3/4 VIEW) with thin rounded crimson-red border frames and bold italic header "MF-06 / BANDIT RABBIT". Direction A chunky upright 2-legged low-poly cel-shaded Mafia Bandit Rabbit pistol grunt: matte crimson-red fur, peach belly, two tall chunky rabbit ears (one straight, one kinked at the tip), angry furrowed brows, round fluffy tail, dark-purple bandit neck scarf, holding ONE oversized dark-grey and purple handgun pistol consistently in right paw across all 5 views.',
+  },
+  {
+    id: 'sheet_mf02_desert_fox',
+    code: 'MF-02 / DESERT FOX · ĐÃ CẬP NHẬT SÚNG TRƯỜNG (MÀN 1 MEXICO)',
+    title: 'Cáo Sa Mạc Mafia Cầm Súng Trường — 5 Góc Dựng 3D',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Nón Sombrero vàng-tím, áo gi-lê xương rồng & súng trường AK-47.',
+    aspect: '1:1',
+    targetSize: '2048 × 2048 PNG',
+    imageUrl: sheetMafiaFoxImg,
+    category: 'turnaround',
+    faction: 'enemy',
+    roleTag: 'Xạ Thủ Súng Trường Vùng 1 Mexico · Tầm Trung – Xa',
+    summary:
+      'Bản cập nhật chuẩn vũ khí cho xạ thủ chủ lực Vùng 1 Mexico: giữ nguyên 100% tạo hình Cáo Sa Mạc được yêu thích (nón Sombrero vàng-tím chọc 2 tai cáo, áo gi-lê tím có logo xương rồng sau lưng, đuôi xù chóp tím) và thay hoàn toàn khẩu minigun cũ bằng khẩu súng trường AK-47 báng gỗ băng đạn cong đồng bộ với kho súng Duckov.',
+    pros: [
+      'Khắc phục triệt để điểm trùng vũ khí với Sói Boss (MF-03): giờ Cáo cầm súng trường 1 nòng dài rõ ràng, tách biệt hoàn toàn với khẩu 6 nòng của Sói Boss.',
+      'Hướng nòng súng trường chuẩn xác 100% không gian 3D: chỉa sang phải ở FRONT / SIDE / 3/4 VIEW và chỉa sang trái tương ứng ở BACK, kéo dài rõ rệt ở khung TOP.',
+      'Giữ trọn 100% chi tiết thương hiệu: 2 tai cáo xuyên vành nón Sombrero và hình xương rồng vàng mặt lưng áo gi-lê.',
+    ],
+    honestFlaws: [
+      'Ở khung TOP, vị trí súng trường đang nằm chếch phía cạnh dưới vành nón thay vì chĩa thẳng hướng chạy — khi gắn vũ khí vào xương tay 3D chỉ cần xoay đúng trục ngắm là hoàn hảo.',
+    ],
+    rigNote:
+      'Budget đề xuất: ~2.000–2.400 tris · Dùng chung mesh súng trường AK-47 từ bộ WPN-03 · Tách rời mesh nón Sombrero để dễ tái sử dụng cho biến thể lính cấp cao.',
+    promptUsed:
+      'Clean 3D-ready orthographic character turnaround sheet on pure white background matching the exact 5-panel layout template (FRONT, BACK, SIDE, TOP, 3/4 VIEW) with thin rounded crimson-red border frames and bold italic header "MF-02 / DESERT FOX". Exact Direction A crimson-red Mexican Desert Fox wearing yellow-and-purple sombrero with fox ears poking through, purple vest with small yellow cactus icon on back, bushy purple-tipped tail, updated to hold ONE single-barrel chunky stylized AK-47 assault rifle with wooden stock and curved magazine consistently across all 5 views.',
+  },
+  {
+    id: 'sheet_mf05_cowboy_gecko',
+    code: 'MF-05 / COWBOY GECKO · PHẢN DIỆN MAFIA (VÙNG 1 MEXICO)',
+    title: 'Tắc Kè Cao Bồi Cầm 2 Súng — 5 Góc Dựng 3D',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Mũ cao bồi tím ngôi sao vàng, áo choàng poncho & song lục ổ quay.',
+    aspect: '1:1',
+    targetSize: '2048 × 2048 PNG',
+    imageUrl: sheetCowboyGeckoImg,
+    category: 'turnaround',
+    faction: 'enemy',
+    roleTag: 'Xạ Thủ Phản Diện Vùng 1 Mexico · Song Súng Bắn Liên Thanh',
+    summary:
+      'Phản diện tay súng cừ khôi của băng Mafia khu vực Mexico. Tạo hình tắc kè đỏ thẫm chuẩn Hướng A đứng 2 chân lùn cực lém lỉnh mà mặt cau có cực ngầu, đội mũ cao bồi tím rộng vành gắn ngôi sao vàng, khoác áo poncho tím viền vàng, đuôi xoắn dày và hai tay cầm song song 2 khẩu súng lục ổ quay quá khổ.',
+    pros: [
+      'Đã tự lọc bỏ bản thử v1 (lỗi 4 súng ở góc TOP) và chọn bản v2 chuẩn 100% đúng 2 khẩu súng lục ổ quay đồng bộ trên cả 5 góc FRONT, BACK, SIDE, TOP, 3/4 VIEW.',
+      'Dáng bóng đen (silhouette) từ góc nhìn TOP 65° cực ăn tiền: vành mũ cao bồi tím to tròn + chóp mõm tắc kè + đuôi cuộn đỏ + 2 nòng súng đối xứng hai bên.',
+      'Màu đỏ thẫm – tím đậm giữ đúng quy tắc phe địch Mafia, tách biệt hoàn toàn khỏi Hải Cẩu Trắng (trắng/cyan) và Mèo Blak (đen/vàng).',
+    ],
+    honestFlaws: [
+      'Ở khung TOP, 2 khẩu súng lục đang hướng xuôi nhẹ về phía sau lưng trong khi mõm tắc kè hướng lên trên — khi rigging 3D xoay khớp cổ tay cho cả 2 nòng súng chĩa thẳng lên phía trước theo hướng nhắm.',
+    ],
+    rigNote:
+      'Budget đề xuất: ~2.000–2.400 tris · Dùng chung khung xương 2 chân Hướng A · Thêm 2 socket vũ khí đối xứng (`left_hand_socket`, `right_hand_socket`) để làm animation bắn luân phiên trái–phải và xoay súng khi khiêu khích.',
+    promptUsed:
+      'Clean 3D-ready orthographic character turnaround sheet on pure white background matching the exact 5-panel layout template (FRONT, BACK, SIDE, TOP, 3/4 VIEW) with thin rounded crimson-red border frames and bold italic header "MF-05 / COWBOY GECKO". Direction A chunky upright 2-legged low-poly cel-shaded Mafia gunslinger Cowboy Gecko villain for Stage 1 Mexico: crimson-red gecko body, peach-orange belly, furrowed grumpy eyes, thick curled tail, wide-brim dark-purple cowboy hat with yellow star emblem, short dark-purple Mexican poncho with yellow trim, symmetrically dual-wielding TWO oversized dark-grey and yellow cowboy revolvers across all 5 views.',
+  },
+  {
     id: 'sheet_mf04_prison_hound',
     code: 'MF-04 / PRISON HOUND · MAFIA ĐỊCH (HẦM NGỤC ĐẦU GAME)',
     title: 'Chó Săn Canh Hầm Ngục — 5 Góc Dựng 3D',
@@ -267,31 +349,6 @@ export const TURNAROUND_BOARDS: ConceptBoard[] = [
       'Clean 3D-ready orthographic character turnaround sheet on pure white background matching the exact 5-panel layout template (FRONT, BACK, SIDE, TOP, 3/4 VIEW) with thin rounded crimson-red border frames and bold italic header "MF-01 / WEASEL". Direction A chunky upright 2-legged low-poly cel-shaded mafia weasel thug enemy: lean crimson-red fur, pale cream belly, angry scowling brows, oversized dark-purple mafia necktie, holding chunky oversized wooden baseball bat in right paw. Flat matte 2-3 tone cel shading, thin dark outline, minimal detail.',
   },
   {
-    id: 'sheet_mf02_desert_fox',
-    code: 'MF-02 / DESERT FOX · MAFIA ĐỊCH (MÀN 1 MEXICO)',
-    title: 'Cáo Sa Mạc Mafia — 5 Góc Dựng 3D',
-    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Nón Sombrero vàng-tím, áo gi-lê tím (logo xương rồng) & súng tầm xa.',
-    aspect: '1:1',
-    targetSize: '2048 × 2048 PNG',
-    imageUrl: sheetMafiaFoxImg,
-    category: 'turnaround',
-    faction: 'enemy',
-    roleTag: 'Xạ Thủ Màn 1 Mexico · Tầm Xa',
-    summary:
-      'Lính bắn tầm xa chủ lực của Màn 1 khu vực Mexico. Dáng cáo đỏ ranh mãnh đội nón Sombrero vành rộng vàng-tím (2 tai cáo chọc xuyên vành nón cực duyên), mặc áo gi-lê tím có hình xương rồng nhỏ sau lưng và đuôi xù chóp tím.',
-    pros: [
-      'Góc TOP là điểm sáng tuyệt đối cho Màn 1: vành nón Sombrero tròn to kèm 2 chóp tai cáo nhô lên giúp nhận diện xạ thủ Mexico từ xa trong tích tắc.',
-      'Chi tiết logo xương rồng vàng nhỏ ở mặt lưng áo gi-lê (khung BACK) tăng độ duyên mà không gây rối mắt ở cỡ nhỏ.',
-      'Mảng màu Đỏ – Tím – Vàng đất giữ đúng mã màu phe địch nhưng hòa hợp bối cảnh Mexico.',
-    ],
-    honestFlaws: [
-      'Soi lỗi quan trọng: AI đang cho Cáo cầm súng 6 nòng (minigun) giống Sói Boss thay vì súng trường dài — khi dựng model 3D nên đổi vũ khí Cáo sang khẩu súng trường nòng dài mảnh (carbine/rifle) để tách biệt rõ vai trò với Sói Boss.',
-    ],
-    rigNote: 'Budget đề xuất: ~2.000–2.400 tris · Tách rời mesh nón Sombrero để có thể tái sử dụng cho biến thể lính Mafia cấp cao hơn.',
-    promptUsed:
-      'Clean 3D-ready orthographic character turnaround sheet on pure white background matching the exact 5-panel layout template (FRONT, BACK, SIDE, TOP, 3/4 VIEW) with thin rounded crimson-red border frames and bold italic header "MF-02 / DESERT FOX". Direction A chunky upright 2-legged low-poly cel-shaded Mexican desert mafia fox gunner: cunning crimson-red fox wearing wide yellow-and-purple sombrero with fox ears poking through, purple vest with tiny yellow cactus icon on back, bushy purple-tipped tail, holding chunky oversized gun. Flat matte 2-3 tone cel shading, thin dark outline, minimal detail.',
-  },
-  {
     id: 'sheet_mf03_wolf_boss',
     code: 'MF-03 / WOLF BOSS · MAFIA ĐỊCH (HẠNG NẶNG)',
     title: 'Sói Trùm Hạng Nặng — 5 Góc Dựng 3D',
@@ -319,6 +376,78 @@ export const TURNAROUND_BOARDS: ConceptBoard[] = [
 ];
 
 export const ENV_ASSET_BOARDS: ConceptBoard[] = [
+  {
+    id: 'env_kit_mexico_logistics',
+    code: 'ENV-04A · MEXICO — XE CỘ · CONTAINER · TRẠM XĂNG DẦU',
+    title: 'Bộ Asset Xe Cộ, Container, Thùng Hàng & Trạm Xăng Sa Mạc',
+    subtitle: '6 cụm prefab cỡ lớn chuẩn Hướng A: Trạm xăng dầu 2 trụ bơm · Container đỏ & xanh mở cửa · Xe bán tải cam · Xe van Mafia · Thùng & pallet dầu.',
+    aspect: '16:9',
+    targetSize: '2048 × 1152 PNG',
+    imageUrl: envKitMexicoLogisticsImg,
+    category: 'env_kit',
+    envZone: 'mexico',
+    roleTag: 'Vật Cản Lớn & Điểm Chiến Thuật Vùng 1 Mexico · 6 Cụm Prefab',
+    assetItems: [
+      'Trạm xăng dầu sa mạc mái cam-vàng kèm 2 trụ bơm retro (landmark tiểu khu)',
+      'Container sắt đỏ gỉ sét đóng kín (vật cản che đạn cỡ lớn)',
+      'Container sắt xanh ngọc mở cửa sau (giấu rương thưởng / quái phục kích)',
+      'Xe bán tải sa mạc màu cam bụi lốp địa hình lớn',
+      'Xe van chở hàng Mafia tông tím – đỏ thẫm chuẩn phe địch',
+      'Cụm thùng hàng gỗ, pallet buộc đai & 2 thùng phuy dầu kim loại',
+    ],
+    summary:
+      'Bộ asset công nghiệp & giao thông giúp mở rộng chiến thuật bắn súng cho các tiểu khu lớn ở Vùng 1 Mexico: Trạm Xăng Dầu tạo điểm nhận diện rõ rệt cho bãi giao tranh lớn, Container mở cửa tạo góc nấp/phục kích kiểu Escape from Duckov, còn xe bán tải sa mạc và xe van Mafia tăng sức sống cho đường cao tốc biên giới.',
+    pros: [
+      'Bố cục sạch chữ 100%, đồng nhất tuyệt đối viền mảnh và chất liệu cel-shaded lì Hướng A, các mảng gỉ sét và bụi sa mạc vẽ khối tối giản không bị rối ở cỡ 140px.',
+      'Xe van Mafia dùng đúng mã màu Tím – Đỏ giúp người chơi liếc qua là biết ngay chốt đóng quân của địch.',
+      'Trạm xăng có 2 trụ bơm tách rời dưới mái hiên cao — có thể biến trụ bơm hoặc thùng phuy dầu thành vật thể bắn nổ diện rộng.',
+    ],
+    honestFlaws: [
+      'Cụm thùng hàng gỗ góc phải dưới vẫn bị hở nắp trên (rỗng ruột) — khi dựng mesh 3D bịt kín nắp gỗ phía trên để tiết kiệm đa giác và chắc dáng vật cản.',
+    ],
+    rigNote:
+      'Modular Grid 4×4m · Tách riêng mái che Trạm Xăng với 2 trụ bơm (dễ làm mờ mái khi nhân vật chạy vào gầm mái từ góc nhìn Top-Down 65°).',
+    promptUsed:
+      'Clean 3D-ready game environment prop and vehicle modular asset sheet on pure white background, 6 isolated isometric props in Direction A low-poly matte cel-shaded style for Mexican Desert Logistics: desert gas station canopy with two retro fuel pumps, rust-red closed corrugated shipping container, turquoise open-door shipping container, dusty orange Mexican desert pickup truck, dark-purple & crimson Mafia cartel cargo van, stacked wooden crates, strapped cargo pallet, and two metal oil drums.',
+  },
+  {
+    id: 'env_kit_mexico_decor',
+    code: 'ENV-04B · MEXICO — TRANG TRÍ & TIỂU CẢNH ĐẬM CHẤT ĐỊA PHƯƠNG',
+    title: 'Bộ Vật Trang Trí & Tiểu Cảnh Phố Sa Mạc Mexico',
+    subtitle: 'Dây cờ Papel Picado · Xe đẩy Taco · Piñata lừa · Gốm & Guitar · Cổng chuông · Biển gỗ · Bánh xe & đầu lâu bò · Đèn lồng · Ghế thổ cẩm.',
+    aspect: '16:9',
+    targetSize: '2048 × 1152 PNG',
+    imageUrl: envKitMexicoDecorImg,
+    category: 'env_kit',
+    envZone: 'mexico',
+    roleTag: 'Tăng Bản Sắc Văn Hóa Vùng 1 Mexico · 12+ Prefab Trang Trí & Phá Hủy',
+    assetItems: [
+      'Dây cờ giấy cắt Papel Picado căng giữa 2 cột gỗ',
+      'Xe đẩy bán bánh Taco đường phố mái sọc màu',
+      'Piñata lừa sặc sỡ treo cột gỗ (vật phá thưởng rơi vàng/kẹo)',
+      'Cụm bình gốm đất nung hoa văn & đàn guitar gỗ',
+      'Cổng vòm chuông Adobe kiểu nhà thờ phố cổ Mexico',
+      'Biển chỉ đường gỗ sa mạc (trống chữ, gắn icon bản đồ)',
+      'Bánh xe ngựa gỗ & đầu lâu bò cách điệu đồ chơi (không rùng rợn)',
+      'Cột đèn lồng phố Adobe & ghế băng gỗ phủ khăn thổ cẩm',
+      'Tiểu cảnh rải sàn: bình hồ lô, thảm dệt, chậu xương rồng cầu, cối đá & chùm ớt đỏ',
+    ],
+    summary:
+      'Bộ vật trang trí thổi hồn đặc trưng Mexico vào mọi ngóc ngách của Vùng 1: dây cờ Papel Picado giăng ngang lối đi, xe đẩy Taco, Piñata lừa có thể bắn vỡ rơi thưởng, bình gốm, đàn guitar và ghế phủ khăn thổ cẩm — giúp Vùng 1 khác biệt hoàn toàn với Trại Giam và các vùng đất sau này.',
+    pros: [
+      'Đậm bản sắc văn hóa Mexico nhưng vẫn giữ 100% ngôn ngữ khối tròn low-poly dễ thương, hợp rơ với Hải Cẩu Aniimo và Tắc Kè Cao Bồi.',
+      'Piñata treo cột gỗ và cụm bình gốm là ứng viên hoàn hảo cho vật thể phá hủy được (breakable props) rơi thêm xu vàng khi đi màn.',
+      'Hoàn toàn sạch chữ, đầu lâu bò cách điệu mềm mại không gây cảm giác đáng sợ hay máu me.',
+    ],
+    honestFlaws: [
+      'Ở góc dưới phải AI có chen thêm 1 đống xu vàng và 1 chìa khóa xám nhỏ (trùng nhóm tài nguyên với bảng ENV-02B) — khi tách prefab 3D bỏ 2 món này đi, chỉ giữ các tiểu cảnh Mexico.',
+      'Mái bạt xe Taco, Piñata và khăn thổ cẩm có màu sọc khá rực — khi đặt làm đồ nền trong màn chơi giảm độ bão hòa khoảng 15% để không hút mắt mạnh hơn nhân vật và đạn bay.',
+    ],
+    rigNote:
+      'Budget đề xuất: ~120–500 tris/prop · Gắn hiệu ứng đung đưa nhẹ cho dây cờ Papel Picado, Piñata treo và lồng đèn để bản đồ có sức sống.',
+    promptUsed:
+      'Clean 3D-ready game environment decorative prop sheet on pure white background in Direction A low-poly matte cel-shaded style for Mexican Desert Town Decorations: Papel Picado banner flags on wooden posts, wooden street taco food cart with striped awning, colorful blocky donkey pinata on stand, painted terracotta pottery jars & wooden guitar, adobe bell archway, blank desert wooden signpost, wagon wheel & cute stylized cow skull, adobe street lamp post, woven blanket on wooden bench, plus small gourds, rug, molcajete, and chili pepper bundle.',
+  },
   {
     id: 'env_kit_prison',
     code: 'ENV-01 · NHÀ NGỤC → CỔNG BÊN NGOÀI',

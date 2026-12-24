@@ -58,6 +58,9 @@ export const ArtBibleView: React.FC<ArtBibleViewProps> = ({
 
   const allyCount = TURNAROUND_BOARDS.filter((b) => b.faction === 'ally').length;
   const enemyCount = TURNAROUND_BOARDS.filter((b) => b.faction === 'enemy').length;
+  const prisonCount = ENV_ASSET_BOARDS.filter((b) => b.envZone === 'prison').length;
+  const baseCount = ENV_ASSET_BOARDS.filter((b) => b.envZone === 'base').length;
+  const mexicoCount = ENV_ASSET_BOARDS.filter((b) => b.envZone === 'mexico').length;
   const totalBoardCount =
     1 +
     TURNAROUND_BOARDS.length +
@@ -482,10 +485,10 @@ export const ArtBibleView: React.FC<ArtBibleViewProps> = ({
                   Bộ Asset Môi Trường Modular Hướng A · Nhà Ngục → Cổng Ngoài · Khu Căn Cứ · Vùng 1 Mexico
                 </p>
                 <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.06] text-[#F4F7FA]">
-                  4 Bộ Asset Môi Trường & Tài Nguyên Dựng 3D
+                  {ENV_ASSET_BOARDS.length} Bộ Asset Môi Trường, Xe Cộ & Trang Trí Dựng 3D
                 </h1>
                 <p className="text-sm sm:text-base text-[#B6C3CE] leading-relaxed">
-                  Tất cả vật thể được tách rời trên nền trắng chuẩn studio, giữ đồng bộ <strong className="text-white">cel-shading lì + viền tối mảnh Hướng A</strong> để lắp ghép trực tiếp bản đồ góc nhìn từ trên xuống 65° giống Duckov.
+                  Tất cả vật thể được tách rời trên nền trắng chuẩn studio, giữ đồng bộ <strong className="text-white">cel-shading lì + viền tối mảnh Hướng A</strong> — từ Nhà Ngục, Căn Cứ đến Trạm Xăng, Container, Xe Cộ và Trang Trí Vùng 1 Mexico.
                 </p>
               </div>
 
@@ -493,9 +496,9 @@ export const ArtBibleView: React.FC<ArtBibleViewProps> = ({
                 {(
                   [
                     { id: 'all', label: `Tất cả (${ENV_ASSET_BOARDS.length})` },
-                    { id: 'prison', label: 'Nhà Ngục → Ngoài (1)' },
-                    { id: 'base', label: 'Căn Cứ & Tài Nguyên (2)' },
-                    { id: 'mexico', label: 'Vùng 1 Mexico (1)' },
+                    { id: 'mexico', label: `Vùng 1 Mexico (${mexicoCount})` },
+                    { id: 'prison', label: `Nhà Ngục (${prisonCount})` },
+                    { id: 'base', label: `Căn Cứ (${baseCount})` },
                   ] as const
                 ).map((f) => {
                   const active = envFilter === f.id;

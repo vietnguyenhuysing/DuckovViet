@@ -4,6 +4,41 @@ Ghi nhận đầy đủ mọi đợt thiết kế Art, tài sản hình ảnh v�
 
 ---
 
+## [2026-12-23] — Cập Nhật Cáo Sa Mạc Cầm Súng Trường (`MF-02`) & Thêm Thỏ Cầm Súng Ngắn (`MF-06`)
+
+### Đã hoàn thiện
+- **MF-02 / DESERT FOX (Cập nhật vũ khí):** Thay hoàn toàn khẩu minigun cũ bằng **súng trường AK-47 báng gỗ băng cong** đồng bộ cả 5 góc (`FRONT · BACK · SIDE · TOP · 3/4 VIEW`), giữ nguyên 100% tạo hình Cáo Sa Mạc đội nón Sombrero và áo gi-lê logo xương rồng, tách biệt hẳn với Sói Boss (`MF-03`).
+- **MF-06 / BANDIT RABBIT (Nhân vật mới · 5 Góc Dựng 3D):** Thiết kế phản diện Thỏ băng đảng phe Mafia lông đỏ thẫm, đôi tai dài bất đối xứng (1 dựng, 1 gập chóp), khăn cổ tím và cầm **1 khẩu súng ngắn quá khổ** bên tay phải chuẩn cả 5 góc (đã lọc bỏ bản thử v1 bị lỗi thiếu súng góc SIDE / 2 súng góc TOP, chốt bản v2 sạch lỗi).
+- Đưa `MF-06` và `MF-02 (bản mới)` lên vị trí đầu tab **5 Góc 3D (8)** và tự động cập nhật file xuất Báo Cáo Hướng A.
+
+### Files đã thêm / chỉnh sửa
+- `src/assets/images/sheet_mafia_fox_rifle_v1_1798049180886.jpg` *(mới)* — Bảng 5 góc MF-02 Cáo Sa Mạc bản cập nhật cầm súng trường
+- `src/assets/images/sheet_mafia_rabbit_v2_1798049178444.jpg` *(mới)* — Bảng 5 góc MF-06 Thỏ cầm súng ngắn (bản chọn chính thức)
+- `src/art/artData.ts` *(sửa)* — Cập nhật ảnh & mô tả `MF-02 / DESERT FOX`, thêm `MF-06 / BANDIT RABBIT` lên đầu `TURNAROUND_BOARDS`
+- `src/App.tsx` *(sửa)* — Đặt tab mặc định hiển thị `turnarounds` để kiểm tra ngay 2 bảng nhân vật mới
+- `CHANGELOG.md` *(sửa)* — Ghi nhận đợt cập nhật mới
+
+---
+
+## [2026-12-23] — Mở Rộng Asset Mexico (Xe Cộ · Container · Trạm Xăng · Trang Trí) & Phản Diện Tắc Kè Cao Bồi (`MF-05`)
+
+### Đã hoàn thiện
+- **ENV-04A · Xe Cộ, Container, Thùng Hàng & Trạm Xăng Dầu Sa Mạc:** Trạm xăng mái cam-vàng 2 trụ bơm retro, Container đỏ gỉ sét đóng kín, Container xanh ngọc mở cửa, Xe bán tải sa mạc màu cam, Xe van Mafia tông tím–đỏ, cụm thùng gỗ + pallet đai buộc + 2 thùng phuy dầu.
+- **ENV-04B · Vật Trang Trí Đậm Chất Mexico:** Dây cờ Papel Picado, xe đẩy Taco mái sọc, Piñata lừa treo cột, bình gốm đất nung & đàn guitar, cổng vòm chuông Adobe, biển chỉ đường gỗ, bánh xe ngựa & đầu lâu bò cách điệu, cột đèn lồng Adobe, ghế băng phủ khăn thổ cẩm cùng cụm tiểu cảnh phụ (hồ lô, thảm dệt, xương rồng cầu, cối đá, chùm ớt đỏ).
+- **MF-05 / COWBOY GECKO (5 Góc Dựng 3D):** Phản diện Tắc Kè Cao Bồi phe Mafia (mũ cao bồi tím ngôi sao vàng, áo poncho viền vàng, cầm song súng lục ổ quay đối xứng cả 5 góc `FRONT · BACK · SIDE · TOP · 3/4 VIEW` — đã soi và loại bản thử v1 bị thừa súng ở góc TOP, chốt bản v2 sạch lỗi).
+- Cập nhật bộ đếm lọc khu vực động trong tab **Môi Trường** (`Vùng 1 Mexico (3)`) và cập nhật file xuất Báo Cáo Hướng A.
+
+### Files đã thêm / chỉnh sửa
+- `src/assets/images/env_kit_mexico_logistics_1798048814612.jpg` *(mới)* — Bộ ENV-04A Xe cộ, Container, Thùng hàng & Trạm xăng
+- `src/assets/images/env_kit_mexico_decor_1798048819267.jpg` *(mới)* — Bộ ENV-04B Trang trí & tiểu cảnh đậm chất Mexico
+- `src/assets/images/sheet_cowboy_gecko_v2_1798048826240.jpg` *(mới)* — Bảng 5 góc MF-05 Tắc Kè Cao Bồi (bản chọn chính thức)
+- `src/art/artData.ts` *(sửa)* — Thêm `MF-05 / COWBOY GECKO` lên đầu `TURNAROUND_BOARDS` và `ENV-04A`, `ENV-04B` lên đầu `ENV_ASSET_BOARDS`
+- `src/components/ArtBibleView.tsx` *(sửa)* — Cập nhật bộ đếm động cho bộ lọc khu vực Môi Trường
+- `src/App.tsx` *(sửa)* — Đặt tab mặc định hiển thị `assets` để xem ngay bộ Mexico mới
+- `CHANGELOG.md` *(sửa)* — Ghi nhận chi tiết đợt bàn giao mới
+
+---
+
 ## [2026-12-23] — Kho Vũ Khí Chuẩn Duckov (4 Bộ · 18 Mẫu Súng Hướng A)
 
 ### Đã hoàn thiện
