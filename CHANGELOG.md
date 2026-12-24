@@ -4,6 +4,23 @@ Ghi nhận đầy đủ mọi đợt thiết kế Art, tài sản hình ảnh v�
 
 ---
 
+## [2026-12-24] — Vẽ Lại 3 Bộ Chuẩn `SL-01 / WHITE SEAL` Có Tai Xanh Tím (4 Chân Dung Tách Nền Đậm · `app_icon` · `key_art` 1920×1080)
+
+### Đã hoàn thiện
+- **Chốt thống nhất nhân vật theo `SL-01 / WHITE SEAL`** (hai tai tròn xanh tím, mặt trắng trơn không mõm xám, không ria, mũi nâu nhỏ, khăn cổ cyan, đuôi cuộn phồng chóp xanh trời) cho toàn bộ 3 hạng mục bị lệch ở đợt trước:
+  1. **4 Chân dung Hải Cẩu (`game/portraits/seal_{smirk,panic,bored,proud}.png` & `src/assets/images/portrait_seal.jpg`):** Vẽ trên phông màu đỏ thẫm (dark magenta chroma) rồi tách nền trong suốt `512×512 PNG`, giữ nguyên 100% mảng vai trắng và mép dưới không bị xóa lẹm, cùng cỡ và góc nhìn với bộ Blak.
+  2. **Icon ứng dụng (`game/app_icon.png` & `src/assets/images/app_icon.jpg`):** `1024×1024` full-bleed, SL-01 nháy mắt cười khẩy cầm súng lục vàng bên má, gói gọn đầu + 2 tai xanh tím + súng trong vòng tròn an toàn 2/3 trên nền song sắt bẻ cong & đèn còi đỏ.
+  3. **Bìa màn ngang 16:9 (`game/key_art.png` `1920×1080` & `src/assets/images/key_art.jpg`):** SL-01 có tai xanh tím & đuôi cuộn xanh trời bắn súng lục vàng cùng BK-02 Blak phá cổng nhà giam Mafia, chừa khoảng trống góc trên trái cho Logo.
+
+### Files đã ghi đè / chỉnh sửa
+- `game/portraits/seal_smirk.png`, `seal_panic.png`, `seal_bored.png`, `seal_proud.png` *(ghi đè — 512×512 PNG nền trong suốt tách từ phông đậm)*
+- `game/app_icon.png` *(ghi đè — 1024×1024 PNG)*
+- `game/key_art.png` *(ghi đè — 1920×1080 PNG)*
+- `src/assets/images/portrait_seal.jpg`, `app_icon.jpg`, `key_art.jpg` *(ghi đè)*
+- `src/art/artData.ts`, `CHANGELOG.md` *(sửa)*
+
+---
+
 ## [2026-12-24] — Hoàn Tất Trọn Bộ 14 Prompt: Hình Bìa 16:9 (`key_art`), Hải Cẩu V2 (`sheet_white_seal_v2`), 5 Công Trình Tách Rời (`game/buildings/`) & Chó Săn 4 Chân (`hound`)
 
 ### Đã hoàn thiện
