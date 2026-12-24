@@ -7,12 +7,19 @@ import sheetMafiaWolfImg from '../assets/images/sheet_mafia_wolf_1798046474213.j
 import sheetPrisonHoundImg from '../assets/images/sheet_prison_hound_v1_1798047060951.jpg';
 import sheetCowboyGeckoImg from '../assets/images/sheet_cowboy_gecko_v2_1798048826240.jpg';
 import sheetMafiaRabbitImg from '../assets/images/sheet_mafia_rabbit_v2_1798049178444.jpg';
+import sheetMafiaBoarImg from '../assets/images/sheet_mafia_boar_v2_1798082053754.jpg';
 import envKitPrisonImg from '../assets/images/env_kit_prison_escape_1798047272464.jpg';
 import envKitBaseBuildingsImg from '../assets/images/env_kit_base_buildings_1798047274676.jpg';
 import envKitBaseResourcesImg from '../assets/images/env_kit_base_resources_1798047274823.jpg';
 import envKitMexicoImg from '../assets/images/env_kit_mexico_stage1_1798047278844.jpg';
 import envKitMexicoLogisticsImg from '../assets/images/env_kit_mexico_logistics_1798048814612.jpg';
 import envKitMexicoDecorImg from '../assets/images/env_kit_mexico_decor_1798048819267.jpg';
+import envKitMexicoTerrainImg from '../assets/images/env_kit_mexico_terrain_1798080404609.jpg';
+import envKitMexicoFoliageImg from '../assets/images/env_kit_mexico_foliage_1798080406691.jpg';
+import tileKitMexicoRoadsImg from '../assets/images/tile_kit_mexico_roads_1798081261130.jpg';
+import tileKitMexicoRiverImg from '../assets/images/tile_kit_mexico_river_1798081257496.jpg';
+import envKitMexicoBridgesImg from '../assets/images/env_kit_mexico_bridges_1798081264686.jpg';
+import envKitMexicoBoundariesImg from '../assets/images/env_kit_mexico_boundaries_1798081265157.jpg';
 import wpnPistolsSmgsImg from '../assets/images/wpn_kit_pistols_smgs_1798047680600.jpg';
 import wpnShotgunsImg from '../assets/images/wpn_kit_shotguns_1798047662187.jpg';
 import wpnRiflesImg from '../assets/images/wpn_kit_rifles_1798047663578.jpg';
@@ -28,6 +35,17 @@ export type CharacterFaction = 'ally' | 'enemy';
 export type EnvZoneId = 'prison' | 'base' | 'mexico';
 export type WeaponClassId = 'pistol_smg' | 'shotgun' | 'rifle' | 'sniper_special';
 
+export interface TileSliceSpec {
+  cols: number;
+  rows: number;
+  insetPx?: number;
+  tiles: Array<{
+    id: string;
+    label: string;
+    filename: string;
+  }>;
+}
+
 export interface ConceptBoard {
   id: string;
   code: string;
@@ -42,12 +60,64 @@ export interface ConceptBoard {
   weaponClass?: WeaponClassId;
   roleTag?: string;
   assetItems?: string[];
+  tileSliceSpec?: TileSliceSpec;
   summary: string;
   pros: string[];
   honestFlaws: string[];
   promptUsed: string;
   rigNote?: string;
 }
+
+export const MAP_ASSEMBLY_LAYERS = [
+  {
+    layer: 'Lớp 1 · Nền Đất & Chuyển Tiếp Biên',
+    kitRef: 'ENV-05A · ENV-04C',
+    whyNeeded:
+      'Phủ 60% diện tích bản đồ bằng các ô cát, cát nứt, đất sét đỏ và ô chuyển tiếp Cát ↔ Đất đỏ để sàn không bị đơn điệu lặp gạch.',
+  },
+  {
+    layer: 'Lớp 2 · Hệ Đường Lát Đá & Quảng Trường (Autotile)',
+    kitRef: 'ENV-05A',
+    whyNeeded:
+      'Gồm đủ đường thẳng (I), góc cua (L), giao lộ (+), đầu nối và gạch quảng trường để dẫn mắt người chơi tự nhiên qua các tiểu khu.',
+  },
+  {
+    layer: 'Lớp 3 · Sông, Suối, Đá Cuội & Lối Lội Suối',
+    kitRef: 'ENV-05B',
+    whyNeeded:
+      'Tạo chướng ngại vật địa hình tự nhiên chia cắt bản đồ: sông thẳng, khúc cua, hồ ốc đảo, bờ đá cuội và lối đá bước chân lội qua suối.',
+  },
+  {
+    layer: 'Lớp 4 · Cầu Ghép Khối (Gỗ & Đá Adobe)',
+    kitRef: 'ENV-05C',
+    whyNeeded:
+      'Tách rời Đầu cầu · Nhịp giữa (lặp vô hạn) · Cầu gãy · Trụ cầu để dev bắc qua sông rộng hẹp tùy ý và tạo điểm thắt cổ chai giao tranh.',
+  },
+  {
+    layer: 'Lớp 5 · Vách Đá Cao Độ, Bậc Thang & Biên Bản Đồ',
+    kitRef: 'ENV-05D',
+    whyNeeded:
+      'Cực kỳ quan trọng để "đóng khung" map: vách đá thẳng/góc vuông chặn người chơi đi ra ngoài mép, bậc thang tạo tầng cao và cổng đá chia khu quái.',
+  },
+  {
+    layer: 'Lớp 6 · Tường Rào, Nhà Cửa & Vật Cản Che Đạn',
+    kitRef: 'ENV-03 · ENV-04A · ENV-05D',
+    whyNeeded:
+      'Nhà Adobe, tường cổng vòm, container đóng/mở, xe bán tải, xe van Mafia, thùng hàng và barie giúp tạo thế nấp – bắn chuẩn Duckov.',
+  },
+  {
+    layer: 'Lớp 7 · Bụi Cỏ, Thực Vật & Rải Sàn Phá Lặp',
+    kitRef: 'ENV-04D · ENV-04B',
+    whyNeeded:
+      'Cỏ khô, bụi ô-liu, Agave, xương rồng, cỏ lăn Tumbleweed, sỏi đá ven đường và đồ trang trí (cờ Papel Picado, xe Taco, Piñata) thổi hồn Mexico.',
+  },
+  {
+    layer: 'Lớp 8 · Mốc Định Hướng & Điểm Tương Tác Gameplay',
+    kitRef: 'ENV-04A · ENV-05D · ENV-02B',
+    whyNeeded:
+      'Trạm xăng dầu (nổ diện rộng), bãi đáp/xe thoát màn, rương thưởng, đống Kim Loại/Nhựa farm đồ và cổng chuyển tiểu khu.',
+  },
+];
 
 export const FORBIDDEN_PROMPT_TERMS = [
   'glossy',
@@ -167,6 +237,32 @@ export const MASTER_DIRECTION_A_BOARD: ConceptBoard = {
 };
 
 export const TURNAROUND_BOARDS: ConceptBoard[] = [
+  {
+    id: 'sheet_mf07_mafia_boar',
+    code: 'MF-07 / MAFIA BOAR · MAFIA ĐỊCH (VEST & SHOTGUN)',
+    title: 'Heo Rừng Mặc Vest Cầm Shotgun — 5 Góc Dựng 3D',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Vest tím than lịch lãm, cà vạt đỏ, cặp nanh ngà & shotgun báng gỗ.',
+    aspect: '1:1',
+    targetSize: '2048 × 2048 PNG',
+    imageUrl: sheetMafiaBoarImg,
+    category: 'turnaround',
+    faction: 'enemy',
+    roleTag: 'Hộ Vệ Mafia Tầm Gần · Xả Đạn Chùm Shotgun',
+    summary:
+      'Gã hộ vệ cận chiến hạng trung đầy uy lực của băng Mafia: heo rừng đỏ thẫm vai rộng chuẩn Hướng A diện bộ vest tím than bảnh bao, áo sơ mi trắng, cà vạt đỏ, cặp nanh ngà cong vút, chỏm bờm đầu dựng ngầu và đuôi xoắn sau lưng. Hai tay ôm ngang khẩu shotgun bơm báng gỗ cỡ lớn chuyên áp sát xả đạn chùm.',
+    pros: [
+      'Đã tự soi và loại bản thử v1 (bị lỗi đặt shotgun ra sau gáy ở khung TOP) để chốt bản v2 chuẩn không gian 3D 100% trên cả 5 góc FRONT · BACK · SIDE · TOP · 3/4 VIEW.',
+      'Hướng cầm súng hoàn hảo: tay phải nắm báng gỗ, tay trái đỡ ốp bơm đạn, nòng súng chỉa sang phải ở FRONT / SIDE / 3/4 VIEW, đảo đúng sang trái ở BACK và nằm chuẩn phía trước ngực ở góc TOP.',
+      'Dáng bóng đen (silhouette) từ góc nhìn TOP 65° cực ăn tiền: bờ vai vest vuông rộng, bờm đầu dựng, cặp nanh trắng, đuôi xoắn và thân shotgun dài — tách hẳn khỏi Sói Boss (6 nòng) và Cáo (nón Sombrero).',
+    ],
+    honestFlaws: [
+      'Chi tiết cực nhỏ ở cổ tay áo sơ mi trắng: khung BACK thấy rõ viền cổ tay áo bên trái trong khi bên phải bị báng súng che khuất — khi dựng 3D chỉ cần giữ đồng bộ viền cổ tay áo trắng ở cả 2 tay là đạt chuẩn tuyệt đối.',
+    ],
+    rigNote:
+      'Budget đề xuất: ~2.100–2.500 tris · Scale bề ngang ~1.25× lính thường (nằm giữa lính thường 1.0× và Sói Boss 1.5×) · Dùng chung mesh Shotgun bơm báng gỗ từ bộ WPN-02 và gắn thêm 1 xương mềm nhún đuôi xoắn.',
+    promptUsed:
+      'Clean 3D-ready orthographic character turnaround sheet on pure white background matching the exact 5-panel layout template (FRONT, BACK, SIDE, TOP, 3/4 VIEW) with thin rounded crimson-red border frames and bold italic header "MF-07 / MAFIA BOAR". Direction A chunky upright 2-legged low-poly cel-shaded Mafia Wild Boar shotgun bruiser: sturdy broad-shouldered matte crimson-red wild boar, rounded snout, two curved ivory tusks, pointed ears, dark-purple bristle mohawk ridge, scowling brows, tiny curly tail, wearing a tailored charcoal-purple Mafia suit jacket (vest/suit) over a white dress shirt and crimson-red necktie with matching trousers, consistently holding ONE oversized chunky stylized pump-action shotgun (dark-slate barrel with warm brown wooden stock and pump forend) across the front with both paws across all 5 views.',
+  },
   {
     id: 'sheet_mf06_bandit_rabbit',
     code: 'MF-06 / BANDIT RABBIT · MAFIA ĐỊCH (SÚNG NGẮN)',
@@ -376,6 +472,251 @@ export const TURNAROUND_BOARDS: ConceptBoard[] = [
 ];
 
 export const ENV_ASSET_BOARDS: ConceptBoard[] = [
+  {
+    id: 'env_kit_mexico_tiles_roads',
+    code: 'ENV-05A · BỘ Ô VUÔNG CẮT SẴN — NỀN ĐẤT · ĐƯỜNG ĐÁ · QUẢNG TRƯỜNG',
+    title: 'Tileset Top-Down Cắt Rời 12 Ô (Ghép Đường & Sàn Cho Dev)',
+    subtitle: 'Phẳng tuyệt đối góc nhìn thẳng từ trên xuống · Có sẵn công cụ cắt tải từng ô 512×512 PNG không viền.',
+    aspect: '16:9',
+    targetSize: '2048 × 1152 PNG',
+    imageUrl: tileKitMexicoRoadsImg,
+    category: 'env_kit',
+    envZone: 'mexico',
+    roleTag: 'Tileset Ghép Map Unity/Godot · 12 Ô Vuông Cắt Tự Động',
+    assetItems: [
+      'Hàng 1 (Nền): Cát vàng · Cát khô nứt · Đất đỏ sỏi · Ô chuyển tiếp Cát ↔ Đất đỏ',
+      'Hàng 2 (Đường đá): Đường thẳng (I) · Góc cua 90° (L) · Ngã tư (+) · Ngã tư biến thể',
+      'Hàng 3 (Quảng trường): Đoạn nối góc đường · Gạch đất nung trơn · Sân gạch bo viền đá',
+    ],
+    tileSliceSpec: {
+      cols: 4,
+      rows: 3,
+      insetPx: 4,
+      tiles: [
+        { id: 'r1c1', label: 'Đất cát vàng', filename: 'tile_mexico_sand.png' },
+        { id: 'r1c2', label: 'Cát khô nứt', filename: 'tile_mexico_sand_cracked.png' },
+        { id: 'r1c3', label: 'Đất đỏ rải sỏi', filename: 'tile_mexico_red_dirt.png' },
+        { id: 'r1c4', label: 'Chuyển tiếp Cát–Đất đỏ', filename: 'tile_mexico_sand_to_dirt.png' },
+        { id: 'r2c1', label: 'Đường đá thẳng (I)', filename: 'tile_road_straight.png' },
+        { id: 'r2c2', label: 'Đường đá góc cua (L)', filename: 'tile_road_corner.png' },
+        { id: 'r2c3', label: 'Đường đá ngã tư (+)', filename: 'tile_road_cross_a.png' },
+        { id: 'r2c4', label: 'Đường đá ngã tư (B)', filename: 'tile_road_cross_b.png' },
+        { id: 'r3c1', label: 'Đường đá nối góc rộng', filename: 'tile_road_corner_wide.png' },
+        { id: 'r3c2', label: 'Gạch quảng trường giữa', filename: 'tile_plaza_center.png' },
+        { id: 'r3c3', label: 'Gạch quảng trường viền đá A', filename: 'tile_plaza_bordered_a.png' },
+        { id: 'r3c4', label: 'Gạch quảng trường viền đá B', filename: 'tile_plaza_bordered_b.png' },
+      ],
+    },
+    summary:
+      'Chuyển toàn bộ bộ nền đất, đường đá lát và gạch quảng trường Mexico sang dạng ô vuông phẳng 100% (orthographic top-down) để dev cắt ghép trực tiếp trong Tilemap/Grid mà không bị méo phối cảnh. Đã tích hợp sẵn công cụ cắt ô ngay bên dưới: bấm từng ô là tải về file PNG 512×512 sạch viền đen.',
+    pros: [
+      'Lưới 4×3 vuông vức hoàn hảo, hoàn toàn sạch chữ và đồng nhất tông đá vàng-cam-xám trên toàn bộ các đoạn đường thẳng, góc cua và ngã tư.',
+      'Có ô chuyển tiếp biên Cát vàng ↔ Đất đỏ (ô số 4) cực kỳ hữu ích giúp vùng đất chuyển màu tự nhiên không bị cắt khấc thô.',
+      'Công cụ cắt ô tự động loại bỏ viền khung đen bên ngoài, xuất thẳng file vuông 512×512 cho dev ghép ngay.',
+    ],
+    honestFlaws: [
+      'Soi lỗi trùng ô của AI: ô số 7 & số 8 đều ra ngã tư (+) thay vì 1 ngã ba (T), và ô số 11 & số 12 giống nhau — khi dựng tile ngã ba (T) và cạnh đơn quảng trường, dev chỉ cần lấy ô ngã tư/ô viền đá rồi dùng cỏ/cát đè che 1 nhánh là hoàn thiện trọn bộ autotile trong 2 phút.',
+    ],
+    rigNote:
+      'Grid khuyến nghị: 1 tile = 2×2m in-game · Xoay góc 90°/180°/270° trên cùng 1 sprite đường thẳng & góc cua để giảm số lượng texture cần nạp.',
+    promptUsed:
+      'Clean 2D orthographic straight-down top-down modular game tileset sheet on pure white background, 12 flat square tiles in strict 4x3 grid for Mexican desert ground, cobblestone roads (straight, corner, crossroad), sand-to-dirt transition, and terracotta adobe plaza tiles in Direction A matte cel-shaded style.',
+  },
+  {
+    id: 'env_kit_mexico_tiles_river',
+    code: 'ENV-05B · BỘ Ô VUÔNG CẮT SẴN — SÔNG · SUỐI · ĐÁ CUỘI',
+    title: 'Tileset Sông Suối Ốc Đảo, Đá Cuội & Lối Lội Suối (8 Ô Cắt Rời)',
+    subtitle: 'Sông thẳng · Khúc cua sông · Giao nhánh · Hồ ốc đảo · Suối nông đá bước chân · Bờ đá cuội · Cụm đá giữa dòng · Đầu nguồn có sậy.',
+    aspect: '16:9',
+    targetSize: '2048 × 1152 PNG',
+    imageUrl: tileKitMexicoRiverImg,
+    category: 'env_kit',
+    envZone: 'mexico',
+    roleTag: 'Địa Hình Nước & Đá Cuội Vùng 1 Mexico · 8 Ô Vuông Cắt Tự Động',
+    assetItems: [
+      'Sông sa mạc thẳng (I) nước xanh ngọc lì & sỏi bờ',
+      'Khúc cua sông 90° (L) nối liền với đoạn thẳng',
+      'Giao nhánh sông (+) phân luồng dòng chảy',
+      'Hồ ốc đảo tròn viền đá cuội & bụi cỏ sa mạc',
+      'Đoạn suối nông xếp phiến đá bước chân (nhân vật lội qua được)',
+      'Đoạn bờ suối rải đá cuội tròn nhiều kích cỡ',
+      'Cụm đá cuội & tảng đá giữa lòng suối tạo điểm nhấn',
+      'Đầu nguồn / Đầm cuối suối kèm bụi cỏ sậy & sỏi',
+    ],
+    tileSliceSpec: {
+      cols: 4,
+      rows: 2,
+      insetPx: 2,
+      tiles: [
+        { id: 'w1', label: 'Sông thẳng (I)', filename: 'tile_river_straight.png' },
+        { id: 'w2', label: 'Khúc cua sông (L)', filename: 'tile_river_bend.png' },
+        { id: 'w3', label: 'Giao nhánh sông (+)', filename: 'tile_river_junction.png' },
+        { id: 'w4', label: 'Hồ ốc đảo tròn', filename: 'tile_oasis_pond.png' },
+        { id: 'w5', label: 'Suối nông đá bước chân', filename: 'tile_stream_ford.png' },
+        { id: 'w6', label: 'Bờ suối rải đá cuội', filename: 'tile_riverbank_pebbles.png' },
+        { id: 'w7', label: 'Đá cuội giữa lòng suối', filename: 'tile_river_boulders.png' },
+        { id: 'w8', label: 'Đầu nguồn suối có sậy', filename: 'tile_creek_pool_reeds.png' },
+      ],
+    },
+    summary:
+      'Bộ sông suối và đá cuội màu xanh ngọc lì giúp phá vỡ đơn sắc nóng của sa mạc Mexico và chia cắt chiến thuật bản đồ thành nhiều khu giao tranh rõ rệt. Có sẵn ô suối nông xếp phiến đá bước chân (ô 5) để mở lối đi phụ song song với cầu, kèm công cụ cắt tải ngay từng ô vuông 512×512 PNG.',
+    pros: [
+      'Đủ trọn bộ từ dòng sông lớn, khúc cua, giao nhánh, hồ ốc đảo tới suối nông bước đá và đá cuội bờ suối — hoàn toàn sạch chữ và cực kỳ sắc nét.',
+      'Màu nước xanh ngọc lì (không chói lóa, không bóng nước photorealistic) tạo tương phản mát mắt với cát vàng và giữ nhân vật nổi bật khi chạy qua cầu.',
+      'Các viên đá cuội bo tròn có viền tối mảnh khớp 100% phong cách Hướng A.',
+    ],
+    honestFlaws: [
+      'Ô số 3 (giao nhánh sông) là ngã tư 4 nhánh thay vì ngã ba chữ T — dev chỉ cần đặt 1 mảng bờ cát/đá cuội đè lên 1 đầu nhánh để tạo ngã ba chữ T rất nhanh.',
+    ],
+    rigNote:
+      'Gắn shader cuộn UV nhẹ (UV scroll) cho các vệt sóng trắng mảnh và đặt Collider chặn đi qua ở ô sông sâu, mở Collider đi được ở ô Suối nông đá bước chân.',
+    promptUsed:
+      'Clean 2D orthographic straight-down top-down modular game tileset sheet on pure white background, 8 flat square tiles in 4x2 grid for Mexican desert river, oasis pond, shallow stepping-stone ford, pebble shoreline, river cobblestones, and creek pool with reeds in Direction A matte cel-shaded style.',
+  },
+  {
+    id: 'env_kit_mexico_bridges',
+    code: 'ENV-05C · BỘ CẦU GHÉP KHỐI (GỖ SA MẠC & ĐÁ ADOBE)',
+    title: 'Bộ Cầu Chia Khối Modular — Ghép Độ Dài Tùy Ý Qua Sông Suối',
+    subtitle: 'Hàng trên (Cầu gỗ): Đầu cầu · Nhịp giữa lặp vô hạn · Cầu gãy · Trụ lan can — Hàng dưới (Cầu đá & suối): Đầu cầu đá · Nhịp vòm đá · Cầu ván hẹp · Cọc dây & đèn.',
+    aspect: '16:9',
+    targetSize: '2048 × 1152 PNG',
+    imageUrl: envKitMexicoBridgesImg,
+    category: 'env_kit',
+    envZone: 'mexico',
+    roleTag: 'Hệ Thống Cầu Bắc Qua Sông & Suối · 8 Khối Modular Ghép Nối',
+    assetItems: [
+      'Đầu cầu gỗ dốc lên (nối từ nền cát/đường lên mặt cầu)',
+      'Nhịp giữa cầu gỗ có dây thừng (lặp lại N lần cho sông rộng tùy ý)',
+      'Nhịp cầu gỗ bị gãy sập (dùng làm đường cụt chặn biên hoặc bẫy map)',
+      'Cột trụ & khung lan can gỗ rời (chống đỡ đáy cầu / trang trí góc)',
+      'Đầu cầu đá đất nung Adobe Mexico (dành cho khu vực trung tâm / quảng trường)',
+      'Nhịp giữa cầu đá vòm lát đá cuội (lặp lại N lần đồng bộ đường đá)',
+      'Cầu ván gỗ hẹp mộc mạc (bắc qua suối nhỏ 1 ô)',
+      'Cọc gỗ buộc dây thừng & đèn lồng đặt hai bên đầu cầu làm dấu mốc',
+    ],
+    summary:
+      'Thay vì làm 1 cây cầu cố định chiều dài, bộ cầu này tách chuẩn thành 3 khối lắp ráp kinh điển của game dev (**Đầu cầu + N × Nhịp giữa + Đuôi cầu**), kèm cả phiên bản **Cầu gỗ sa mạc**, **Cầu đá vòm Adobe** cho khu vực phố chính, **Cầu ván hẹp** cho suối nhỏ và **Cầu gãy** để chặn lối đi một cách tự nhiên.',
+    pros: [
+      'Cấu trúc module chuẩn 100% quy trình làm map chuyên nghiệp: dev có thể ghép cầu dài 1 nhịp, 3 nhịp hay 5 nhịp mà không bị méo texture.',
+      'Có 2 chất liệu phân bậc khu vực: Cầu gỗ cho vùng ngoại ô/suối nhỏ và Cầu đá vòm Adobe cho vùng phố trung tâm hoặc đường vào khu Boss.',
+      'Khối Cầu gỗ gãy (ô 3) cực kỳ hữu ích cho Level Designer tạo biên bản đồ hợp lý về mặt thị giác.',
+    ],
+    honestFlaws: [
+      'AI có ghi nhãn chú thích tiếng Anh bên dưới từng khối cầu (và gõ nhầm "Repeater" thay vì "Repeatable") — khi dựng 3D chỉ cần cắt phần hình khối bên trên là sử dụng trực tiếp.',
+    ],
+    rigNote:
+      'Chiều rộng chuẩn mặt cầu khớp đúng chiều rộng đường đá (1 tile = 2m hoặc 1.5 tile = 3m) · Đặt pivot tại mép nối trục giữa để snap lưới trong Unity/Godot chính xác từng pixel.',
+    promptUsed:
+      'Clean 3D-ready modular game bridge construction kit asset sheet on pure white background, 8 isolated snap-together modular bridge blocks in 4x2 grid in Direction A matte cel-shaded style: wooden entry ramp, repeatable wooden middle span with rope railings, broken collapsed wooden end, wooden support pillar & post, terracotta adobe stone entry ramp, repeatable adobe stone arch middle span, narrow plank footbridge, and wooden anchor bollards with desert lantern.',
+  },
+  {
+    id: 'env_kit_mexico_boundaries',
+    code: 'ENV-05D · VÁCH ĐÁ CAO ĐỘ · CẦU THANG · HÀNG RÀO & BIÊN BẢN ĐỒ',
+    title: 'Bộ Khối Chốt Map Hoàn Chỉnh (Vách Đá, Bậc Thang, Rào & Điểm Thoát)',
+    subtitle: '8 khối bắt buộc để đóng khung 1 màn chơi hoàn chỉnh: Vách đá thẳng · Vách đá góc · Bậc thang · Cổng hẻm núi · Tường Adobe góc L · Hàng rào gỗ · Chốt Mafia · Bãi đón xe.',
+    aspect: '16:9',
+    targetSize: '2048 × 1152 PNG',
+    imageUrl: envKitMexicoBoundariesImg,
+    category: 'env_kit',
+    envZone: 'mexico',
+    roleTag: 'Đóng Biên Map, Tạo Cao Độ & Điểm Xuất Phát / Thoát Màn · 8 Khối Modular',
+    assetItems: [
+      '1. Khối vách đá sa mạc thẳng (đóng viền ngoài bản đồ tự nhiên)',
+      '2. Khối vách đá góc vuông 90° (bo góc cao nguyên / hẻm núi)',
+      '3. Khối bậc thang đá nối tầng thấp lên cao nguyên (tạo chiều sâu địa hình)',
+      '4. Cổng vòm hẻm núi đá tự nhiên (chuyển tiếp giữa các tiểu khu quái)',
+      '5. Tường gạch đất nung Adobe góc chữ L (quây khu phố / chốt địch)',
+      '6. Hàng rào gỗ sa mạc gồm đoạn nguyên & đoạn gãy (dẫn hướng lối đi)',
+      '7. Rào chắn chốt kiểm soát Mafia kẻ sọc tím-đỏ (chặn khu vực chưa đủ cấp)',
+      '8. Bãi đáp / Điểm xuất phát & đón xe thoát màn (đổi ký hiệu H thành P/icon xe)',
+    ],
+    summary:
+      'Đây là mảnh ghép cuối cùng mà dev thường thiếu khi bắt tay lắp 1 bản đồ hoàn chỉnh: dùng **Vách đá thẳng + Góc 90°** để bao kín 4 cạnh bản đồ thay cho bức tường vô hình, dùng **Bậc thang đá** tạo khu đất cao cho xạ thủ Cáo/Tắc Kè bắn xuống, dùng **Cổng hẻm núi & Rào Mafia** để phân chia khu vực cấp độ và **Ô bãi đáp** làm điểm xuất phát / gọi xe rút về căn cứ.',
+    pros: [
+      'Giải quyết triệt để mọi bài toán kỹ thuật khi ghép map hoàn chỉnh: biên map (vách đá), độ cao (bậc thang), phân khu (cổng đá + rào Mafia) và điểm dịch chuyển (bãi đáp).',
+      'Rào chắn Mafia kẻ sọc tím–đỏ (số 7) khớp tuyệt đối bộ màu phe địch — nhìn phát biết ngay chốt chặn có quái canh hoặc khu vực chưa mở khóa.',
+      'Khối vách đá mặt trên phẳng cát vàng đồng bộ 100% với màu ô cát của bộ ENV-05A.',
+    ],
+    honestFlaws: [
+      'Ô số 8 (bãi đón/xuất phát) đang vẽ chữ "H" màu vàng kiểu sân trực thăng — khi dựng 3D/texture trong game đổi ký hiệu chữ "H" thành mũi tên hoặc icon bánh xe/chữ "P" để khớp cốt truyện di chuyển bằng xe từ Nhà Xe.',
+      'AI có in số thứ tự 1–8 bên dưới từng khối (tiện đánh mã prefab khi bàn giao, chỉ cần cắt bỏ khi tách asset).',
+    ],
+    rigNote:
+      'Chiều cao khối vách đá đề xuất = 1.8× chiều cao Hải Cẩu để tạo cảm giác độ cao rõ rệt dưới góc camera 65° mà không che mất đường đi phía sau.',
+    promptUsed:
+      'Clean 3D-ready modular game map-boundary, elevation cliff, and perimeter barrier asset sheet on pure white background, 8 isolated blocks in 4x2 grid in Direction A matte cel-shaded style for Mexican desert maps: straight desert cliff wall, 90-degree cliff corner, stone stairs connecting lower sand to cliff terrace, desert canyon rock arch gateway, L-corner adobe mudbrick wall, straight & broken wooden ranch fence, crimson-purple Mafia checkpoint barricade, and stone extraction/spawn pad tile.',
+  },
+  {
+    id: 'env_kit_mexico_terrain',
+    code: 'ENV-04C · MEXICO — NỀN ĐẤT · ĐƯỜNG ĐÁ · GẠCH PHỐ',
+    title: 'Bộ Nền Đất Sa Mạc, Đường Đá Lát & Gạch Quảng Trường Mexico',
+    subtitle: '6 ô nền modular chuẩn Hướng A: Cát nứt khô · Đất đỏ sỏi · Đường mòn bánh xe · Đường đá thẳng · Góc cua đá · Sân gạch đất nung.',
+    aspect: '16:9',
+    targetSize: '2048 × 1152 PNG',
+    imageUrl: envKitMexicoTerrainImg,
+    category: 'env_kit',
+    envZone: 'mexico',
+    roleTag: 'Hệ Thống Lát Sàn & Dẫn Đường Vùng 1 Mexico · 6 Ô Modular Tile',
+    assetItems: [
+      'Nền đất cát vàng sa mạc có mảng đất khô nứt nhẹ',
+      'Nền đất sét đỏ Mexico rải sỏi đá nhỏ',
+      'Đường đất mòn có vệt bánh xe bán tải / xe van Mafia',
+      'Đường lát đá cuội sa mạc (đoạn thẳng dẫn nối giữa các tiểu khu)',
+      'Ô cua / góc cong đường đá lát modular',
+      'Sân gạch vuông đất nung Mexico bo viền đá (quảng trường trung tâm)',
+    ],
+    summary:
+      'Bộ nền đất và đường lát đá giúp phân lớp không gian rõ rệt cho toàn bộ Vùng 1 Mexico: dùng nền cát nứt & đất đỏ làm 60% mặt sàn trung tính, dùng đường đá lát và vệt bánh xe dẫn mắt người chơi tự nhiên từ cổng khu này sang cổng khu kế tiếp mà không cần mũi tên chỉ đường rườm rà.',
+    pros: [
+      'Tuân thủ tuyệt đối quy tắc màu nền 60% ấm dịu — Hải Cẩu Trắng (trắng/cyan), Mèo Blak (đen/vàng) và dàn Mafia Đỏ-Tím đều bật hẳn lên trên mọi ô gạch.',
+      'Hoàn toàn sạch chữ, sạch số, nét viền mảnh và mảng sáng tối 2 tông cel-shading phẳng lì không gây nhiễu thị giác dưới chân nhân vật.',
+      'Ô sân gạch gốm đất nung bo viền đá cực kỳ hợp để làm khu vực quảng trường chốt Boss hoặc bãi đậu xe bán tải.',
+    ],
+    honestFlaws: [
+      'Ô đường đá thẳng (hàng dưới trái) thiên tông vàng-cam trong khi ô cua cong (giữa) pha nhiều viên đá xám hơn — khi lên texture 3D thống nhất dùng chung đúng 3 màu đá (vàng cát · cam đất · xám ấm) để ghép nối thẳng ↔ cong liền mạch 100%.',
+    ],
+    rigNote:
+      'Tile chuẩn 4×4m (Seamless UV) · Làm nhẹ độ tương phản của đường kẻ gạch trong game (~75% opacity) để đạn bay và xu vàng rơi trên mặt đất luôn rõ nhất.',
+    promptUsed:
+      'Clean 3D-ready modular game terrain and road tile asset sheet on pure white background, 6 isolated square isometric ground slabs in Direction A low-poly matte cel-shaded style for Mexican Desert: cracked ochre sand ground tile, terracotta red-clay dirt tile with pebbles, dusty sandy trail with wheel ruts, straight desert cobblestone road, curved corner cobblestone road, and Mexican adobe town plaza square terracotta tile with stone border.',
+  },
+  {
+    id: 'env_kit_mexico_foliage',
+    code: 'ENV-04D · MEXICO — BỤI CỎ · CÂY BỤI · THẢM THỰC VẬT SA MẠC',
+    title: 'Bộ Bụi Cỏ Khô, Cây Thùa Agave, Xương Rồng & Đá Ven Đường Mexico',
+    subtitle: '8 mẫu thực vật & rải mặt đất: Cỏ khô vàng · Bụi ô-liu · Cỏ lăn Tumbleweed · Cây Agave · Tai thỏ · Xương rồng cầu · Cây hoa giấy · Đá cành khô.',
+    aspect: '16:9',
+    targetSize: '2048 × 1152 PNG',
+    imageUrl: envKitMexicoFoliageImg,
+    category: 'env_kit',
+    envZone: 'mexico',
+    roleTag: 'Thảm Thực Vật & Rải Ven Đường Vùng 1 Mexico · 8 Prefab Tự Nhiên',
+    assetItems: [
+      '1. Bụi cỏ khô vàng úa (rải ven tường & cạnh đường đá)',
+      '2. Bụi cây sa mạc lá xanh ô-liu (vật cản mềm / bụi phá hủy)',
+      '3. Bụi cỏ lăn Tumbleweed (có thể cho gió thổi lăn ngang màn chơi)',
+      '4. Cây thùa Agave xanh ngọc xám (biểu tượng thực vật Mexico)',
+      '5. Bụi xương rồng tai thỏ (Prickly Pear) nở hoa vàng-cam',
+      '6. Cụm xương rồng cầu (Barrel Cactus) kèm sỏi đỏ dưới gốc',
+      '7. Cây bụi hoa giấy / cây gỗ khô sa mạc thấp nở hoa cam-hồng',
+      '8. Cụm đá cát sa mạc & cành gỗ khô rải ven đường mòn',
+    ],
+    summary:
+      'Hoàn thiện lớp thảm thực vật và chi tiết rải sàn đậm chất Mexico để phá vỡ cảm giác trống trải của sa mạc: kết hợp cỏ khô vàng, bụi ô-liu, cây thùa Agave, xương rồng cầu/tai thỏ, bụi cỏ lăn Tumbleweed và cụm đá-cành khô xếp dọc hai bên đường đá lát.',
+    pros: [
+      'Đủ trọn bộ thực vật đặc trưng Mexico (Agave, Tumbleweed, Prickly Pear, Barrel Cactus, cây hoa giấy sa mạc) với bảng màu xanh ô-liu / xanh ngọc dịu không cạnh tranh với nhân vật.',
+      'Dễ phân vai gameplay: cỏ khô & sỏi đá làm đồ trang trí đi xuyên qua; bụi ô-liu, cây Agave và xương rồng làm vật phá hủy rơi tài nguyên phụ hoặc vật cản nhỏ.',
+      'Bụi cỏ lăn Tumbleweed (số 3) có thể làm hiệu ứng môi trường gió thổi lăn qua sân giao tranh cực đúng chất cao bồi Mexico.',
+    ],
+    honestFlaws: [
+      'AI tự thêm số thứ tự 1–8 bên dưới từng cụm thực vật — chỉ cần cắt sạch nền khi tách prefab 3D.',
+      'Cỏ lăn Tumbleweed (số 3) và cụm hoa giấy (số 7) đang có khá nhiều nét mảnh bên trong — khi dựng model low-poly 3D gom lại thành 3–4 mảng khối lớn đơn giản để giữ mượt và không bị rít nét ở cỡ 140px.',
+    ],
+    rigNote:
+      'Budget đề xuất: ~100–350 tris/cụm · Cỏ khô & bụi ô-liu gắn shader đung đưa nhẹ theo gió sa mạc (vertex sway) tốn rất ít hiệu năng.',
+    promptUsed:
+      'Clean 3D-ready game environment foliage and ground scatter asset sheet on pure white background, 8 isolated isometric Mexican desert plants, bushes, grass and rocks in Direction A low-poly matte cel-shaded style: dry golden grass tuft, muted olive desert bush shrub, round brown tumbleweed ball, blue-green Mexican Agave rosette, prickly pear cactus with yellow blossoms, ribbed barrel cactus with red pebbles, gnarled low desert tree with terracotta-pink bougainvillea flowers, and sandstone rock cluster with dry wooden branch.',
+  },
   {
     id: 'env_kit_mexico_logistics',
     code: 'ENV-04A · MEXICO — XE CỘ · CONTAINER · TRẠM XĂNG DẦU',
@@ -858,7 +1199,10 @@ ${b.honestFlaws.map((f) => `  - ${f}`).join('\n')}
   )
   .join('\n\n')}
 
-## 5. Chiến lược Art phục vụ Giữ chân & Monetization
+## 5. Cẩm Nang 8 Lớp Ghép Bản Đồ Hoàn Chỉnh Cho Dev (Top-Down Duckov)
+${MAP_ASSEMBLY_LAYERS.map((l) => `- **${l.layer}** (${l.kitRef}): ${l.whyNeeded}`).join('\n')}
+
+## 6. Chiến lược Art phục vụ Giữ chân & Monetization
 ${RETENTION_PILLARS.map((p) => `- **${p.number}. ${p.title}:** ${p.detail}`).join('\n')}
 `;
 }

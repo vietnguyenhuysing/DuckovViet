@@ -20,6 +20,7 @@ import {
   ENV_ASSET_BOARDS,
   EnvZoneId,
   FORBIDDEN_PROMPT_TERMS,
+  MAP_ASSEMBLY_LAYERS,
   MASTER_DIRECTION_A_BOARD,
   RETENTION_PILLARS,
   TURNAROUND_BOARDS,
@@ -28,6 +29,7 @@ import {
   WeaponClassId,
   WORLD_BOARDS,
 } from '../art/artData';
+import { TileSlicerPanel } from './TileSlicerPanel';
 
 export type ArtSection = 'weapons' | 'turnarounds' | 'assets' | 'worlds' | 'overview';
 type QaMode = 'normal' | 'scale140' | 'silhouette';
@@ -51,6 +53,7 @@ export const ArtBibleView: React.FC<ArtBibleViewProps> = ({
   const [envFilter, setEnvFilter] = useState<EnvFilter>('all');
   const [weaponFilter, setWeaponFilter] = useState<WeaponFilter>('all');
   const [showTemplateCompare, setShowTemplateCompare] = useState(false);
+  const [showMapGuide, setShowMapGuide] = useState(true);
 
   const getQaMode = (id: string): QaMode => qaModes[id] || 'normal';
   const setQaMode = (id: string, mode: QaMode) =>
@@ -282,6 +285,13 @@ export const ArtBibleView: React.FC<ArtBibleViewProps> = ({
               </div>
             )}
 
+            {board.tileSliceSpec && (
+              <TileSlicerPanel
+                imageUrl={board.imageUrl}
+                spec={board.tileSliceSpec}
+              />
+            )}
+
             {board.rigNote && (
               <p className="text-xs text-sky-300 font-medium leading-relaxed">
                 Kỹ thuật 3D & Rig: {board.rigNote}
@@ -492,33 +502,86 @@ export const ArtBibleView: React.FC<ArtBibleViewProps> = ({
                 </p>
               </div>
 
-              <div className="flex items-center gap-1 p-1 rounded-xl bg-[#14191F] border border-[#26303A] overflow-x-auto max-w-full">
-                {(
-                  [
-                    { id: 'all', label: `Tất cả (${ENV_ASSET_BOARDS.length})` },
-                    { id: 'mexico', label: `Vùng 1 Mexico (${mexicoCount})` },
-                    { id: 'prison', label: `Nhà Ngục (${prisonCount})` },
-                    { id: 'base', label: `Căn Cứ (${baseCount})` },
-                  ] as const
-                ).map((f) => {
-                  const active = envFilter === f.id;
-                  return (
-                    <button
-                      key={f.id}
-                      type="button"
-                      onClick={() => setEnvFilter(f.id)}
-                      className={`min-h-[38px] px-3.5 rounded-lg text-xs font-semibold transition whitespace-nowrap shrink-0 ${
-                        active
-                          ? 'bg-sky-400 text-[#0D1115]'
-                          : 'text-[#A4B1BD] hover:text-white'
-                      }`}
-                    >
-                      {f.label}
-                    </button>
-                  );
-                })}
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="flex items-center gap-1 p-1 rounded-xl bg-[#14191F] border border-[#26303A] overflow-x-auto max-w-full">
+                  {(
+                    [
+                      { id: 'all', label: `Tất cả (${ENV_ASSET_BOARDS.length})` },
+                      { id: 'mexico', label: `Vùng 1 Mexico (${mexicoCount})` },
+                      { id: 'prison', label: `Nhà Ngục (${prisonCount})` },
+                      { id: 'base', label: `Căn Cứ (${baseCount})` },
+                    ] as const
+                  ).map((f) => {
+                    const active = envFilter === f.id;
+                    return (
+                      <button
+                        key={f.id}
+                        type="button"
+                        onClick={() => setEnvFilter(f.id)}
+                        className={`min-h-[38px] px-3.5 rounded-lg text-xs font-semibold transition whitespace-nowrap shrink-0 ${
+                          active
+                            ? 'bg-sky-400 text-[#0D1115]'
+                            : 'text-[#A4B1BD] hover:text-white'
+                        }`}
+                      >
+                        {f.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setShowMapGuide((prev) => !prev)}
+                  className={`min-h-[46px] px-4 rounded-xl text-xs font-semibold border flex items-center gap-2 transition whitespace-nowrap ${
+                    showMapGuide
+                      ? 'bg-sky-500/15 border-sky-400 text-sky-300'
+                      : 'bg-[#161C22] border-[#2B3540] text-[#C5D1DC] hover:text-white'
+                  }`}
+                >
+                  <Layers className="w-4 h-4 shrink-0" />
+                  <span>{showMapGuide ? 'Ẩn Checklist 8 Lớp Ghép Map' : 'Xem Checklist 8 Lớp Ghép Map'}</span>
+                </button>
               </div>
             </div>
+
+            {/* 8-Layer Complete Top-Down Map Assembly Blueprint for Devs */}
+            {showMapGuide && (
+              <div className="p-5 rounded-2xl bg-[#14191F] border border-[#293542] space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                  <div>
+                    <p className="text-xs font-semibold text-sky-400">
+                      Cẩm Nang Ghép Bản Đồ Hoàn Chỉnh Cho Dev (Unity / Godot / Top-Down 65°)
+                    </p>
+                    <h2 className="font-display text-2xl font-bold text-[#F4F7FA] mt-0.5">
+                      8 Lớp Môi Trường Bắt Buộc Để Lắp Ra 1 Map Chơi Được Hoàn Chỉnh
+                    </h2>
+                  </div>
+                  <p className="text-xs text-[#9AA8B5]">
+                    Tất cả 8 lớp đều đã có bộ Asset tách rời sẵn sàng tải bên dưới.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                  {MAP_ASSEMBLY_LAYERS.map((item, idx) => (
+                    <div
+                      key={idx}
+                      className="p-3.5 rounded-xl bg-[#192027] border border-[#26313D] space-y-1.5"
+                    >
+                      <p className="font-mono-num text-[11px] font-bold text-amber-400">
+                        {item.kitRef}
+                      </p>
+                      <h3 className="text-xs font-bold text-[#F4F7FA] leading-snug">
+                        {item.layer}
+                      </h3>
+                      <p className="text-xs text-[#A9B7C4] leading-relaxed">
+                        {item.whyNeeded}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <div className="grid grid-cols-1 gap-7">
               {filteredEnvKits.map((board) => renderBoardCard(board))}

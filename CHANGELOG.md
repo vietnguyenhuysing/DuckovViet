@@ -4,6 +4,57 @@ Ghi nhận đầy đủ mọi đợt thiết kế Art, tài sản hình ảnh v�
 
 ---
 
+## [2026-12-23] — Thêm Kẻ Địch Heo Rừng Mặc Vest Cầm Shotgun (`MF-07 / MAFIA BOAR`)
+
+### Đã hoàn thiện
+- **MF-07 / MAFIA BOAR (Nhân vật mới · 5 Góc Dựng 3D):** Thiết kế gã hộ vệ Mafia tầm gần — Heo Rừng đỏ thẫm chuẩn Hướng A, vai rộng (~1.25× lính thường), mặc bộ vest tím than lịch lãm (sơ mi trắng, cà vạt đỏ), cặp nanh ngà cong, bờm đầu dựng tối màu, đuôi xoắn và hai tay cầm **khẩu Shotgun bơm báng gỗ** đồng bộ 100% không gian 3D trên cả 5 góc (`FRONT · BACK · SIDE · TOP · 3/4 VIEW`).
+- Đã lọc loại bản thử `v1` (lỗi súng nằm sau gáy ở góc `TOP`), chốt bản `v2` sạch lỗi và đưa lên đầu tab **5 Góc 3D (9)**, đồng bộ tự động vào file xuất Báo Cáo Hướng A.
+
+### Files đã thêm / chỉnh sửa
+- `src/assets/images/sheet_mafia_boar_v2_1798082053754.jpg` *(mới)* — Bảng 5 góc MF-07 Heo Rừng Mặc Vest Cầm Shotgun (bản chọn chính thức)
+- `src/art/artData.ts` *(sửa)* — Thêm `MF-07 / MAFIA BOAR` lên đầu `TURNAROUND_BOARDS`
+- `src/App.tsx` *(sửa)* — Đặt tab mặc định hiển thị `turnarounds` để xem ngay nhân vật mới
+- `CHANGELOG.md` *(sửa)* — Ghi nhận đợt cập nhật mới
+
+---
+
+## [2026-12-23] — Bộ Ghép Map Hoàn Chỉnh Cho Dev: Tileset Cắt Rời (Nền · Đường · Sông · Đá Cuội), Cầu Modular & Vách Đá Biên Map (`ENV-05A → ENV-05D`)
+
+### Đã hoàn thiện
+- **ENV-05A · Tileset Top-Down 12 Ô Cắt Rời (Nền Đất · Đường Đá · Quảng Trường):** Chuyển sang dạng ô vuông phẳng 100% (4×3) kèm công cụ **Cắt Sẵn Từng Ô Rời (`TileSlicerPanel`)** cho dev bấm tải trực tiếp từng ô `512×512 PNG` sạch viền đen.
+- **ENV-05B · Tileset Sông, Suối, Đá Cuội & Lối Lội Suối (8 Ô Cắt Rời):** Sông thẳng, khúc cua 90°, giao nhánh, hồ ốc đảo, suối nông xếp phiến đá bước chân, bờ đá cuội, cụm đá giữa dòng và đầu nguồn có sậy — tích hợp sẵn công cụ cắt tải từng ô `512×512 PNG`.
+- **ENV-05C · Bộ Cầu Chia Khối Modular (8 Khối):** Tách riêng Đầu cầu · Nhịp giữa lặp vô hạn · Cầu gãy · Trụ lan can cho cả **Cầu gỗ sa mạc**, **Cầu đá vòm Adobe**, **Cầu ván suối nhỏ** và **Cọc buộc dây/đèn lồng đầu cầu**.
+- **ENV-05D · Vách Đá Cao Độ, Bậc Thang, Hàng Rào & Biên Bản Đồ (8 Khối):** Vách đá thẳng, vách đá góc 90°, bậc thang nối tầng cao, cổng hẻm núi đá, tường Adobe góc L, hàng rào gỗ nguyên/gãy, chốt chặn Mafia tím-đỏ và bãi đáp/điểm xuất phát.
+- **Cẩm Nang 8 Lớp Ghép Bản Đồ Hoàn Chỉnh Cho Dev:** Thêm bảng hướng dẫn trực quan 8 lớp bắt buộc (từ Nền đất → Đường → Sông suối → Cầu → Vách đá/Biên map → Vật cản → Thực vật → Mốc gameplay) ngay đầu tab **Môi Trường** và trong file xuất Báo Cáo Hướng A.
+
+### Files đã thêm / chỉnh sửa
+- `src/assets/images/tile_kit_mexico_roads_1798081261130.jpg` *(mới)* — Tileset ENV-05A 12 ô nền đất, đường đá & quảng trường
+- `src/assets/images/tile_kit_mexico_river_1798081257496.jpg` *(mới)* — Tileset ENV-05B 8 ô sông, suối, đá cuội & lối lội suối
+- `src/assets/images/env_kit_mexico_bridges_1798081264686.jpg` *(mới)* — Bộ ENV-05C 8 khối cầu gỗ & cầu đá Adobe ghép nối
+- `src/assets/images/env_kit_mexico_boundaries_1798081265157.jpg` *(mới)* — Bộ ENV-05D 8 khối vách đá, bậc thang, hàng rào & biên bản đồ
+- `src/components/TileSlicerPanel.tsx` *(mới)* — Công cụ tự động tách lưới và tải rời từng ô vuông 512×512 PNG cho dev
+- `src/art/artData.ts` *(sửa)* — Thêm `TileSliceSpec`, `MAP_ASSEMBLY_LAYERS` và 4 bộ `ENV-05A` → `ENV-05D`
+- `src/components/ArtBibleView.tsx` *(sửa)* — Tích hợp `TileSlicerPanel` và khung Checklist 8 Lớp Ghép Map trong tab Môi Trường
+- `CHANGELOG.md` *(sửa)* — Ghi nhận đợt cập nhật mới
+
+---
+
+## [2026-12-23] — Thêm Nền Đất, Đường Đá & Thảm Bụi Cỏ Sa Mạc Mexico (`ENV-04C`, `ENV-04D`)
+
+### Đã hoàn thiện
+- **ENV-04C · Nền Đất, Đường Đá Lát & Gạch Quảng Trường Mexico (6 ô modular):** Nền đất cát khô nứt nhẹ, nền đất đỏ pha sỏi, đường đất mòn có vệt bánh xe, đường lát đá cuội thẳng, ô cua đường đá lát và sân gạch vuông đất nung bo viền đá.
+- **ENV-04D · Bụi Cỏ, Thực Vật & Đá Ven Đường Mexico (8 prefab):** Bụi cỏ khô vàng, bụi cây sa mạc lá ô-liu, bụi cỏ lăn Tumbleweed, cây thùa Agave, xương rồng tai thỏ nở hoa, cụm xương rồng cầu + sỏi đỏ, cây bụi hoa giấy sa mạc thấp và cụm đá cát kèm cành gỗ khô.
+- Đưa `ENV-04C` và `ENV-04D` lên đầu tab **Môi Trường (8)** (bộ lọc `Vùng 1 Mexico (5)` tự động cập nhật) và đồng bộ file xuất Báo Cáo Hướng A.
+
+### Files đã thêm / chỉnh sửa
+- `src/assets/images/env_kit_mexico_terrain_1798080404609.jpg` *(mới)* — Bộ ENV-04C Nền đất, đường đá & gạch phố Mexico
+- `src/assets/images/env_kit_mexico_foliage_1798080406691.jpg` *(mới)* — Bộ ENV-04D Bụi cỏ khô, Agave, xương rồng & đá ven đường Mexico
+- `src/art/artData.ts` *(sửa)* — Thêm `ENV-04C` và `ENV-04D` vào đầu `ENV_ASSET_BOARDS`
+- `src/App.tsx` *(sửa)* — Đặt tab mặc định hiển thị `assets` để xem ngay 2 bộ nền đất & thực vật Mexico mới
+- `CHANGELOG.md` *(sửa)* — Ghi nhận đợt cập nhật mới
+
+---
+
 ## [2026-12-23] — Cập Nhật Cáo Sa Mạc Cầm Súng Trường (`MF-02`) & Thêm Thỏ Cầm Súng Ngắn (`MF-06`)
 
 ### Đã hoàn thiện
