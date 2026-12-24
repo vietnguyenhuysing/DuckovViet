@@ -56,6 +56,10 @@ import eqSealGearImg from '../assets/images/eq_seal_gear.jpg';
 import eqGearPartsImg from '../assets/images/eq_gear_parts.jpg';
 import eqGearIconsImg from '../assets/images/eq_gear_icons.jpg';
 import eqGachaChestsImg from '../assets/images/eq_gacha_chests.jpg';
+import forgeMockupImg from '../assets/images/forge_mockup.jpg';
+import forgeBackImg from '../assets/images/forge_back.jpg';
+import forgeUiKitImg from '../assets/images/forge_ui_kit.jpg';
+import forgeMergeTableImg from '../assets/images/forge_merge_table.jpg';
 import worldPrisonImg from '../assets/images/topdown_prison_duckov_1798045825653.jpg';
 import worldBaseImg from '../assets/images/topdown_base_duckov_1798045832591.jpg';
 import worldMexicoImg from '../assets/images/animo_seal_mexico_1798045464473.jpg';
@@ -1579,6 +1583,116 @@ export const WEAPON_BOARDS: ConceptBoard[] = [
 ];
 
 export const WORLD_BOARDS: ConceptBoard[] = [
+  {
+    id: 'forge_ui_mockup',
+    code: 'FRG-01 · PHÁC THẢO MÀN HÌNH NHÀ RÈN (`game/ui/forge/forge_mockup.png`)',
+    title: 'Thiết Kế Lại Màn Hình Nhà Rèn Đồng Bộ Biển Hiệu Xưởng Rèn (1920 × 1080)',
+    subtitle: 'Ván gỗ nâu đỏ · Viền thép xanh chì · Góc bọc cam đinh tán · 3 tab · 5 thẻ súng · Bàn rèn đá–thép & 2 nút chính hoàn toàn trống chữ.',
+    aspect: '16:9',
+    targetSize: '1920 × 1080 PNG',
+    imageUrl: forgeMockupImg,
+    category: 'world',
+    assetItems: [
+      'Khung ngoài: Ván gỗ nâu đỏ dày bọc góc thép & đinh tán cam khớp 100% với `sign_forge.png`',
+      'Bố cục giữ nguyên thao tác game: 3 tab lớn trên trái · Nút đóng vuông trên phải · Cột 5 thẻ súng bên trái · Khu hiển thị bàn rèn 2/3 bên phải',
+      'Chi tiết khu hiển thị: Bục đá–thép có ánh đèn êm cho 1 súng · 2 thanh chỉ số · 3 ô nguyên liệu · 2 nút chính (xanh da trời + vàng ấm)',
+      'Hậu cảnh xưởng rèn ấm tối: Lò gạch cháy cam êm góc trái · Đe rèn góc phải',
+    ],
+    summary:
+      'Bản phác chốt phong cách toàn màn hình (`1920 × 1080 PNG`) tại `game/ui/forge/forge_mockup.png` dựa trên bố cục thực tế của màn hình Nhà rèn hiện có (`nha-ren-sung.png`) và chất liệu biển hiệu `sign_forge.png`. Toàn bộ thẻ, dải chỉ số, ô nguyên liệu và nút bấm đều để trống hoàn toàn không có chữ, số hay vũ khí để làm chuẩn đồng bộ cho phông nền, bộ 8 mảnh UI cắt rời và bàn ghép đồ bên dưới.',
+    pros: [
+      'Nâng cấp trọn vẹn cảm giác xưởng rèn thủ công ấm cúng thay cho khung phẳng cũ, đồng bộ 100% với bảng hiệu `sign_forge.png` trên đảo.',
+      'Giữ nguyên vị trí các vùng chạm lớn và bề mặt nền tối dịu giúp chữ trắng/xanh/vàng trong game nổi bật cực dễ đọc.',
+      'Hoàn toàn sạch chữ, số, nhân vật và hạt sáng thừa.',
+    ],
+    honestFlaws: [
+      'Trong bản phác chốt kiểu này 3 tab trên cùng mang màu gỗ ấm — khi ghép trong game dev dùng 2 mảnh `tab.png` (thép tối) và `tab_on.png` (xanh da trời sáng) tách rời ở mục `FRG-03` để phân biệt tab đang chọn rõ hơn.',
+    ],
+    promptUsed:
+      'Mobile game UI screen mock-up, landscape 16:9, 1920x1080, redesign of nha-ren-sung.png in the material style of sign_forge.png (reddish-brown wood planks, dark steel trim, orange riveted corners), keeping 3 top-left tabs, top-right close button, 5 left weapon cards, right stone-steel workbench display, 2 stat strips, 3 material boxes, sky-blue + yellow bottom buttons, dim workshop behind with furnace left and anvil right, completely empty with no text, no weapons.',
+  },
+  {
+    id: 'forge_workshop_back',
+    code: 'FRG-02 · PHÔNG NỀN XƯỞNG RÈN (`game/ui/forge/forge_back.png`)',
+    title: 'Phông Xưởng Rèn Ấm Tối Chừa Khoảng Trống Cho Bảng Menu (1920 × 1080)',
+    subtitle: 'Lò gạch ánh cam bên trái · Đe sắt trên gốc cây & giá dụng cụ bên phải · 2/3 giữa tường gỗ & sàn đá tối êm ít tương phản.',
+    aspect: '16:9',
+    targetSize: '1920 × 1080 PNG',
+    imageUrl: forgeBackImg,
+    category: 'world',
+    assetItems: [
+      'Góc trái: Lò rèn xây gạch ánh lửa cam phẳng dịu mắt',
+      'Góc phải: Đe rèn nặng đặt trên gốc cây có búa gác trên mặt đe + giá gỗ treo dụng cụ rèn đơn giản',
+      '2/3 chính giữa: Tường ván gỗ nâu tối & sàn đá trơn độ tương phản thấp để ốp bảng menu Nhà rèn lên trên',
+    ],
+    summary:
+      'Tranh nền xưởng rèn kích thước chuẩn `1920 × 1080 PNG` tại `game/ui/forge/forge_back.png`, đồng bộ hoàn toàn ánh sáng và bảng màu gỗ nâu đỏ – thép xanh chì của `forge_mockup.png`. Không có UI, không nhân vật, không vũ khí và không khói/hạt nhiễu.',
+    pros: [
+      'Hai cụm chi tiết chính (lò rèn trái & đe–giá dụng cụ phải) nằm gọn hai rìa khung hình nên luôn ló ra cực đẹp hai bên khung menu.',
+      'Khoảng giữa tối êm, ít chi tiết nên kể cả khi đổi kích cỡ khung UI trên nhiều tỷ lệ màn hình điện thoại vẫn không rối mắt.',
+    ],
+    honestFlaws: [
+      'Trên màn hình tỉ lệ siêu rộng (20:9 / 21:9), dev nên đặt chế độ scale `cover` căn giữa để cả lò rèn lẫn đe sắt luôn nằm vừa vặn hai mép.',
+    ],
+    promptUsed:
+      'Game background illustration, 16:9, 1920x1080, cosy blacksmith workshop matching forge_mockup.png: brick furnace with flat calm orange glow far left, heavy dark anvil on tree stump with hammer and wooden tool rack far right, empty low-contrast dim wooden wall and stone floor in middle two thirds, no UI, no text, no characters, no smoke, no particles.',
+  },
+  {
+    id: 'forge_ui_plates_kit',
+    code: 'FRG-03 · BỘ 8 MẢNH KHUNG & NÚT NHÀ RÈN (`game/ui/forge/*.png`)',
+    title: '8 Tấm UI 9-Slice Tách Nền Trong Suốt (Panel · Card · Tab · Button · Slot)',
+    subtitle: 'panel · card · card_on · tab · tab_on · button · button_off · slot (viền #9CA3AF chuẩn đổi màu 5 bậc).',
+    aspect: '1:1',
+    targetSize: '8 file PNG trong suốt',
+    imageUrl: forgeUiKitImg,
+    category: 'world',
+    assetItems: [
+      'panel.png — Khung bảng lớn 4:3, lòng thép xanh chì, viền gỗ nâu đỏ & góc cam đinh tán',
+      'card.png & card_on.png — Thẻ rộng 4:1 (476×147) đồng kích thước: viền gỗ thường & viền xanh da trời khi chọn',
+      'tab.png & tab_on.png — Tấm tab 5:3 (282×170) đồng kích thước: thép tối & xanh da trời sáng khi bật',
+      'button.png & button_off.png — Nút chính 5:1 (972×141) đồng kích thước: vàng ấm có cạnh dưới đậm & thép tối khi khóa',
+      'slot.png — Ô đồ vuông 1:1 (256×256) lòng tối, viền phẳng chính xác màu #9CA3AF để đổi màu 5 bậc hiếm',
+    ],
+    summary:
+      'Trọn bộ 8 tấm thành phần giao diện trực diện đối xứng hoàn toàn, phần cạnh giữa và lòng phẳng đều để kéo giãn 9-slice trong engine mà không méo đinh tán góc. Tất cả đã cắt tách nền trong suốt sạch 100% (không chữ, không icon, không bóng đổ) vào `game/ui/forge/`, riêng `slot.png` được vẽ sắc nét `256 × 256` chuẩn mã màu viền `#9CA3AF` giúp game tô màu 5 bậc phẩm chất chính xác từng pixel.',
+    pros: [
+      'Các cặp trạng thái (`card`/`card_on`, `tab`/`tab_on`, `button`/`button_off`) đã khóa khớp 100% kích thước pixel để chuyển trạng thái không bị giật khung.',
+      'Ô `slot.png` dùng chính xác viền xám phẳng `#9CA3AF` không nén nhiễu màu, tương thích tuyệt đối với cơ chế nhuộm màu 5 bậc của màn Ghép đồ (`nha-ren-ghep.png`).',
+      'Mọi mảnh đều có viền đen dày khép kín, phẳng sạch và đồng bộ 100% chất liệu với `sign_forge.png`.',
+    ],
+    honestFlaws: [
+      'Cặp `tab.png` & `tab_on.png` có gờ nhỏ nhô lên ở giữa cạnh trên tạo dáng thẻ hồ sơ xưởng rèn rất cá tính — nếu kéo ngang rộng bằng 9-slice, dev nên cắt 9-slice dọc 2 cánh trái/phải hoặc giữ tỷ lệ 5:3 nguyên bản.',
+    ],
+    promptUsed:
+      'Game UI kit on flat chroma magenta (#FF00FF) with 8 symmetrical empty 9-slice plates matching forge_mockup.png and sign_forge.png: panel (4:3), card & card_on (4:1), tab & tab_on (5:3), button & button_off (5:1), square slot (1:1 with exact #9CA3AF rim), sliced into 8 transparent PNGs in game/ui/forge/.',
+  },
+  {
+    id: 'forge_merge_table',
+    code: 'FRG-04 · BÀN GHÉP 5 MÓN THÀNH 1 (`game/ui/forge/merge_table.png`)',
+    title: 'Bàn Rèn Tròn Ghép 5 Món Thành 1 (1024 × 1024 PNG Trong Suốt)',
+    subtitle: '1 ô tròn lớn ở tâm trên mặt đe thép · 5 ô tròn nhỏ xung quanh xếp đều hình ngũ giác · Vành gỗ nâu đỏ bọc thép đinh tán cam.',
+    aspect: '1:1',
+    targetSize: '1024 × 1024 PNG',
+    imageUrl: forgeMergeTableImg,
+    category: 'world',
+    assetItems: [
+      'Tâm bàn: 1 hốc tròn lớn hoàn toàn trống đặt giữa mặt đe thép xanh chì',
+      'Vòng ngoài: 5 hốc tròn nhỏ xếp đối xứng đều 5 đỉnh ngũ giác, nối bằng rãnh thép tối phẳng (không phát sáng)',
+      'Vành ngoài: Vòng gỗ nâu đỏ kèm 4 đai thép gắn đinh tán cam đồng bộ 100% với `panel.png` & `sign_forge.png`',
+    ],
+    summary:
+      'Bàn rèn tròn nhìn thẳng từ mặt trước (`1024 × 1024 PNG` nền trong suốt sạch) tại `game/ui/forge/merge_table.png`, phục vụ trực tiếp trang **Ghép đồ** (`nha-ren-ghep.png`) để 5 món nguyên liệu bay từ 5 hốc ngoài hội tụ vào hốc lớn giữa bàn rồi bật ra món nâng bậc. Tất cả 6 hốc đều tối phẳng, trống hoàn toàn không có đồ hay ánh sáng sẵn.',
+    pros: [
+      'Bố cục đối xứng tròn tuyệt đối, căn giữa chuẩn xác trong khung `1024 × 1024` giúp dev tính tọa độ 5 đỉnh ngũ giác quanh tâm `(512, 512)` cực dễ.',
+      'Màu sắc gỗ nâu đỏ + đai thép đinh tán cam khớp hoàn hảo khi đặt trên `panel.png` của Nhà rèn.',
+      'Tách nền trên phông chroma hồng `#FF00FF` cho đường viền ngoài sắc nét 100%, không bóng đổ thừa.',
+    ],
+    honestFlaws: [
+      '5 rãnh thép phẳng đang nối liền 5 hốc ngoài thành vòng ngũ giác ôm quanh hốc trung tâm thay vì 5 rãnh nan hoa đâm thẳng vào tâm — tổng thể rất gọn đẹp và không rối phần trung tâm khi chạy hiệu ứng 5 món bay hội tụ.',
+    ],
+    promptUsed:
+      'Single game UI illustration on flat chroma magenta (#FF00FF), 1024x1024, straight front view: round forging table for merging 5 items into 1, large round empty socket in center on dark steel anvil plate, five smaller round empty sockets spaced evenly in a pentagon connected by flat non-glowing dark steel grooves, reddish-brown wooden outer ring with dark steel fittings and orange rivets matching forge_mockup.png, transparent PNG.',
+  },
   {
     id: 'eq_seal_gear',
     code: 'EQ-01 · HẢI CẨU MẶC ĐỦ 4 MÓN TRANG BỊ (`game/gear/seal_gear.png`)',

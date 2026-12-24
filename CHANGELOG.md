@@ -4,6 +4,24 @@ Ghi nhận đầy đủ mọi đợt thiết kế Art, tài sản hình ảnh v�
 
 ---
 
+## [2026-12-24] — Thiết Kế Lại Trọn Bộ Giao Diện Màn Hình Nhà Rèn (`game/ui/forge/`)
+
+### Đã hoàn thiện
+- **Bản phác toàn màn hình Nhà rèn (`game/ui/forge/forge_mockup.png` — `1920 × 1080 PNG` & `src/assets/images/forge_mockup.jpg`):** Thiết kế lại màn hình Nhà rèn từ ảnh chụp game thực tế (`nha-ren-sung.png`, `nha-ren-ghep.png`) theo đúng chất liệu gỗ nâu đỏ, khung thép xanh chì & góc cam đinh tán của biển hiệu `sign_forge.png`. Giữ đủ bố cục 3 tab, nút đóng, 5 thẻ súng, bàn rèn hiển thị súng, 2 dải chỉ số, 3 ô nguyên liệu và 2 nút chính hoàn toàn trống chữ.
+- **Phông nền xưởng rèn (`game/ui/forge/forge_back.png` — `1920 × 1080 PNG` & `src/assets/images/forge_back.jpg`):** Xưởng rèn ấm tối với lò gạch phát sáng cam êm góc trái, đe sắt trên gốc cây & giá dụng cụ góc phải, 2/3 giữa tường gỗ & sàn đá ít tương phản để ốp bảng menu lên trên.
+- **Bộ 8 mảnh UI 9-slice tách nền trong suốt (`game/ui/forge/*.png` & `src/assets/images/forge_ui_kit.jpg`):**
+  - `panel.png` (`650×473`), `card.png` & `card_on.png` (`476×147`), `tab.png` & `tab_on.png` (`282×170`), `button.png` & `button_off.png` (`972×141`)
+  - `slot.png` (`256×256`, lòng tối, viền phẳng chính xác mã màu `#9CA3AF` để game tự đổi màu 5 bậc hiếm)
+- **Bàn rèn ghép 5 món thành 1 (`game/ui/forge/merge_table.png` — `1024 × 1024 PNG` nền trong suốt & `src/assets/images/forge_merge_table.jpg`):** Bàn rèn tròn đối xứng tâm có 1 hốc lớn ở giữa, 5 hốc nhỏ xếp đều hình ngũ giác cùng vành gỗ bọc đai thép đinh tán cam, 6 hốc tối phẳng hoàn toàn trống cho hiệu ứng ghép đồ.
+
+### Files đã thêm / chỉnh sửa
+- `game/ui/forge/forge_mockup.png` (`1920×1080`), `game/ui/forge/forge_back.png` (`1920×1080`), `game/ui/forge/merge_table.png` (`1024×1024` trong suốt) *(mới)*
+- `game/ui/forge/{panel,card,card_on,tab,tab_on,button,button_off,slot}.png` *(mới — 8 file PNG nền trong suốt)*
+- `src/assets/images/{forge_mockup,forge_back,forge_ui_kit,forge_merge_table}.jpg` *(mới)*
+- `src/art/artData.ts`, `CHANGELOG.md` *(sửa)*
+
+---
+
 ## [2026-12-24] — Hoàn Thiện Bộ Art Trang Bị Hải Cẩu & Rương Gacha (`game/gear/`)
 
 ### Đã hoàn thiện
