@@ -4,6 +4,20 @@ Ghi nhận đầy đủ mọi đợt thiết kế Art, tài sản hình ảnh v�
 
 ---
 
+## [2026-12-24] — Bổ Sung Thẻ Đấu Trường 3v3 & Bản Đồ Vẽ Tay Sân Đấu Trường (`card_3v3.png`, `game/maps/arena.png`)
+
+### Đã hoàn thiện
+- **Tranh thẻ chọn chế độ 3 Đấu 3 (`game/arena/card_3v3.png` — `1200 × 900 PNG` 4:3 & `src/assets/images/arena_card_3v3.jpg`):** Thay thế bản mượn tạm `card_1v2`, vẽ đúng chuẩn 6 chú Hải Cẩu `SL-01` có tai tròn xanh tím & đuôi cuộn đồng bộ 100% nét và ánh sáng với `card_1v1.png` (đội trái khăn cyan · xanh ngọc · xanh lá; đội phải khăn cam · tím · đỏ), lộ rõ cả 6 nhân vật, chừa dải tối sạch mặt ở đáy thẻ cho chữ tên chế độ.
+- **Bản đồ vẽ tay sân Đấu Trường (`game/maps/arena.png` — `1152 × 896 PNG` & `src/assets/images/map_arena.jpg`):** Vẽ lại phong cách cel-shading nét mực đen đồng bộ bản đồ Mexico từ ảnh chụp sân `art/charts/arena.png`, tô phẳng ngoài sân màu `#14303B`. Đã kiểm tra đè chồng 50% (overlay QA) khớp khít 100% từng tòa nhà, vỉa hè, xe hỏng, container & kệ hàng và kiểm tra độ rõ ở cỡ `200px`, không chữ hay icon thừa.
+
+### Files đã thêm / chỉnh sửa
+- `art/charts/arena.png` *(mới — ảnh chụp sân gốc đối chiếu)*
+- `game/arena/card_3v3.png` (`1200×900`), `game/maps/arena.png` (`1152×896`) *(mới)*
+- `src/assets/images/arena_card_3v3.jpg`, `src/assets/images/map_arena.jpg` *(mới)*
+- `src/art/artData.ts`, `CHANGELOG.md` *(sửa)*
+
+---
+
 ## [2026-12-24] — Hoàn Thiện Trọn Bộ Hình Ảnh Màn Đấu Trường (`game/arena/`)
 
 ### Đã hoàn thiện

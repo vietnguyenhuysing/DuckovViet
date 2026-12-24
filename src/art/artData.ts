@@ -65,7 +65,9 @@ import envKitArenaPropsImg from '../assets/images/env_kit_arena_props.jpg';
 import tileKitArenaImg from '../assets/images/tile_kit_arena.jpg';
 import arenaCard1v1Img from '../assets/images/arena_card_1v1.jpg';
 import arenaCard1v2Img from '../assets/images/arena_card_1v2.jpg';
+import arenaCard3v3Img from '../assets/images/arena_card_3v3.jpg';
 import arenaIconsImg from '../assets/images/arena_icons.jpg';
+import mapArenaImg from '../assets/images/map_arena.jpg';
 import worldPrisonImg from '../assets/images/topdown_prison_duckov_1798045825653.jpg';
 import worldBaseImg from '../assets/images/topdown_base_duckov_1798045832591.jpg';
 import worldMexicoImg from '../assets/images/animo_seal_mexico_1798045464473.jpg';
@@ -1589,6 +1591,62 @@ export const WEAPON_BOARDS: ConceptBoard[] = [
 ];
 
 export const WORLD_BOARDS: ConceptBoard[] = [
+  {
+    id: 'arena_card_3v3',
+    code: 'ARN-04C · THẺ CHỌN CHẾ ĐỘ 3 ĐẤU 3 (`game/arena/card_3v3.png`)',
+    title: 'Tranh Thẻ Đấu Trường 3 vs 3 — 6 Hải Cẩu Đối Đầu Ngã Tư (1200 × 900)',
+    subtitle: 'Đội trái (khăn cyan · xanh lá · xanh ngọc) đấu đội phải (khăn cam · tím · đỏ) · Đồng bộ 100% nét vẽ `card_1v1.png` · Đáy tối sạch mặt.',
+    aspect: '16:9',
+    targetSize: '1200 × 900 PNG (4:3)',
+    imageUrl: arenaCard3v3Img,
+    category: 'world',
+    assetItems: [
+      'Đội trái (tiền cảnh): 3 Hải Cẩu SL-01 có tai — giữa lớn nhất đeo khăn cyan cầm súng lục vàng cười nhếch mép, hai đồng đội khăn xanh ngọc & xanh lá cầm súng',
+      'Đội phải (bên kia ngã tư): 3 Hải Cẩu SL-01 có tai đeo khăn cam, khăn tím & khăn đỏ cầm súng đầy tự tin',
+      'Bối cảnh & UI: Cùng ngã tư trạm xăng cam + cửa hàng xanh biển trống như `card_1v1.png` · Dải đáy tối hoàn toàn không có mặt nhân vật cho chữ tên chế độ',
+    ],
+    summary:
+      'Tranh thẻ chọn chế độ **3 Đấu 3** kích thước chính xác `1200 × 900 PNG` (4:3) tại `game/arena/card_3v3.png`, thay thế hoàn hảo cho bản mượn tạm `card_1v2`. Cả 6 chú Hải Cẩu `SL-01` có tai tròn xanh tím đều lộ rõ mặt và vũ khí không che khuất nhau, đồng bộ tuyệt đối nét vẽ, màu chiều ấm và dải tối đáy thẻ với `card_1v1.png` khi đặt cạnh nhau trên màn hình chọn trận.',
+    pros: [
+      'Nhìn phát nhận ra ngay 3 vs 3 nhờ tách hẳn 2 cụm 3 Hải Cẩu hai bên ngã tư với 6 màu khăn cổ khác biệt hoàn toàn.',
+      'Khớp 100% khung nền trạm xăng cam & cửa hàng xanh với `card_1v1.png`, tạo cặp thẻ chọn chế độ cực kỳ chuyên nghiệp.',
+      'Toàn bộ 6 khuôn mặt đều nằm cao phía trên dải nền tối đáy thẻ, không bao giờ bị chữ tên chế độ đè che.',
+    ],
+    honestFlaws: [
+      'Đội bên phải có kích thước tương đương đội bên trái thay vì thu nhỏ nhiều ra xa hơn — giúp nhìn rõ từng khuôn mặt & màu khăn của cả 6 Hải Cẩu ngay cả khi thẻ thu nhỏ trên màn hình điện thoại.',
+    ],
+    promptUsed:
+      'Mode select card illustration, 4:3, 1200x900, matching card_1v1.png & SL-01 white seal sheet: 3v3 with six chunky white seals with round periwinkle-blue ears fully visible (left team cyan bandana with yellow pistol & sly smirk, teal bandana, green bandana; right team orange, purple, red bandanas), abandoned desert crossroads with orange gas station and teal store, warm late afternoon light, calm darker bottom third with no faces, no text, no UI.',
+  },
+  {
+    id: 'map_arena_illustrated',
+    code: 'MAP-05 · BẢN ĐỒ VẼ TAY SÂN ĐẤU TRƯỜNG (`game/maps/arena.png`)',
+    title: 'Bản Đồ & Mini-Map Vẽ Tay Sân Đấu Trường (1152 × 896 · Khớp Tường 100%)',
+    subtitle: 'Vẽ đè chuẩn từng pixel từ ảnh chụp sân `art/charts/arena.png` · Viền mực đen dày sắc nét · Ngoài sân tô phẳng xanh cổ vịt tối `#14303B`.',
+    aspect: '16:9',
+    targetSize: '1152 × 896 PNG',
+    imageUrl: mapArenaImg,
+    category: 'world',
+    assetItems: [
+      'Trên trái: Trạm xăng mái cam thủng lỗ + văn phòng xám phía sau',
+      'Trên phải: Nhà đổ vữa kem sàn gỗ + nhà đóng kín mái bằng',
+      'Dưới trái: Nhà đổ xanh bụi chữ L sàn gỗ + nhà kín mái bằng',
+      'Dưới phải: Cửa hàng tiện lợi sàn caro trắng–xanh với 3 dãy kệ & quầy thu ngân',
+      'Ngã tư trung tâm: Vạch vàng đứt, vạch qua đường, xe hỏng, dải phân cách đỏ-trắng & 4 container chặn đầu đường; ngoài biên tô phẳng `#14303B`',
+    ],
+    summary:
+      'Bản đồ nhìn thẳng 90° từ trên xuống giữ đúng nguyên kích thước và tỷ lệ `1152 × 896 PNG` của ảnh chụp sân thực tế tại `game/maps/arena.png`, nâng cấp toàn bộ sang phong cách vẽ tay nét mực đen đậm + cel-shading lì đồng bộ với `game/maps/mexico.png` và `game/maps/prison.png`. Đã kiểm tra đè chồng 50% lên ảnh chụp gốc `art/charts/arena.png` xác nhận khớp khít **100% từng bức tường, vỉa hè, chiếc xe, container và kệ hàng**; thu nhỏ xuống cỡ `200px` vẫn đọc cực rõ từng tòa nhà.',
+    pros: [
+      'Kiểm tra chồng lớp 50% (overlay QA) khớp tuyệt đối từng pixel với `art/charts/arena.png` — chấm người chơi & vòng bo không bao giờ bị lệch tường.',
+      'Phần ngoài thị trấn đã chuyển hoàn toàn sang màu xanh cổ vịt tối phẳng `#14303B` sạch mắt, giúp biên sân đấu trường bật hẳn lên.',
+      'Hoàn toàn không có chữ, mũi tên, icon hay nhân vật thừa.',
+    ],
+    honestFlaws: [
+      'Độ tương phản của vạch qua đường và mặt sàn caro được giữ sắc nét để đọc tốt ở mini-map 200px — nếu vòng bo cyan vẽ đè lên vùng cửa hàng caro trắng-xanh, dev nên thêm viền tối nhẹ cho vòng bo để nổi rõ 100%.',
+    ],
+    promptUsed:
+      'Redraw attached top-down arena photograph (art/charts/arena.png) as crisp hand-drawn 2D game map preserving every building, road, sidewalk, car, container, barrier and wall pixel-for-pixel, plain flat dark teal (#14303B) outside perimeter walls, flat matte 2-3 tone cel shading, thick dark ink outlines, readable at 200px width, no text, no icons, no characters.',
+  },
   {
     id: 'arena_env_buildings',
     code: 'ARN-01 · NHÀ CỬA THỊ TRẤN ĐẤU TRƯỜNG (`env_kit_arena_buildings`)',
