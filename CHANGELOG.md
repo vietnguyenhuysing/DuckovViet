@@ -4,6 +4,28 @@ Ghi nhận đầy đủ mọi đợt thiết kế Art, tài sản hình ảnh v�
 
 ---
 
+## [2026-12-24] — Hoàn Thiện Ô Nền Các Khu (`tile_kit_zones`), 23 Icon Trong Suốt (`game/icons/`), 8 Chân Dung Hội Thoại (`game/portraits/`) & Icon Ứng Dụng (`app_icon`)
+
+### Đã hoàn thiện
+- **Ưu tiên 2 (Hoàn tất) — Ô Nền Đa Khu Vực & 14 Icon Chính:**
+  - `tile_kit_zones.jpg` (**ENV-06D**): 6 ô nền seamless lưới 3×2 (bê tông nhà giam, sân giam vệt lốp, nền mỏ bạc, sàn caro dinh thự, cỏ vườn hoa, sàn kho báu tím chỉ vàng), tích hợp sẵn công cụ **Cắt Sẵn Từng Ô (`TileSlicerPanel`)** tải rời từng ô `512×512 PNG`.
+  - `icon_kit_main.jpg` (**UI-01**) + **14 file PNG nền trong suốt `256×256`** tại `game/icons/`: `gold.png`, `metal.png`, `plastic.png`, `diamond.png`, `exp.png`, `bag.png`, `heart.png`, `fish_bomb.png`, `blizzard.png`, `slide.png`, `reload.png`, `swap.png`, `crate.png`, `exit.png`.
+- **Ưu tiên 3 (Hoàn tất) — 9 Icon Ký Hiệu HUD & 8 Chân Dung Hội Thoại:**
+  - `icon_kit_signs.jpg` (**UI-02**) + **9 file PNG nền trong suốt `256×256`** tại `game/icons/`: `skull.png`, `clock.png`, `bullet.png`, `loud.png`, `note.png`, `warn.png`, `horns.png`, `check.png`, `pause.png`.
+  - `portrait_seal.jpg` (**UI-03**) + **4 file PNG nền trong suốt `512×512`** tại `game/portraits/`: `seal_smirk.png`, `seal_panic.png`, `seal_bored.png`, `seal_proud.png`.
+  - `portrait_blak.jpg` (**UI-04**) + **4 file PNG nền trong suốt `512×512`** tại `game/portraits/`: `blak_calm.png`, `blak_whisper.png`, `blak_tired.png`, `blak_smile.png`.
+- **Ưu tiên 4 (Đợt 1) — Icon Ứng Dụng Mobile:**
+  - `app_icon.jpg` & `game/app_icon.png` (**APP-01**): Biểu tượng game vuông `1024×1024` tràn viền (Hải Cẩu nháy mắt cười khẩy cầm súng vàng, song sắt bẻ cong & đèn còi đỏ).
+
+### Files đã thêm / chỉnh sửa
+- `src/assets/images/tile_kit_zones.jpg`, `icon_kit_main.jpg`, `icon_kit_signs.jpg`, `portrait_seal.jpg`, `portrait_blak.jpg`, `app_icon.jpg` *(mới)*
+- `game/icons/*.png` *(mới — 23 file icon nền trong suốt `256×256` đúng thứ tự spec)*
+- `game/portraits/*.png` *(mới — 8 file chân dung nền trong suốt `512×512` của Seal & Blak)*
+- `game/app_icon.png` *(mới — icon app `1024×1024 PNG`)*
+- `src/art/artData.ts`, `src/App.tsx`, `CHANGELOG.md` *(sửa)*
+
+---
+
 ## [2026-12-24] — Bổ Sung 3 Quái Mới (`MF-08`, `MF-09`, `MF-10`), 3 Bộ Đồ Vật Môi Trường (`Mỏ Bạc · Dinh Thự · Nhà Giam`) & Bộ Bản Xoay `game/turnaround/`
 
 ### Đã hoàn thiện

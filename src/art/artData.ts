@@ -30,12 +30,18 @@ import envKitMexicoTerrainImg from '../assets/images/env_kit_mexico_terrain_1798
 import envKitMexicoFoliageImg from '../assets/images/env_kit_mexico_foliage_1798080406691.jpg';
 import tileKitMexicoRoadsImg from '../assets/images/tile_kit_mexico_roads_1798081261130.jpg';
 import tileKitMexicoRiverImg from '../assets/images/tile_kit_mexico_river_1798081257496.jpg';
+import tileKitZonesImg from '../assets/images/tile_kit_zones.jpg';
 import envKitMexicoBridgesImg from '../assets/images/env_kit_mexico_bridges_1798081264686.jpg';
 import envKitMexicoBoundariesImg from '../assets/images/env_kit_mexico_boundaries_1798081265157.jpg';
 import wpnPistolsSmgsImg from '../assets/images/wpn_kit_pistols_smgs_1798047680600.jpg';
 import wpnShotgunsImg from '../assets/images/wpn_kit_shotguns_1798047662187.jpg';
 import wpnRiflesImg from '../assets/images/wpn_kit_rifles_1798047663578.jpg';
 import wpnSnipersSpecialImg from '../assets/images/wpn_kit_snipers_special_1798047665067.jpg';
+import iconKitMainImg from '../assets/images/icon_kit_main.jpg';
+import iconKitSignsImg from '../assets/images/icon_kit_signs.jpg';
+import portraitSealImg from '../assets/images/portrait_seal.jpg';
+import portraitBlakImg from '../assets/images/portrait_blak.jpg';
+import appIconImg from '../assets/images/app_icon.jpg';
 import worldPrisonImg from '../assets/images/topdown_prison_duckov_1798045825653.jpg';
 import worldBaseImg from '../assets/images/topdown_base_duckov_1798045832591.jpg';
 import worldMexicoImg from '../assets/images/animo_seal_mexico_1798045464473.jpg';
@@ -687,6 +693,52 @@ export const TURNAROUND_BOARDS: ConceptBoard[] = [
 ];
 
 export const ENV_ASSET_BOARDS: ConceptBoard[] = [
+  {
+    id: 'env_kit_tile_zones',
+    code: 'ENV-06D · Ô NỀN CÁC KHU CẮT SẴN (`tile_kit_zones`)',
+    title: '6 Ô Nền Lặp Seamless — Nhà Giam · Sân Giam · Mỏ Bạc · Dinh Thự · Vườn · Kho Báu',
+    subtitle: 'Lưới 3×2 thẳng đứng không phối cảnh · Độ tương phản dịu để nhân vật nổi bật · Có sẵn công cụ cắt tải từng ô 512×512 PNG.',
+    aspect: '16:9',
+    targetSize: '1536 × 1024 PNG',
+    imageUrl: tileKitZonesImg,
+    category: 'env_kit',
+    envZone: 'mexico',
+    roleTag: 'Tileset Nền Đa Khu Vực · 6 Ô Seamless Cắt Tự Động',
+    assetItems: [
+      'Ô 1: Sàn bê tông nhà giam nứt nhẹ tông xám tím',
+      'Ô 2: Đất bụi sân ngoài nhà giam có vệt lốp xe mờ',
+      'Ô 3: Nền hầm Mỏ Bạc màu nâu tím rải sỏi nhỏ',
+      'Ô 4: Sàn gạch caro kem – nâu nhạt trong Dinh Thự',
+      'Ô 5: Thảm cỏ vườn cắt tỉa kèm hoa nhỏ quanh Dinh Thự',
+      'Ô 6: Sàn phòng Kho Báu màu tím Mafia kẻ chỉ vàng mảnh',
+    ],
+    tileSliceSpec: {
+      cols: 3,
+      rows: 2,
+      insetPx: 2,
+      tiles: [
+        { id: 'z1', label: 'Sàn bê tông Nhà Giam', filename: 'tile_zone_prison_concrete.png' },
+        { id: 'z2', label: 'Đất sân Nhà Giam (vệt lốp)', filename: 'tile_zone_prison_yard.png' },
+        { id: 'z3', label: 'Nền đá Mỏ Bạc', filename: 'tile_zone_mine_ground.png' },
+        { id: 'z4', label: 'Sàn caro Dinh Thự', filename: 'tile_zone_mansion_floor.png' },
+        { id: 'z5', label: 'Cỏ vườn Dinh Thự', filename: 'tile_zone_mansion_garden.png' },
+        { id: 'z6', label: 'Sàn phòng Kho Báu', filename: 'tile_zone_vault_floor.png' },
+      ],
+    },
+    summary:
+      'Bộ 6 ô nền chuẩn orthographic nhìn thẳng từ trên xuống cho toàn bộ các khu vực còn thiếu (Nhà Giam, Sân Giam, Mỏ Bạc, Dinh Thự, Vườn và Phòng Kho Báu El Toro). Độ tương phản được hãm dịu vừa phải giúp nhân vật Hải Cẩu Trắng, Mèo Blak và đạn bay luôn nổi bật 100%, tích hợp sẵn công cụ cắt tải rời từng ô `512×512 PNG` ngay bên dưới.',
+    pros: [
+      'Lưới 3×2 chuẩn tuyệt đối với khe trắng sắc nét, không chữ, không phối cảnh méo — cắt phát ăn ngay từng ô vuông.',
+      'Màu sắc phân vùng cực trực quan: xám lạnh (Nhà giam) → nâu tím (Mỏ bạc) → kem/xanh vườn (Dinh thự) → tím chỉ vàng (Phòng Boss/Kho báu).',
+    ],
+    honestFlaws: [
+      'Vệt bánh xe ở ô số 2 (Sân giam) chạy chéo góc — khi lát kín diện tích lớn, dev nên xoay ngẫu nhiên 90°/180° kết hợp thêm 1 ô đất trơn để tránh nhìn thấy đường lặp song song.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/tile_kit_zones.jpg · 1 tile = 2×2m in-game · Có thể cắt tải trực tiếp 6 file 512×512 PNG ngay tại mục Cắt Ô bên dưới.',
+    promptUsed:
+      'Ground tile sheet for a top-down mobile game: six separate square tiles in a 3 by 2 grid with white gaps between them, seen exactly from straight above, no perspective, each tile seamless so its edges repeat on all four sides: cracked prison concrete slabs in grey-violet, dusty prison yard dirt with faint tyre marks, purple-brown mine ground with small stones, cream and tan checkered mansion floor, trimmed garden lawn with tiny flowers, purple vault floor with thin gold lines. 3:2, 1536x1024',
+  },
   {
     id: 'env_kit_mexico_mine',
     code: 'ENV-06A · ĐỒ KHU MỎ BẠC MEXICO (`env_kit_mexico_mine`)',
@@ -1430,6 +1482,132 @@ export const WEAPON_BOARDS: ConceptBoard[] = [
 ];
 
 export const WORLD_BOARDS: ConceptBoard[] = [
+  {
+    id: 'app_icon_main',
+    code: 'APP-01 · ICON ỨNG DỤNG (`app_icon` · `game/app_icon.png`)',
+    title: 'Biểu Tượng Game Mobile (1024 × 1024 Full-Bleed)',
+    subtitle: 'Cận mặt Hải Cẩu nháy mắt cười khẩy, khăn cyan, súng lục vàng bên má, song sắt bẻ cong & đèn còi đỏ trên nền xanh đen.',
+    aspect: '1:1',
+    targetSize: '1024 × 1024 PNG',
+    imageUrl: appIconImg,
+    category: 'world',
+    summary:
+      'Icon ứng dụng chính thức thay thế hoàn toàn bìa vịt cũ: khung vuông tràn viền không bo góc, tập trung cận mặt Hải Cẩu trắng nhếch mép nháy mắt cực duyên cùng chiếc khăn xanh cyan, khẩu súng lục vàng đậm và hậu cảnh song sắt nhà giam bị bẻ cong + đèn báo động đỏ nổi bần bật trên nền xanh đen.',
+    pros: [
+      'Đọc siêu rõ ngay cả khi thu nhỏ xuống 48px trên màn hình điện thoại nhờ viền đen dày, độ tương phản Trắng/Cyan/Vàng trên nền Xanh Đen cực gắt.',
+      'Kể trọn câu chuyện game chỉ trong 1 khung hình: Hải Cẩu tinh quái vượt ngục cùng súng đồ chơi.',
+    ],
+    honestFlaws: [
+      'Không có lỗi bố cục — đã xuất sẵn bản `1024×1024 PNG` chuẩn store tại `game/app_icon.png` và `src/assets/images/app_icon.jpg`.',
+    ],
+    promptUsed:
+      'Square mobile game app icon, 1024x1024, full-bleed picture with no rounded corners and no border: close-up of the head and shoulders of a clever smirking chunky white seal with a bright cyan-blue bandana, one furrowed eyebrow, holding an oversized matte yellow pistol beside its cheek, behind it bent prison bars and one glowing red alarm light on a dark navy background.',
+  },
+  {
+    id: 'ui_icon_kit_main',
+    code: 'UI-01 · BỘ 14 ICON ĐỒ VẬT & NÚT BẤM (`icon_kit_main` · `game/icons/*.png`)',
+    title: '14 Icon In-Game Tách Rời Nền Trong Suốt (256 × 256 PNG)',
+    subtitle: 'gold · metal · plastic · diamond · exp · bag · heart · fish_bomb · blizzard · slide · reload · swap · crate · exit.',
+    aspect: '16:9',
+    targetSize: '14 file 256×256 PNG',
+    imageUrl: iconKitMainImg,
+    category: 'world',
+    assetItems: [
+      'Hàng 1: gold (Xu) · metal (Bánh răng) · plastic (Chai nhựa) · diamond (Kim cương) · exp (Sao EXP) · bag (Balo) · heart (Máu)',
+      'Hàng 2: fish_bomb (Cá bom) · blizzard (Bão tuyết) · slide (Trượt bụng) · reload (Nạp đạn) · swap (Đổi súng) · crate (Thùng gỗ) · exit (Xe thoát màn)',
+    ],
+    summary:
+      'Trọn bộ 14 icon tài nguyên, kỹ năng và nút thao tác trong trận đã được căn đều 7×2 đúng thứ tự spec, đồng thời **đã tách rời và xóa nền trong suốt sẵn thành 14 file `256×256 PNG`** đặt tại `game/icons/` (`gold.png` → `exit.png`) để `sh tools/pull_art.sh` kéo thẳng vào game.',
+    pros: [
+      'Mọi icon đều có nét viền đen dày khép kín, màu lì phẳng 2–3 tông, đọc rõ ràng cả ở kích thước 48px.',
+      'Đã lọc bỏ 2 icon bị lặp trong bản sinh thô và dựng lại bảng tổng 7×2 đúng chính xác thứ tự 14 mã file.',
+    ],
+    honestFlaws: [
+      'Icon `slide` (Hải cẩu trượt bụng) không đeo khăn cyan để tránh bị rối nét ở cỡ 48px — nếu muốn đồng bộ hơn có thể chấm nhẹ 1 dải xanh cyan ở cổ khi chỉnh pixel cuối.',
+    ],
+    promptUsed:
+      'Set of fourteen game icons on pure solid white background (gold coin, metal gear, green plastic bottle, blue diamond, blue experience star, blue backpack, red heart, exploding fish with lit fuse, swirling snowstorm, seal sliding on belly, reload arrows around bullet, two guns swap, open wooden crate, red pickup truck exit), sliced to 14 transparent 256x256 PNGs.',
+  },
+  {
+    id: 'ui_icon_kit_signs',
+    code: 'UI-02 · BỘ 9 ICON KÝ HIỆU MÀN HÌNH (`icon_kit_signs` · `game/icons/*.png`)',
+    title: '9 Icon Ký Hiệu HUD Tách Rời Nền Trong Suốt (256 × 256 PNG)',
+    subtitle: 'skull · clock · bullet · loud · note · warn · horns · check · pause.',
+    aspect: '1:1',
+    targetSize: '9 file 256×256 PNG',
+    imageUrl: iconKitSignsImg,
+    category: 'world',
+    assetItems: [
+      'Hàng 1: skull (Đầu lâu) · clock (Đồng hồ) · bullet (Viên đạn vàng)',
+      'Hàng 2: loud (Loa âm lượng) · note (Nốt nhạc) · warn (Tam giác cảnh báo)',
+      'Hàng 3: horns (Sừng bò Boss) · check (Dấu tích xanh) · pause (Tạm dừng)',
+    ],
+    summary:
+      'Trọn bộ 9 icon giao diện HUD góc nhìn trực diện, đọc sắc nét ở cỡ 32px và **đã tách rời thành 9 file nền trong suốt `256×256 PNG`** đặt tại `game/icons/` (`skull.png` → `pause.png`).',
+    pros: [
+      'Lưới 3×3 sạch tuyệt đối 10/10, đồng nhất độ dày viền đen và tỷ lệ thị giác giữa cả 9 biểu tượng.',
+      'Xóa nền trong suốt chính xác tuyệt đối, giữ nguyên 100% mảng trắng của đầu lâu, mặt đồng hồ và cặp sừng bò.',
+    ],
+    honestFlaws: [
+      'Icon `horns` (sừng bò) có thêm phần mũ/đầu nâu nhỏ nối giữa hai sừng — rất dễ nhận diện ở 32px; nếu muốn chỉ giữ 2 sừng trần có thể xóa khối nâu giữa trong 10 giây.',
+    ],
+    promptUsed:
+      'Set of nine game interface icons in 3x3 grid (cartoon skull, round clock, yellow bullet, loudspeaker with sound waves, music notes, warning triangle, white bull horns, green check mark, vertical pause bars), sliced to 9 transparent 256x256 PNGs.',
+  },
+  {
+    id: 'ui_portrait_seal',
+    code: 'UI-03 · CHÂN DUNG HỘI THOẠI HẢI CẨU (`portrait_seal` · `game/portraits/seal_*.png`)',
+    title: '4 Biểu Cảm Hội Thoại Hải Cẩu (Nền Trong Suốt 512 × 512 PNG)',
+    subtitle: 'seal_smirk (Cười khẩy) · seal_panic (Hoảng hốt) · seal_bored (Chán nản) · seal_proud (Cười khoái chí).',
+    aspect: '16:9',
+    targetSize: '4 file 512×512 PNG',
+    imageUrl: portraitSealImg,
+    category: 'world',
+    assetItems: [
+      'seal_smirk.png — Nhếch mép cười tinh quái',
+      'seal_panic.png — Há hốc miệng la hoảng hốt',
+      'seal_bored.png — Mắt lờ đờ chán nản khó chịu',
+      'seal_proud.png — Nhắm mắt cười khoái chí tự đắc',
+    ],
+    summary:
+      'Bộ 4 chân dung bán thân chuẩn khung hội thoại của Hải Cẩu trắng đeo khăn xanh cyan, giữ nguyên 100% góc nhìn hơi xoay phải, kích thước và vị trí đầu để khi chuyển biểu cảm giữa các câu thoại không bị nhảy khung hình. Đã tách sẵn 4 file PNG nền trong suốt trong `game/portraits/`.',
+    pros: [
+      'Cực kỳ ăn khớp giữa cả 4 sắc thái cảm xúc — chuyển thoại liên tục cảm giác như hoạt hình 2D mượt mà.',
+      'Nhìn phát ra ngay chú Hải Cẩu thật (đầu tròn trơn không tai, ria mép, mõm xám, khăn xanh cyan).',
+    ],
+    honestFlaws: [
+      'Phần đáy ngực Hải Cẩu mở nhẹ không viền ngang (chuẩn cho khung thoại sát mép dưới hộp chat) — khi đặt vào hộp thoại nên canh `anchor-bottom` sát viền dưới.',
+    ],
+    promptUsed:
+      'Dialogue portrait set of chunky white seal with cyan-blue bandana, four bust portraits side by side looking slightly right: sly smirk, shouting in panic, bored and annoyed, proud laughing. Sliced into 4 transparent PNGs.',
+  },
+  {
+    id: 'ui_portrait_blak',
+    code: 'UI-04 · CHÂN DUNG HỘI THOẠI MÈO BLAK (`portrait_blak` · `game/portraits/blak_*.png`)',
+    title: '4 Biểu Cảm Hội Thoại Mèo Đen Blak (Nền Trong Suốt 512 × 512 PNG)',
+    subtitle: 'blak_calm (Bình tĩnh) · blak_whisper (Thì thầm cảnh báo) · blak_tired (Đảo mắt mệt mỏi) · blak_smile (Cười nhẹ hài lòng).',
+    aspect: '16:9',
+    targetSize: '4 file 512×512 PNG',
+    imageUrl: portraitBlakImg,
+    category: 'world',
+    assetItems: [
+      'blak_calm.png — Bình tĩnh nghiêm túc',
+      'blak_whisper.png — Khẽ mở miệng thì thầm cảnh báo (có 3 nét phát âm)',
+      'blak_tired.png — Đảo mắt ngao ngán trước độ quậy của Hải Cẩu',
+      'blak_smile.png — Nụ cười mỉm nhỏ đầy hài lòng',
+    ],
+    summary:
+      'Bộ 4 chân dung bán thân đối xứng tông với Hải Cẩu dành cho Mèo Đen Blak (khăn vàng, mắt vàng sắc). Đã cắt sạch thành 1 hàng ngang chuẩn và tách sẵn 4 file PNG nền trong suốt `512×512` trong `game/portraits/`.',
+    pros: [
+      '4 biểu cảm truyền tải trọn vẹn cặp bài trùng hài hước: Blak nghiêm túc/ngao ngán đối lập với Hải Cẩu tinh quái/tự đắc.',
+      'Tách nền trong suốt sắc nét tuyệt đối nhờ mảng lông đen than & khăn vàng tách hẳn nền trắng.',
+    ],
+    honestFlaws: [
+      'Bản sinh thô ban đầu bị lặp 2 hàng — đã cắt sạch gọn còn đúng 1 hàng ngang 4 biểu cảm chuẩn và xuất rời đủ 4 file PNG.',
+    ],
+    promptUsed:
+      'Dialogue portrait set of sleek black cat Blak with yellow scarf, four bust portraits side by side looking slightly right: calm and serious, whispering a warning, rolling her eyes, tiny satisfied smile. Sliced into 4 transparent PNGs.',
+  },
   {
     id: 'world_prison',
     code: 'MỞ ĐẦU · TOP-DOWN 65° DUCKOV (HƯỚNG A)',
