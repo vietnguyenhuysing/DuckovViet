@@ -46,6 +46,12 @@ import portraitSealImg from '../assets/images/portrait_seal.jpg';
 import portraitBlakImg from '../assets/images/portrait_blak.jpg';
 import appIconImg from '../assets/images/app_icon.jpg';
 import keyArtImg from '../assets/images/key_art.jpg';
+import uiBuildingSignsImg from '../assets/images/ui_building_signs.jpg';
+import baseSignsPreviewImg from '../assets/images/base_signs_preview.jpg';
+import mapMexicoImg from '../assets/images/map_mexico.jpg';
+import mapUiSpritesImg from '../assets/images/map_ui_sprites.jpg';
+import regionMexicoImg from '../assets/images/region_mexico.jpg';
+import mapPrisonImg from '../assets/images/map_prison.jpg';
 import worldPrisonImg from '../assets/images/topdown_prison_duckov_1798045825653.jpg';
 import worldBaseImg from '../assets/images/topdown_base_duckov_1798045832591.jpg';
 import worldMexicoImg from '../assets/images/animo_seal_mexico_1798045464473.jpg';
@@ -1569,6 +1575,173 @@ export const WEAPON_BOARDS: ConceptBoard[] = [
 ];
 
 export const WORLD_BOARDS: ConceptBoard[] = [
+  {
+    id: 'map_mexico_illustrated',
+    code: 'MAP-01 · BẢN ĐỒ VẼ TAY MEXICO (`game/maps/mexico.png`)',
+    title: 'Bản Đồ Chính & Mini-Map Màn Mexico (2000 × 1200 · Khớp Tường 100%)',
+    subtitle: 'Vẽ lại từ sơ đồ chuẩn `art/charts/mexico.png` — 5 phân khu, hành lang, cột đá, đường ray, quảng trường & dinh thự El Toro khớp khít từng pixel.',
+    aspect: '16:9',
+    targetSize: '2000 × 1200 PNG',
+    imageUrl: mapMexicoImg,
+    category: 'world',
+    assetItems: [
+      'Dưới trái: Bãi Xe Cũ — nền cát ấm, xe gỉ, container & xe bán tải xanh thoát màn',
+      'Dưới phải: Rừng Xương Rồng — cát cam, cụm xương rồng, đá đỏ lớn & ốc đảo nhỏ',
+      'Trên phải: Làng Đất Nung — 6 mái nhà đất nung quây quanh quảng trường lát gạch & đài phun nước',
+      'Trên giữa: Mỏ Bạc Mafia — sàn đá tím xám, 3 trụ đá tối, đường ray & xe goòng',
+      'Trên trái: Dinh Thự El Toro — sảnh gạch caro, thảm tím đầu bò & khu vườn xanh có đài phun nước',
+    ],
+    summary:
+      'Bản đồ nhìn thẳng từ trên xuống tỷ lệ chuẩn 5:3 (`2000 × 1200 PNG`) tại `game/maps/mexico.png` — vừa dùng cho màn hình Bản Đồ Lớn vừa dùng cho Mini-Map góc màn hình. Đã kiểm tra đè chồng 50% lên sơ đồ gốc `art/charts/mexico.png` để bảo đảm mọi bức tường, lối đi, cổng chuyển khu và trụ chắn trùng khít tuyệt đối, không bao giờ xảy ra lỗi chấm người chơi chạy xuyên tường; thu nhỏ xuống bề rộng 200px vẫn phân biệt rõ cả 5 phân khu. Không có chữ, icon hay sương mù.',
+    pros: [
+      'Kiểm tra chồng lớp 50% (overlay QA) khớp 100% đường tường, hành lang, trụ đá mỏ, đài phun nước và cổng nối với `art/charts/mexico.png`.',
+      'Tách màu địa hình 5 phân khu cực rõ ràng (Cát vàng · Cát cam · Đất nung · Tím đá mỏ · Kem-Xanh lá Dinh thự) nên ở cỡ mini-map 200px vẫn đọc tức thì.',
+      'Giữ trọn phong cách cel-shading lì 2–3 tông + viền tối mảnh Hướng A, sạch 100% chữ và ký hiệu thừa.',
+    ],
+    honestFlaws: [
+      'Các bụi cây & tinh thể nhỏ ở mỏ bạc là chi tiết trang trí trong vùng đi được — nếu dev cần lối đi trống hơn ở góc mini-map, có thể hạ độ bão hòa nền thêm 5% trong shader UI.',
+    ],
+    promptUsed:
+      'Repaint exact top-down 2D game map preserving every wall, corridor, pillar, landmark and color zone pixel-for-pixel from art/charts/mexico.png (car lot, cactus desert with oasis, terracotta village plaza, purple silver mine with rails, cream mansion with checkered floor, purple bull carpet and green garden), stylized flat matte 2-3 tone cel-shading with thin dark outlines, crisp readability at 200px width, strictly no text, no icons, no fog.',
+  },
+  {
+    id: 'map_ui_sprites_kit',
+    code: 'MAP-02 · 16 MẢNH GIAO DIỆN BẢN ĐỒ (`game/map_ui/*.png`)',
+    title: 'Bộ 16 Mảnh UI Bản Đồ & Mini-Map Tách Nền Trong Suốt',
+    subtitle: '4 biển tên khu vực trống · 7 ký hiệu mốc · 3 đám mây che sương mù · 2 khung viền lỗ rỗng (Bản đồ lớn & Mini-map).',
+    aspect: '1:1',
+    targetSize: '16 file PNG trong suốt',
+    imageUrl: mapUiSpritesImg,
+    category: 'world',
+    assetItems: [
+      '4 biển tên trống (không chữ): pin_open · pin_last · pin_unseen · pin_locked',
+      '7 ký hiệu mốc: mark_player · mark_blak · mark_enemy · mark_boss · mark_exit · mark_flag_up · mark_flag_down',
+      '3 đám mây che khu chưa tới: cloud_wide · cloud_round · cloud_small',
+      '2 khung viền rỗng ruột: frame_map (khung gỗ góc sắt) · frame_minimap (khung bo tròn viền gỗ mảnh)',
+    ],
+    summary:
+      'Trọn bộ 16 thành phần giao diện bản đồ được vẽ đồng nhất một bộ nét viền nâu-đen dày trên phông xanh chroma `#06B540`, sau đó **cắt rời và tách nền trong suốt 100%** vào thư mục `game/map_ui/` đúng tên mã chuẩn (chữ thường, không dấu, không hậu tố số). Cả 4 biển tên đều để trống hoàn toàn cho engine tự render chữ tiếng Việt, và cả 2 khung `frame_map.png` · `frame_minimap.png` đều đã đục rỗng trong suốt hoàn toàn phần ruột giữa để ốp thẳng lên bản đồ.',
+    pros: [
+      'Đủ chính xác 16 file PNG nền trong suốt trong `game/map_ui/` sẵn sàng cho `sh tools/pull_art.sh` kéo về dùng ngay.',
+      'Hai khung `frame_map.png` và `frame_minimap.png` trong suốt sạch 100% ở giữa và không còn viền xanh chroma.',
+      'Mọi ký hiệu mốc (`mark_player`, `mark_blak`, `mark_boss`, `mark_exit`, `mark_flag_*`) đều có hình khối lớn, sắc nét kể cả ở cỡ 20–32px trên mini-map.',
+    ],
+    honestFlaws: [
+      'Mảnh `pin_locked.png` có dây xích sắt vắt chéo mặt bảng đúng theo spec khóa — dev nên render chữ mờ hoặc chỉ hiện icon khóa khi khu vực chưa mở khóa.',
+    ],
+    promptUsed:
+      'Clean 2D game UI sprite sheet on solid chroma green (#00B140) with 16 separated elements in 4 rows: 4 blank wooden zone pins (cyan, gold, grey-teal, chained padlock), 7 map markers (white arrow, black cat Blak head, red enemy dot, purple bull skull boss, cyan pickup exit badge, cyan raised flag, grey lowered flag), 3 fluffy white fog clouds (wide, round, small), and 2 hollow frames (wood with metal corners, rounded dark navy with wood rim). Sliced into 16 transparent PNGs.',
+  },
+  {
+    id: 'region_mexico_card',
+    code: 'MAP-03 · THẺ CHỌN VÙNG MEXICO (`game/regions/mexico.png`)',
+    title: 'Tranh Minh Họa Thẻ Chọn Vùng Sa Mạc Mexico (1600 × 900)',
+    subtitle: 'Góc nhìn 3/4 cao bao quát cả 5 phân khu · Xe bán tải xanh chạy sang phải · Dải tối 1/5 cạnh dưới dành sẵn cho tên vùng.',
+    aspect: '16:9',
+    targetSize: '1600 × 900 PNG',
+    imageUrl: regionMexicoImg,
+    category: 'world',
+    assetItems: [
+      'Cận cảnh trái: Bãi xe cũ rỉ sét & hàng rào lưới',
+      'Trung cảnh: Rừng xương rồng đỏ, Làng Đất Nung treo cờ màu & Mỏ Bạc tím có đường ray xe goòng',
+      'Hậu cảnh đồi cao phải: Dinh Thự El Toro mái tím kèm 2 tượng bò vàng',
+      'Chuyển động & Bố cục UI: Xe bán tải xanh chạy sang phải · Dải nền êm tối ở 1/5 cạnh dưới cho chữ tên vùng',
+    ],
+    summary:
+      'Tranh minh họa kích thước chuẩn 16:9 (`1600 × 900 PNG`) tại `game/regions/mexico.png` dùng làm ảnh thẻ chọn bản đồ vùng Mexico trong Nhà Xe / Bản Đồ Thế Giới. Bao quát đầy đủ cả 5 khu vực đặc trưng trên một đường đất uốn lượn tự nhiên từ Bãi Xe Cũ lên tới Dinh Thự El Toro, tuyệt đối không vẽ nhân vật, không chữ và đã chừa sẵn dải đáy êm tối để chữ tiêu đề nổi bật 100%.',
+    pros: [
+      'Tóm gọn trọn vẹn hành trình khám phá 5 tiểu khu Mexico chỉ trong một khung hình 16:9 cực bắt mắt.',
+      'Dải đáy 1/5 được làm tối phẳng tinh tế giúp dev đặt chữ tiêu đề & tiến độ vùng rõ nét mà không cần thêm lớp mờ nặng.',
+      'Giữ đúng bảng màu ấm đất nung–cát–tím mỏ–bầu trời xanh sáng đồng bộ hoàn toàn với toàn bộ Art Bible Hướng A.',
+    ],
+    honestFlaws: [
+      'Cạnh chuyển của dải tối 1/5 dưới khá sắc nét giống thanh banner UI — nếu muốn chuyển mềm hơn có thể phủ thêm một dải gradient nhẹ 24px ngay mép trên trong engine.',
+    ],
+    promptUsed:
+      'High three-quarter illustrated game card of the Mexican desert region (16:9, 1600x900) showing all five zones on one sunny landscape: rusted car lot in foreground, cacti and red mesas, terracotta village with colorful flags, purple silver mine mountain with rails and ore carts, cream mansion with purple roofs and two golden bull statues on high hill, blue pickup truck driving right, calm darkened bottom fifth strip for UI title overlay, flat matte 2-3 tone cel-shading, thin dark outlines, strictly no characters, no text.',
+  },
+  {
+    id: 'map_prison_illustrated',
+    code: 'MAP-04 · BẢN ĐỒ VẼ TAY NHÀ GIAM (`game/maps/prison.png`)',
+    title: 'Bản Đồ Chính & Mini-Map Màn Nhà Giam (2272 × 768 · Khớp Tường 100%)',
+    subtitle: 'Vẽ lại từ sơ đồ chuẩn `art/charts/prison.png` — 5 phòng giam, cửa laser đỏ, phòng gác, sân đêm đèn rọi & xe đón thoát ngục.',
+    aspect: '16:9',
+    targetSize: '2272 × 768 PNG',
+    imageUrl: mapPrisonImg,
+    category: 'world',
+    assetItems: [
+      'Bên trái: 5 buồng giam giường sọc, hành lang gạch xám nứt & cửa laser đỏ',
+      'Ở giữa: Phòng gác trải thảm xanh đen viền đỏ, 4 bàn canh & tủ đồ',
+      'Bên phải: Sân tù ban đêm với container đỏ/xanh, xe hỏng, vệt sáng đèn rọi, tháp canh & thanh chắn sọc đỏ-vàng',
+      'Cực phải: Sân thoát ngục cùng xe bán tải xanh đang chờ',
+    ],
+    summary:
+      'Bản đồ nhìn thẳng từ trên xuống tỷ lệ siêu rộng (`2272 × 768 PNG`) tại `game/maps/prison.png` phục vụ màn vượt ngục mở đầu. Đã kiểm tra đè chồng 50% lên sơ đồ gốc `art/charts/prison.png` xác nhận trùng khớp tuyệt đối mọi vách buồng giam, cửa laser, phòng gác, biên sân tù, thanh chắn và vị trí xe bán tải xanh; thu nhỏ xuống 200px vẫn đọc rõ từng phòng và từng vật cản. Không có chữ hay ký hiệu thừa.',
+    pros: [
+      'Kiểm tra chồng lớp 50% (overlay QA) khớp khít 100% toàn bộ 5 buồng giam, phòng gác và sân đêm so với `art/charts/prison.png`.',
+      'Tương phản lạnh (nền xanh đêm `#132834` + gạch xám nhà giam) kết hợp vệt sáng đèn rọi sân tù & tia laser đỏ tạo không khí vượt ngục cực đã mắt.',
+      'Giữ đúng kích thước nguyên bản `2272 × 768` để dev nạp thẳng theo hệ tọa độ màn chơi mà không cần chỉnh tỷ lệ.',
+    ],
+    honestFlaws: [
+      'Ở bản đồ có chiều rộng rất dài (`2272 × 768`), khi hiển thị trong mini-map vuông hoặc ngang hẹp dev nên cho camera mini-map trượt theo vị trí người chơi thay vì thu toàn bộ chiều dài vào 200px.',
+    ],
+    promptUsed:
+      'Repaint exact top-down 2D game map preserving every wall, cell, laser gate, guard room, yard perimeter, containers, wrecked cars, watchtower, barrier and blue getaway pickup truck pixel-for-pixel from art/charts/prison.png, stylized flat matte 2-3 tone cel-shading with thin dark outlines, dark navy night surround, crisp readability at 200px width, strictly no text, no icons, no fog.',
+  },
+  {
+    id: 'ui_building_signs_preview',
+    code: 'UI-05A · PHỐI CẢNH BẢNG TÊN NHÀ MỚI TRÊN ĐẢO CĂN CỨ (`base_signs_preview`)',
+    title: 'Minh Họa In-Game — 5 Bảng Tên Nhà Đồng Bộ Phong Cách Đảo Căn Cứ',
+    subtitle: 'Gọn gàng không che mái/ống khói · Bỏ khung treo & cột rào rườm rà · Khóa vàng treo dưới mép bảng giúp chữ đọc rõ 100%.',
+    aspect: '16:9',
+    targetSize: '1376 × 768 PNG',
+    imageUrl: baseSignsPreviewImg,
+    category: 'world',
+    summary:
+      'Bản dựng thử trực tiếp trên ảnh chụp màn hình Khu Căn Cứ để so sánh trước – sau: gom cả 5 bảng tên (`Nhà xe`, `Nhà chính`, `Nhà rèn`, `Đấu trường`, `Nhà gacha`) về chung một ngôn ngữ bảng gỗ & kim loại vẽ tay Hướng A có viền nâu đậm đồng nhất, chiều cao gọn bằng nhau, gỡ bỏ cột chống/khung treo che khuất ống khói Nhà rèn và sân Đấu trường, đồng thời chuyển ổ khóa vàng xuống gọn dưới mép bảng để không đè che mất chữ.',
+    pros: [
+      'Cả 5 bảng tên hòa làm một thể với kiến trúc gỗ–đá trên đảo, tạo cảm giác thủ công ấm áp thay vì bảng UI vector rời rạc.',
+      'Giải phóng toàn bộ tầm nhìn mái ngói cam & ống khói của Nhà rèn cũng như sàn cát của Đấu trường.',
+      'Tên tiếng Việt hiển thị rõ 100% không bị xích sắt đè ngang mặt chữ trên Nhà gacha và Đấu trường.',
+    ],
+    honestFlaws: [
+      'Đây là ảnh phối cảnh xem trước có chữ mẫu — khi đưa vào game, dev dùng 6 file bảng trống nền trong suốt ở mục `UI-05B` ngay bên dưới và render chữ Việt bằng font game để dễ đổi ngôn ngữ & bật/tắt trạng thái khóa.',
+    ],
+    promptUsed:
+      'In-game base camp screenshot edit replacing the 5 bulky mismatched building signboards with unified compact hand-drawn wooden/painted Direction A cartoon nameplates (Nhà xe, Nhà chính, Nhà rèn, Đấu trường, Nhà gacha) with neat golden padlock badges below locked signs.',
+  },
+  {
+    id: 'ui_building_signs_kit',
+    code: 'UI-05B · BỘ 6 BẢNG TÊN NHÀ TRỐNG NỀN TRONG SUỐT (`game/ui/signs/*.png`)',
+    title: '5 Bảng Tên Công Trình Không Chữ + 1 Dây Xích Khóa (PNG Tách Sẵn)',
+    subtitle: 'sign_house · sign_garage · sign_forge · sign_arena · sign_gacha · sign_lock — Đã tách nền màu đậm, sẵn sàng gắn chữ trong engine.',
+    aspect: '16:9',
+    targetSize: '6 file PNG nền trong suốt',
+    imageUrl: uiBuildingSignsImg,
+    category: 'world',
+    assetItems: [
+      'sign_house.png — Nhà chính (Gỗ chạm + viền mái xanh dương #0EA5E9 & sao vàng)',
+      'sign_garage.png — Nhà xe (Gỗ-thép ô-liu + sọc cản vàng-đen + huy hiệu bánh xe)',
+      'sign_forge.png — Nhà rèn (Gỗ nâu khung sắt + đinh góc cam + huy hiệu đe & búa)',
+      'sign_arena.png — Đấu trường (Gỗ thô + ốp đất nung + khiên dấu chân thú)',
+      'sign_gacha.png — Nhà gacha (Khung xanh ngọc – vàng đính sao + huy hiệu quả cầu trứng)',
+      'sign_lock.png — Dây xích sắt & ổ khóa vàng rời (bật/tắt trạng thái chưa mở khóa)',
+    ],
+    summary:
+      'Trọn bộ 6 asset UI sạch chữ (blank) chuẩn phong cách Hướng A được tách nền trong suốt từ phông màu đậm và xuất sẵn thành 6 file PNG riêng lẻ tại `game/ui/signs/` để dev chèn trực tiếp vào game và phủ chữ động lên phần khung trống giữa bảng.',
+    pros: [
+      'Cả 5 bảng đều có vùng lòng bảng tối/đậm rộng rãi, giúp chữ trắng viền nâu của game nổi bật tối đa ở mọi kích cỡ màn hình.',
+      'Mỗi bảng mang đúng bảng màu mái nhà tương ứng (Xanh dương · Ô-liu · Cam-Thép · Gỗ-Đất nung · Xanh ngọc-Vàng) kèm 1 huy hiệu đặc trưng gọn gàng bên trái.',
+      'Tách rời `sign_lock.png` để dev chủ động treo dưới mép bảng (như ảnh phối cảnh `UI-05A`) hoặc giăng ngang khi khóa khu vực.',
+    ],
+    honestFlaws: [
+      'Khung `sign_house` (Nhà chính) có phần mái nhọn hơi cao hơn 4 bảng còn lại khoảng ~35% — canh căn đáy (`anchor-bottom`) cùng mức với 4 bảng kia sẽ tạo điểm nhấn tự nhiên cho công trình trung tâm.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/ui_building_signs.jpg & game/ui/signs/{sign_house,sign_garage,sign_forge,sign_arena,sign_gacha,sign_lock}.png · Nên căn chữ lệch phải nhẹ (~+18px) ở 4 bảng có huy hiệu bên trái để tâm chữ cân đối với lòng bảng.',
+    promptUsed:
+      'Game UI asset sheet of 6 blank text-free Direction A cartoon building nameplate signboards (house, garage, forge, arena, gacha, lock chain overlay) on solid dark magenta chroma background, cleanly chroma-keyed to 6 transparent PNGs in game/ui/signs/.',
+  },
   {
     id: 'key_art_main',
     code: 'KEY-01 · HÌNH BÌA CHÍNH THỨC 16:9 (`key_art` · `game/key_art.png`)',

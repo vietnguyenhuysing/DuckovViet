@@ -4,6 +4,47 @@ Ghi nhận đầy đủ mọi đợt thiết kế Art, tài sản hình ảnh v�
 
 ---
 
+## [2026-12-24] — Hoàn Thiện Trọn Bộ Bản Đồ & Mini-Map (`game/maps/`, `game/map_ui/`, `game/regions/`)
+
+### Đã hoàn thiện
+- **Bản đồ vẽ tay Mexico (`game/maps/mexico.png` — `2000 × 1200 PNG` & `src/assets/images/map_mexico.jpg`):** Vẽ lại theo đúng từng đường tường, hành lang, trụ đá mỏ, quảng trường, ốc đảo và dinh thự El Toro từ sơ đồ gốc `art/charts/mexico.png`. Đã kiểm tra đè chồng 50% (overlay QA) khớp khít 100% và kiểm tra độ rõ ở cỡ mini-map `200px`; không có chữ, icon hay sương mù.
+- **Bộ 16 mảnh giao diện bản đồ tách nền trong suốt (`game/map_ui/*.png` & `src/assets/images/map_ui_sprites.jpg`):**
+  - 4 biển tên khu vực trống không chữ: `pin_open.png`, `pin_last.png`, `pin_unseen.png`, `pin_locked.png`
+  - 7 ký hiệu mốc bản đồ: `mark_player.png`, `mark_blak.png`, `mark_enemy.png`, `mark_boss.png`, `mark_exit.png`, `mark_flag_up.png`, `mark_flag_down.png`
+  - 3 đám mây che sương mù: `cloud_wide.png`, `cloud_round.png`, `cloud_small.png`
+  - 2 khung viền đục rỗng trong suốt ở giữa: `frame_map.png`, `frame_minimap.png`
+- **Tranh thẻ chọn vùng Mexico (`game/regions/mexico.png` — `1600 × 900 PNG` & `src/assets/images/region_mexico.jpg`):** Góc nhìn 3/4 cao bao quát cả 5 phân khu, xe bán tải xanh chạy sang phải, dải tối êm ở 1/5 cạnh dưới để đè tên vùng, không nhân vật và không chữ.
+- **Bản đồ vẽ tay Nhà Giam (`game/maps/prison.png` — `2272 × 768 PNG` & `src/assets/images/map_prison.jpg`):** Vẽ lại khớp khít 100% sơ đồ `art/charts/prison.png` (5 buồng giam, cửa laser đỏ, phòng gác, sân đêm đèn rọi, tháp canh, thanh chắn & xe bán tải xanh thoát ngục), đã kiểm tra đè chồng 50% và độ rõ ở cỡ `200px`.
+
+### Files đã thêm / chỉnh sửa
+- `art/charts/mexico.png`, `art/charts/prison.png` *(mới — sơ đồ gốc đã cắt sạch viền trình duyệt)*
+- `game/maps/mexico.png` (`2000×1200`), `game/maps/prison.png` (`2272×768`) *(mới)*
+- `game/regions/mexico.png` (`1600×900`) *(mới)*
+- `game/map_ui/{pin_open,pin_last,pin_unseen,pin_locked,mark_player,mark_blak,mark_enemy,mark_boss,mark_exit,mark_flag_up,mark_flag_down,cloud_wide,cloud_round,cloud_small,frame_map,frame_minimap}.png` *(mới — 16 file PNG nền trong suốt)*
+- `src/assets/images/{map_mexico,map_prison,region_mexico,map_ui_sprites}.jpg` *(mới)*
+- `src/art/artData.ts`, `CHANGELOG.md` *(sửa)*
+
+---
+
+## [2026-12-24] — Thiết Kế Lại Bộ 5 Bảng Tên Nhà Đồng Bộ Phong Cách Đảo Căn Cứ (`game/ui/signs/*.png`)
+
+### Đã hoàn thiện
+- **Bộ 6 file UI bảng tên nhà trống nền trong suốt (`game/ui/signs/*.png` & `src/assets/images/ui_building_signs.jpg`):** Thiết kế lại toàn bộ 5 bảng tên theo đúng phong cách gỗ/kim loại vẽ tay viền nâu đậm, cel-shading lì 2–3 tông đồng nhất với đảo căn cứ, gọn gàng không che mái/ống khói và có lòng bảng rộng để dev render chữ động:
+  - `sign_house.png` (Nhà chính — gỗ chạm viền mái xanh dương + sao vàng)
+  - `sign_garage.png` (Nhà xe — ô-liu + sọc vàng-đen + huy hiệu bánh xe)
+  - `sign_forge.png` (Nhà rèn — khung sắt + góc cam + đe búa, bỏ khung gỗ treo che ống khói)
+  - `sign_arena.png` (Đấu trường — gỗ thô + đất nung + khiên dấu chân thú, bỏ cột rào che sân)
+  - `sign_gacha.png` (Nhà gacha — khung xanh ngọc–vàng đính sao + quả cầu trứng)
+  - `sign_lock.png` (Dây xích & ổ khóa vàng rời để bật/tắt trạng thái khóa sạch sẽ, không đè chữ)
+- **Phối cảnh minh họa trực tiếp trên ảnh chụp game (`src/assets/images/base_signs_preview.jpg`):** Trình bày trước–sau cách đặt 5 bảng tên mới cùng ổ khóa gọn dưới mép bảng trên đảo căn cứ.
+
+### Files đã thêm / chỉnh sửa
+- `game/ui/signs/{sign_house,sign_garage,sign_forge,sign_arena,sign_gacha,sign_lock}.png` *(mới — 6 file PNG nền trong suốt)*
+- `src/assets/images/ui_building_signs.jpg`, `src/assets/images/base_signs_preview.jpg` *(mới)*
+- `src/art/artData.ts`, `CHANGELOG.md` *(sửa)*
+
+---
+
 ## [2026-12-24] — Vẽ Lại 3 Bộ Chuẩn `SL-01 / WHITE SEAL` Có Tai Xanh Tím (4 Chân Dung Tách Nền Đậm · `app_icon` · `key_art` 1920×1080)
 
 ### Đã hoàn thiện
