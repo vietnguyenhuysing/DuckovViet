@@ -1,5 +1,6 @@
 import dirAMasterImg from '../assets/images/animo_seal_dir_a_1798045462911.jpg';
 import sheetWhiteSealImg from '../assets/images/sheet_white_seal_1798046465507.jpg';
+import sheetWhiteSealV2Img from '../assets/images/sheet_white_seal_v2.jpg';
 import sheetCatBlakImg from '../assets/images/sheet_cat_blak_1798046467200.jpg';
 import sheetMafiaWeaselImg from '../assets/images/sheet_mafia_weasel_1798046474198.jpg';
 import sheetMafiaFoxImg from '../assets/images/sheet_mafia_fox_rifle_v1_1798049180886.jpg';
@@ -16,10 +17,12 @@ import turnaroundBlakImg from '../assets/images/turnaround_blak.jpg';
 import turnaroundWeaselImg from '../assets/images/turnaround_weasel.jpg';
 import turnaroundFoxImg from '../assets/images/turnaround_fox.jpg';
 import turnaroundWolfImg from '../assets/images/turnaround_wolf.jpg';
+import turnaroundHoundImg from '../assets/images/turnaround_hound.jpg';
 import turnaroundWeaponsImg from '../assets/images/turnaround_weapons.jpg';
 import envKitPrisonImg from '../assets/images/env_kit_prison_escape_1798047272464.jpg';
 import envKitPrisonInteriorImg from '../assets/images/env_kit_prison_interior.jpg';
 import envKitBaseBuildingsImg from '../assets/images/env_kit_base_buildings_1798047274676.jpg';
+import envKitBaseFiveBuildingsImg from '../assets/images/env_kit_base_five_buildings.jpg';
 import envKitBaseResourcesImg from '../assets/images/env_kit_base_resources_1798047274823.jpg';
 import envKitMexicoImg from '../assets/images/env_kit_mexico_stage1_1798047278844.jpg';
 import envKitMexicoMineImg from '../assets/images/env_kit_mexico_mine.jpg';
@@ -42,6 +45,7 @@ import iconKitSignsImg from '../assets/images/icon_kit_signs.jpg';
 import portraitSealImg from '../assets/images/portrait_seal.jpg';
 import portraitBlakImg from '../assets/images/portrait_blak.jpg';
 import appIconImg from '../assets/images/app_icon.jpg';
+import keyArtImg from '../assets/images/key_art.jpg';
 import worldPrisonImg from '../assets/images/topdown_prison_duckov_1798045825653.jpg';
 import worldBaseImg from '../assets/images/topdown_base_duckov_1798045832591.jpg';
 import worldMexicoImg from '../assets/images/animo_seal_mexico_1798045464473.jpg';
@@ -255,6 +259,32 @@ export const MASTER_DIRECTION_A_BOARD: ConceptBoard = {
 };
 
 export const TURNAROUND_BOARDS: ConceptBoard[] = [
+  {
+    id: 'sheet_sl01_white_seal_v2',
+    code: 'SL-01 V2 / WHITE SEAL · CHUẨN DÁNG HẢI CẨU THẬT (`sheet_white_seal_v2`)',
+    title: 'Hải Cẩu Trắng V2 (Không Tai · Vây Trước · Đuôi Vây Xòe · Tay Trống)',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Đầu tròn trơn không tai, ria mép lớn, hai vây trước trống & đuôi vây chóp xanh trời.',
+    aspect: '1:1',
+    targetSize: '1024 × 1024 PNG',
+    imageUrl: sheetWhiteSealV2Img,
+    category: 'turnaround',
+    faction: 'ally',
+    roleTag: 'Phiên Bản Tùy Chọn Hải Cẩu Chuẩn Sinh Học · Không Vũ Khí',
+    summary:
+      'Phiên bản vẽ lại nhân vật chính Hải Cẩu Trắng khắc phục hoàn toàn cảm giác "giống gấu": bỏ hẳn đôi tai tròn, giữ đầu tròn bóng mịn, thêm bộ đệm ria mép đặc trưng, cặp vây trước tay trống hoàn toàn (không cầm súng) và chiếc đuôi vây chẻ đôi chóp xanh trời xòe rộng phía sau giúp nhìn từ góc TOP 65° nhận ra ngay là Hải Cẩu trong 0.1 giây.',
+    pros: [
+      'Nhìn phát ra ngay 100% là Hải Cẩu (không còn nhầm sang gấu/thú bông), đồng bộ tuyệt đối với Chân Dung Hội Thoại, App Icon và Key Art 16:9.',
+      'Tay vây trống sạch sẽ trên cả 5 góc FRONT · BACK · SIDE · TOP · 3/4 VIEW, cực dễ gắn socket mọi loại súng.',
+      'Góc TOP siêu sắc nét: nút thắt khăn xanh cyan sau gáy + hai vây trước + chiếc đuôi vây xòe rộng chóp xanh trời tạo silhouette có một không hai.',
+    ],
+    honestFlaws: [
+      'Phía dưới bụng có 2 mẩu chân nhỏ giữ thăng bằng đứng thẳng — rất tiện cho việc dùng chung rig đi bộ 2 chân, còn nếu muốn thuần nằm trượt bụng 100% có thể dùng kèm bản `game/turnaround/seal.png`.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/sheet_white_seal_v2.jpg & game/turnaround/seal_v2.png · Không vũ khí trên tay · Tối đa 3.000 tris.',
+    promptUsed:
+      'Clean orthographic character turnaround sheet on pure white background, 1024x1024, matching the exact 5-panel layout template (FRONT, BACK, SIDE, TOP, 3/4 VIEW) with thin rounded cyan border frames and bold italic header "SL-01 / WHITE SEAL". Clearly a seal pup standing upright: plump marshmallow-white teardrop body, smooth round head with NO external ears, big whisker pads with long whiskers, cheeky furrowed brows, two broad empty front flippers, wide flat rear tail-flipper with soft sky-blue tips, bright cyan neck bandana, no weapon.',
+  },
   {
     id: 'sheet_mf10_el_toro',
     code: 'MF-10 / EL TORO · TRÙM DINH THỰ (BOSS)',
@@ -690,9 +720,66 @@ export const TURNAROUND_BOARDS: ConceptBoard[] = [
     promptUsed:
       'Character turnaround sheet of huge heavy wolf bruiser with dark crimson head and purple body wearing dark red mafia suit jacket in A-pose, no weapon, no hat, plus red fedora and straw sombrero separately.',
   },
+  {
+    id: 'rig_game_hound',
+    code: 'GAME RIG · HOUND (CHÓ SĂN 4 CHÂN · 4 TƯ THẾ · `game/turnaround/hound.png`)',
+    title: 'Bản Xoay Rig-Ready Chó Săn Canh Gác 4 Chân + 4 Động Tác Tấn Công',
+    subtitle: 'Hàng 1: Trước · Bên · Sau · Trên xuống — Hàng 2: Chạy nhanh · Lấy đà · Lao cắn · Gục ngã.',
+    aspect: '16:9',
+    targetSize: '1376 × 768 PNG',
+    imageUrl: turnaroundHoundImg,
+    category: 'turnaround',
+    faction: 'enemy',
+    roleTag: 'Bản Xoay Dựng Model .glb (`game/turnaround/hound.png`)',
+    summary:
+      'Bản xoay orthographic nền xám phẳng cho biến thể Chó Săn Mafia chạy 4 chân: hàm vuông vẩu dữ dằn, tai cụp, lông đỏ thẫm và vòng cổ tím gai nhọn cỡ lớn, kèm trọn hàng động tác chạy nhanh, lấy đà, lao cắn và nằm gục thẳng hàng trên một đường mặt đất.',
+    pros: [
+      'Đủ chính xác 4 góc nhìn trực giao đồng tỷ lệ và 4 động tác chiến đấu cực giàu sức sống, sạch chữ 100%.',
+      'Khác biệt hoàn toàn về silhouette với toàn bộ quái 2 chân — góc nhìn TOP 65° đọc ngay đây là chó lao cắn tốc độ cao.',
+    ],
+    honestFlaws: [
+      'Không phát hiện lỗi bố cục — có thể dùng trực tiếp để dựng model `.glb` 4 chân cho màn Nhà Giam và Mexico.',
+    ],
+    rigNote:
+      'File pull_art.sh: game/turnaround/hound.png · Rig 4 chân · Động tác: idle, run, strike, down.',
+    promptUsed:
+      'Character turnaround sheet of a stocky crimson mafia guard dog running on four legs with big square underbite jaw, floppy ears, wide purple spiked collar, 4 orthographic views + 4 side action poses (moving fast, winding up, attacking, knocked out).',
+  },
 ];
 
 export const ENV_ASSET_BOARDS: ConceptBoard[] = [
+  {
+    id: 'env_kit_base_five_row',
+    code: 'ENV-06E · 5 CÔNG TRÌNH CĂN CỨ TÁCH RỜI (`game/buildings/*.png`)',
+    title: '5 Công Trình Khu Căn Cứ Xếp Hàng Ngang (Đã Tách 5 File PNG Trong Suốt)',
+    subtitle: 'house (Nhà Chính mái xanh) · forge (Nhà Rèn mái cam) · garage (Nhà Xe có xe địa hình) · gacha (Máy Gacha cầu kính) · arena (Đấu Trường cát tròn).',
+    aspect: '16:9',
+    targetSize: '5 file 512×512 PNG',
+    imageUrl: envKitBaseFiveBuildingsImg,
+    category: 'env_kit',
+    envZone: 'base',
+    roleTag: 'Khu Căn Cứ Trung Tâm · 5 Công Trình Độc Lập Tách Nền Sẵn',
+    assetItems: [
+      'house.png — Nhà Chính mái xanh dương sáng (#0EA5E9)',
+      'forge.png — Nhà Rèn mái cam, ống khói đá & đe rèn phía trước',
+      'garage.png — Nhà Xe rộng mở cửa, thấy rõ xe địa hình bên trong',
+      'gacha.png — Máy Gacha xanh ngọc – vàng gắn cầu kính đựng trứng trên nóc',
+      'arena.png — Đấu Trường đá tròn nền cát cắm cờ dấu chân thú',
+    ],
+    summary:
+      'Bảng 5 công trình Khu Căn Cứ xếp một hàng ngang đồng góc máy 3/4 từ trên xuống, đồng tỷ lệ và mỗi công trình mang đúng một màu mái & dáng bóng đen độc nhất. Đã xóa sạch nhãn chữ phía dưới và **xuất sẵn 5 file PNG nền trong suốt `512×512`** tại `game/buildings/{house,forge,garage,gacha,arena}.png`.',
+    pros: [
+      'Cực kỳ sạch sẽ, không chồng lấn, mỗi tòa nhà nhận diện chức năng trong 0.2 giây không cần nhãn chữ.',
+      'Đã tách sẵn từng công trình thành 5 file PNG trong suốt để dev kéo trực tiếp hoặc làm mẫu dựng `.glb`.',
+    ],
+    honestFlaws: [
+      'Ống khói Nhà Rèn có 3 cụm khói tĩnh — khi dựng 3D tách bỏ khói vẽ tay và thay bằng particle khói nhẹ trong engine.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/env_kit_base_five_buildings.jpg & game/buildings/{house,forge,garage,gacha,arena}.png · Mỗi công trình ≤ 800 tris.',
+    promptUsed:
+      'Building sheet for top-down mobile game base on plain flat light grey background, five separate buildings in a row: blue-roofed main house, orange-roofed forge with chimney and anvil, wide garage with off-road truck inside, turquoise-and-yellow gacha capsule machine building, round stone arena with sand floor and paw-print flags.',
+  },
   {
     id: 'env_kit_tile_zones',
     code: 'ENV-06D · Ô NỀN CÁC KHU CẮT SẴN (`tile_kit_zones`)',
@@ -1482,6 +1569,28 @@ export const WEAPON_BOARDS: ConceptBoard[] = [
 ];
 
 export const WORLD_BOARDS: ConceptBoard[] = [
+  {
+    id: 'key_art_main',
+    code: 'KEY-01 · HÌNH BÌA CHÍNH THỨC 16:9 (`key_art` · `game/key_art.png`)',
+    title: 'Key Art Màn Ngang 16:9 — Hải Cẩu & Blak Đột Phá Trại Giam Mafia',
+    subtitle: 'Khoảng trống xanh đen rộng góc trên trái sẵn cho Logo · Hải Cẩu trượt bụng bắn súng lục vàng · Blak lao tới · Đám Mafia ngã nhào.',
+    aspect: '16:9',
+    targetSize: '1376 × 768 PNG',
+    imageUrl: keyArtImg,
+    category: 'world',
+    summary:
+      'Hình bìa màn ngang 16:9 chính thức cho màn hình mở đầu (Title Screen) và trang giới thiệu game, thay thế hoàn toàn hình bìa vịt cũ. Hải Cẩu trắng đeo khăn cyan trượt bụng bắn khẩu súng lục vàng quá khổ tiến thẳng về phía người chơi, Mèo Đen Blak đeo khăn vàng chạy song song bên phải, phía sau là cổng sắt nhà giam bung vỡ dưới ánh đèn còi đỏ cùng bầy Mafia mặc vest ngã nhào hỗn loạn.',
+    pros: [
+      'Góc trên bên trái chừa khoảng tối xanh đen cực kỳ thoáng rộng và sạch sẽ — đặt logo game tiếng Việt/Anh hay nút Play đều nổi bật tuyệt đối.',
+      'Đúng 100% thiết kế chuẩn đã chốt: màn ngang 16:9, Hải Cẩu chuẩn dáng hải cẩu nằm trượt bụng đeo khăn xanh cyan, Mèo Blak khăn vàng, không dính chữ hay UI thừa.',
+      'Chuyển động chéo năng động + hiệu ứng tóe nước/bọt trắng khi trượt bụng tạo cảm giác hành động vui nhộn ngay từ cái nhìn đầu tiên.',
+    ],
+    honestFlaws: [
+      'Khẩu súng lục vàng đang bắn về bên trái khung hình (hướng mở sang khoảng logo) tạo chiều sâu tốt; khi ghép chữ logo ở góc trên trái nên đặt cao phía trên tia lửa đầu nòng để không bị chồng chéo.',
+    ],
+    promptUsed:
+      'Wide 16:9 mobile game key art: clever smirking chunky white seal with cyan-blue bandana sliding on its belly toward the viewer while firing an oversized yellow pistol, sleek black cat with yellow scarf running beside it, breaking out through a busted prison gate with red alarm lights behind them, crimson and purple mafia animals in suits tumbling away, empty calm dark-navy space in upper left for a logo, no text, no UI.',
+  },
   {
     id: 'app_icon_main',
     code: 'APP-01 · ICON ỨNG DỤNG (`app_icon` · `game/app_icon.png`)',

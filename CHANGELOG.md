@@ -4,6 +4,25 @@ Ghi nhận đầy đủ mọi đợt thiết kế Art, tài sản hình ảnh v�
 
 ---
 
+## [2026-12-24] — Hoàn Tất Trọn Bộ 14 Prompt: Hình Bìa 16:9 (`key_art`), Hải Cẩu V2 (`sheet_white_seal_v2`), 5 Công Trình Tách Rời (`game/buildings/`) & Chó Săn 4 Chân (`hound`)
+
+### Đã hoàn thiện
+- **Ưu tiên 4 (Hoàn tất) — Hình Bìa Màn Ngang 16:9:**
+  - `key_art.jpg` & `game/key_art.png` (**KEY-01**): Bìa chính thức màn ngang 16:9 (Hải Cẩu khăn cyan trượt bụng bắn súng vàng, Mèo Blak khăn vàng chạy song song, cổng nhà giam bung vỡ đèn còi đỏ, đám Mafia ngã nhào, chừa khoảng trống xanh đen góc trên trái đặt Logo).
+- **Tùy chọn (Mục 14) — Hải Cẩu V2 Chuẩn Sinh Học:**
+  - `sheet_white_seal_v2.jpg` & `game/turnaround/seal_v2.png` (**SL-01 V2**): Bảng 5 góc (`FRONT · BACK · SIDE · TOP · 3/4 VIEW`) đầu tròn trơn không tai, ria mép rõ, hai vây trước trống hoàn toàn không vũ khí, đuôi vây chẻ đôi chóp xanh trời xòe sau.
+- **Hoàn tất các món bổ trợ từ spec đầu tiên (`game/buildings/` & `game/turnaround/hound.png`):**
+  - `env_kit_base_five_buildings.jpg` + **5 file PNG nền trong suốt `512×512`** tại `game/buildings/`: `house.png`, `forge.png`, `garage.png`, `gacha.png`, `arena.png`.
+  - `turnaround_hound.jpg` & `game/turnaround/hound.png`: Bản xoay orthographic Chó Săn Mafia 4 chân + 4 tư thế hành động.
+
+### Files đã thêm / chỉnh sửa
+- `src/assets/images/key_art.jpg`, `sheet_white_seal_v2.jpg`, `env_kit_base_five_buildings.jpg`, `turnaround_hound.jpg` *(mới)*
+- `game/key_art.png`, `game/turnaround/seal_v2.png`, `game/turnaround/hound.png` *(mới)*
+- `game/buildings/{house,forge,garage,gacha,arena}.png` *(mới — 5 công trình nền trong suốt `512×512`)*
+- `src/art/artData.ts`, `CHANGELOG.md` *(sửa)*
+
+---
+
 ## [2026-12-24] — Hoàn Thiện Ô Nền Các Khu (`tile_kit_zones`), 23 Icon Trong Suốt (`game/icons/`), 8 Chân Dung Hội Thoại (`game/portraits/`) & Icon Ứng Dụng (`app_icon`)
 
 ### Đã hoàn thiện
