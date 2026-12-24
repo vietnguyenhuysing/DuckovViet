@@ -4,6 +4,23 @@ Ghi nhận đầy đủ mọi đợt thiết kế Art, tài sản hình ảnh v�
 
 ---
 
+## [2026-12-24] — Hoàn Thiện Bộ Art Trang Bị Hải Cẩu & Rương Gacha (`game/gear/`)
+
+### Đã hoàn thiện
+- **Hải cẩu mặc đủ 4 món trang bị (`game/gear/seal_gear.png` — `1024 × 1024 PNG` & `src/assets/images/eq_seal_gear.jpg`):** Bảng 5 góc chuẩn mẫu `SL-01 / WHITE SEAL` có tai với tiêu đề `EQ-01 / SEAL GEAR`, hai tay trống không vũ khí, mặc đủ 4 món (mũ xanh chì 2 lỗ tai, áo gile xanh chì dưới khăn cổ cyan, quần túi hộp màu cát chừa lỗ đuôi, ủng xanh chì đế dày). Mỗi món đều có 1 dải viền rộng màu xám phẳng `#9CA3AF` để game đổi màu 5 bậc, không có đỏ hay tím.
+- **4 món trang bị tách rời dựng 3D (`game/gear/gear_parts.png` — `1536 × 1024 PNG` & `src/assets/images/eq_gear_parts.jpg`):** 4 hàng × 3 góc thẳng (`FRONT · SIDE · TOP`) không có nhân vật bên trong, đồng bộ màu sắc và dải xám `#9CA3AF` với `EQ-01`, đã làm sạch nền trắng không chữ và không bóng đổ.
+- **6 icon trang bị tách nền trong suốt (`game/gear/icons/*.png` — 6 file `256 × 256 PNG` & `src/assets/images/eq_gear_icons.jpg`):** `hat.png`, `vest.png`, `trousers.png`, `shoes.png`, `ring.png` (nhẫn bản xám gắn ngọc trai cyan, rỗng tâm), `necklace.png` (dây chuyền răng cá chụp xám `#9CA3AF`, rỗng vòng dây), đều rõ nét ở `64px` và có mảng `#9CA3AF` đổi màu bậc.
+- **Cặp rương Gacha đóng & mở (`game/gear/chest_closed.png`, `game/gear/chest_open.png` — 2 file `512 × 512 PNG` & `src/assets/images/eq_gacha_chests.jpg`):** Rương capsule đồ chơi xanh ngọc–trắng, góc vàng và khóa dấu chân thú; bản mở nắp có lòng trống màu vàng ấm, căn chung đáy & tỷ lệ trên nền trong suốt sạch 100%.
+
+### Files đã thêm / chỉnh sửa
+- `game/gear/seal_gear.png` (`1024×1024`), `game/gear/gear_parts.png` (`1536×1024`) *(mới)*
+- `game/gear/chest_closed.png` (`512×512`), `game/gear/chest_open.png` (`512×512`) *(mới — PNG nền trong suốt)*
+- `game/gear/icons/{hat,vest,trousers,shoes,ring,necklace}.png` *(mới — 6 file PNG `256×256` nền trong suốt)*
+- `src/assets/images/{eq_seal_gear,eq_gear_parts,eq_gear_icons,eq_gacha_chests}.jpg` *(mới)*
+- `src/art/artData.ts`, `CHANGELOG.md` *(sửa)*
+
+---
+
 ## [2026-12-24] — Hoàn Thiện Trọn Bộ Bản Đồ & Mini-Map (`game/maps/`, `game/map_ui/`, `game/regions/`)
 
 ### Đã hoàn thiện

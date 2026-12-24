@@ -52,6 +52,10 @@ import mapMexicoImg from '../assets/images/map_mexico.jpg';
 import mapUiSpritesImg from '../assets/images/map_ui_sprites.jpg';
 import regionMexicoImg from '../assets/images/region_mexico.jpg';
 import mapPrisonImg from '../assets/images/map_prison.jpg';
+import eqSealGearImg from '../assets/images/eq_seal_gear.jpg';
+import eqGearPartsImg from '../assets/images/eq_gear_parts.jpg';
+import eqGearIconsImg from '../assets/images/eq_gear_icons.jpg';
+import eqGachaChestsImg from '../assets/images/eq_gacha_chests.jpg';
 import worldPrisonImg from '../assets/images/topdown_prison_duckov_1798045825653.jpg';
 import worldBaseImg from '../assets/images/topdown_base_duckov_1798045832591.jpg';
 import worldMexicoImg from '../assets/images/animo_seal_mexico_1798045464473.jpg';
@@ -1575,6 +1579,117 @@ export const WEAPON_BOARDS: ConceptBoard[] = [
 ];
 
 export const WORLD_BOARDS: ConceptBoard[] = [
+  {
+    id: 'eq_seal_gear',
+    code: 'EQ-01 · HẢI CẨU MẶC ĐỦ 4 MÓN TRANG BỊ (`game/gear/seal_gear.png`)',
+    title: 'Bảng 5 Góc SL-01 Hải Cẩu Mặc Bộ Trang Bị Vượt Ngục (1024 × 1024)',
+    subtitle: 'Giữ nguyên 100% SL-01 có tai & đuôi cuộn · Tay trống không vũ khí · Mỗi món có đúng 1 dải viền xám phẳng #9CA3AF để đổi màu 5 bậc.',
+    aspect: '1:1',
+    targetSize: '1024 × 1024 PNG',
+    imageUrl: eqSealGearImg,
+    category: 'world',
+    assetItems: [
+      'Mũ (Hat): Nón bảo hộ xanh chì có lưỡi trai ngắn, 2 lỗ hở chừa trọn cặp tai xanh tím, dải viền xám #9CA3AF quanh mép mũ',
+      'Giáp (Vest): Áo gile đệm xanh chì không tay có 1 túi ngực lớn, khăn cổ cyan phủ bên ngoài, viền gấu áo xám #9CA3AF',
+      'Quần (Trousers): Quần túi hộp màu cát ngắn tới cổ chân có lỗ hở sau cho chiếc đuôi cuộn, thắt lưng xám #9CA3AF',
+      'Giày (Shoes): Đôi ủng xanh chì đậm đế dày, cổ ủng có dải xám #9CA3AF',
+    ],
+    summary:
+      'Bảng thiết kế chuẩn 5 góc (`FRONT · BACK · SIDE · TOP · 3/4 VIEW`) đồng bộ chính xác 100% khung mẫu `SL-01 / WHITE SEAL` có tai tại `game/gear/seal_gear.png`. Cả 4 món trang bị vượt ngục tự chế đều dùng tông trung tính xanh chì & cát, tuyệt đối không có màu đỏ hay tím, và đều chừa sẵn **một dải viền rộng màu xám phẳng `#9CA3AF`** để game tự đổi sang 5 màu bậc phẩm chất ngay trong engine mà chỉ cần vẽ một lần.',
+    pros: [
+      'Giữ trọn 100% bản sắc nhận diện SL-01 từ góc nhìn top-down (hai tai xanh tím chui qua lỗ mũ, khăn cổ cyan nằm ngoài áo giáp, đuôi phồng chóp xanh trời chui qua lỗ sau quần).',
+      '4 dải xám phẳng `#9CA3AF` nằm đúng 4 vị trí tách biệt rõ nét ở cả 5 góc nhìn, cực kỳ dễ mask shader đổi màu theo 5 bậc.',
+      'Hai tay trống hoàn toàn không cầm vũ khí, sẵn sàng làm chuẩn khớp tỷ lệ khi dựng model 3D và gắn trang bị rời.',
+    ],
+    honestFlaws: [
+      'Ở góc `BACK`, mặt sau mũ có thêm 1 khe hở nhỏ kiểu dây chỉnh nón lưỡi trai — rất hợp tạo hình nón tự chế nhưng nếu muốn tối ưu lưới 3D dưới 800 tam giác có thể làm mặt sau mũ kín liền khối.',
+    ],
+    promptUsed:
+      'Clean orthographic character turnaround sheet on pure white background, 1024x1024, matching SL-01 / WHITE SEAL 5-panel template with header "EQ-01 / SEAL GEAR", wearing 4 homemade prison-escape gear pieces (slate-navy cap helmet with 2 ear openings, sleeveless padded slate-navy vest under cyan bandana, sand-tan cargo trousers with tail opening, chunky dark slate boots), each with one wide flat #9CA3AF mid-grey trim band for runtime rarity tinting, empty paws, no red, no purple.',
+  },
+  {
+    id: 'eq_gear_parts',
+    code: 'EQ-02 · 4 MÓN TRANG BỊ TÁCH RỜI DỰNG 3D (`game/gear/gear_parts.png`)',
+    title: 'Bảng 3 Góc Orthographic 4 Món Trang Bị Tách Rời (1536 × 1024)',
+    subtitle: '4 hàng × 3 góc (FRONT · SIDE · TOP) hoàn toàn không có thân nhân vật bên trong — đồng bộ 100% với `EQ-01 / SEAL GEAR`.',
+    aspect: '16:9',
+    targetSize: '1536 × 1024 PNG',
+    imageUrl: eqGearPartsImg,
+    category: 'world',
+    assetItems: [
+      'Hàng 1: Mũ xanh chì có 2 lỗ chừa tai & lưỡi trai ngắn (FRONT · SIDE · TOP)',
+      'Hàng 2: Áo gile đệm xanh chì 1 túi ngực (FRONT · SIDE · TOP)',
+      'Hàng 3: Quần túi hộp màu cát có lỗ đuôi sau (FRONT · SIDE · TOP)',
+      'Hàng 4: Đôi ủng xanh chì đậm đế dày (FRONT · SIDE · TOP)',
+    ],
+    summary:
+      'Bảng tài liệu dựng model `.glb` tách rời tại `game/gear/gear_parts.png` (`1536 × 1024 PNG`, nền trắng sạch, không chữ, không bóng đổ). Bốn hàng tương ứng 4 món đồ mặc trên người Hải Cẩu ở `EQ-01`, mỗi hàng 3 góc thẳng (`FRONT`, `SIDE` quay phải, `TOP` nhìn thẳng từ trên xuống) cùng tỷ lệ, bảo toàn đúng dải viền xám phẳng `#9CA3AF` để dev tách material đổi màu bậc trang bị.',
+    pros: [
+      'Đủ 4 hàng × 3 góc thẳng đồng đều, đã làm sạch hoàn toàn bản dư thừa ở hàng giày để dev đo lưới trực tiếp.',
+      'Thể hiện rất rõ cấu trúc rỗng bên trong mũ, lỗ nách áo gile, khe đuôi quần và mặt đế ủng cho mô hình 3D low-poly.',
+    ],
+    honestFlaws: [
+      'Trong lỗ tai của mũ ở góc `FRONT` & `SIDE` có lớp lót màu xanh nhạt — khi dựng mesh 3D chỉ cần đục xuyên lỗ trống là khớp 100% với tai SL-01.',
+    ],
+    promptUsed:
+      'Orthographic prop sheet on pure white background, 1536x1024, four gear pieces from EQ-01 / SEAL GEAR shown alone without character in 4 rows x 3 views (FRONT, SIDE facing right, TOP): slate-navy helmet, sleeveless vest, sand-tan cargo trousers, dark slate boots, each with wide flat #9CA3AF trim band, no text, no labels, no shadow.',
+  },
+  {
+    id: 'eq_gear_icons',
+    code: 'EQ-03 · 6 ICON TRANG BỊ NỀN TRONG SUỐT (`game/gear/icons/*.png`)',
+    title: '6 Icon Túi Đồ Trang Bị Tách Rời (256 × 256 PNG · Rõ Nét Ở 64px)',
+    subtitle: 'hat · vest · trousers · shoes · ring · necklace — Mỗi món đều có 1 mảng xám phẳng #9CA3AF để tô màu 5 bậc.',
+    aspect: '16:9',
+    targetSize: '6 file 256×256 PNG',
+    imageUrl: eqGearIconsImg,
+    category: 'world',
+    assetItems: [
+      'hat.png — Mũ bảo hộ xanh chì 2 lỗ tai (viền mép xám #9CA3AF)',
+      'vest.png — Áo gile đệm 1 túi ngực (viền gấu xám #9CA3AF)',
+      'trousers.png — Quần túi hộp màu cát (thắt lưng xám #9CA3AF)',
+      'shoes.png — Đôi ủng xanh chì đế dày (cổ ủng xám #9CA3AF)',
+      'ring.png — Nhẫn dày bản xám #9CA3AF gắn 1 viên ngọc trai xanh cyan tròn lớn (đục rỗng tâm)',
+      'necklace.png — Dây chuyền đeo mặt răng cá màu trắng kem có chụp kim loại xám #9CA3AF (đục rỗng vòng dây)',
+    ],
+    summary:
+      'Bộ 6 icon ô trang bị góc 3/4 hơi xoay mặt trước, viền đen dày sắc nét ở cỡ `64px` và **đã cắt rời tách nền trong suốt 100%** thành 6 file `256 × 256 PNG` căn giữa đều nhau tại `game/gear/icons/` (`hat.png`, `vest.png`, `trousers.png`, `shoes.png`, `ring.png`, `necklace.png`). Cả lỗ trong chiếc nhẫn và vòng dây chuyền đều được đục trong suốt sạch hoàn toàn, không còn viền màu thừa.',
+    pros: [
+      '4 món mặc ngoài (`hat`, `vest`, `trousers`, `shoes`) khớp 100% phom dáng và màu sắc với bản Hải Cẩu mặc trong `EQ-01`.',
+      'Cả 6 món đều có mảng xám phẳng `#9CA3AF` lớn rõ ràng và không dùng đỏ/tím, sẵn sàng tô 5 màu bậc hiếm trong game.',
+      'Đã tách nền trên phông hồng chroma `#FF00FF` nên viền đen và lỗ rỗng của `ring.png` / `necklace.png` sạch tuyệt đối.',
+    ],
+    honestFlaws: [
+      'Chi tiết khóa thắt lưng trên `trousers.png` có cùng tông xám `#9CA3AF` với dây thắt lưng — khi nhuộm màu bậc trang bị cả dây lưng và mặt khóa sẽ đổi màu đồng bộ rất bắt mắt.',
+    ],
+    promptUsed:
+      'Set of six game inventory icons in 3x2 grid on flat chroma magenta (#FF00FF), matching EQ-01 gear (slate-navy helmet, sleeveless vest, sand-tan cargo trousers, dark slate boots) plus thick #9CA3AF ring with big cyan pearl and cord necklace with cream fish-tooth pendant and #9CA3AF metal cap, sliced into 6 centered transparent 256x256 PNGs.',
+  },
+  {
+    id: 'eq_gacha_chests',
+    code: 'EQ-04 · RƯƠNG GACHA ĐÓNG & MỞ (`game/gear/chest_*.png`)',
+    title: 'Cặp Rương Gacha Viên Nhộng — Đóng & Mở (512 × 512 PNG Trong Suốt)',
+    subtitle: 'chest_closed.png & chest_open.png — Cùng kích cỡ, cùng góc 3/4 cao, căn đáy khớp nhau để bật mở mượt không giật.',
+    aspect: '16:9',
+    targetSize: '2 file 512×512 PNG',
+    imageUrl: eqGachaChestsImg,
+    category: 'world',
+    assetItems: [
+      'game/gear/chest_closed.png — Rương gacha đóng kín, thân xanh ngọc–trắng, góc kim loại vàng dày & khóa tròn hình dấu chân thú',
+      'game/gear/chest_open.png — Cùng rương ở trạng thái mở nắp nghiêng ra sau, lòng rương trống phẳng màu vàng ấm (không có vật phẩm sẵn)',
+    ],
+    summary:
+      'Cặp rương Gacha đồng bộ tông xanh ngọc–trắng–vàng với Nhà Gacha tại Căn Cứ, xuất sẵn 2 file PNG nền trong suốt `512 × 512` tại `game/gear/chest_closed.png` và `game/gear/chest_open.png`. Hai trạng thái được giữ đúng cùng tỷ lệ phóng và căn chung đường đáy để khi chạy animation mở rương + bắn cột sáng phẩm chất trong game không bị lệch tọa độ.',
+    pros: [
+      'Khóa tròn hình dấu chân thú màu vàng trên thân xanh ngọc–trắng mang đậm chất máy capsule đồ chơi Hướng A, không có đỏ hay tím.',
+      'Lòng rương mở hoàn toàn trống với màu vàng ấm phẳng để dev tự bắn hiệu ứng ánh sáng & icon đồ rơi ra từ bên trong.',
+      'Tách nền sạch tuyệt đối trên phông chroma hồng `#FF00FF`, giữ nguyên 100% mảng thân trắng của rương không bị lẹm.',
+    ],
+    honestFlaws: [
+      'Khi nắp rương lật mở ra sau, chiều ngang tổng của `chest_open.png` hơi nhô nhẹ sang trái so với `chest_closed.png` — cả hai đã căn đáy chung trên khung `512×512`, dev chỉ cần chỉnh nhẹ anchor X khoảng +8px nếu muốn cạnh trước khóa cứng tuyệt đối.',
+    ],
+    promptUsed:
+      'Two chunky rounded toy capsule treasure chests side by side on flat chroma magenta (#FF00FF), same high three-quarter angle: left closed, right open with empty flat warm yellow interior, teal and white body, thick yellow metal corners, round yellow paw-print lock, no red, no purple, sliced into matched 512x512 transparent PNGs.',
+  },
   {
     id: 'map_mexico_illustrated',
     code: 'MAP-01 · BẢN ĐỒ VẼ TAY MEXICO (`game/maps/mexico.png`)',
