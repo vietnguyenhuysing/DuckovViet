@@ -4,6 +4,22 @@ Ghi nhận đầy đủ mọi đợt thiết kế Art, tài sản hình ảnh v�
 
 ---
 
+## [2026-12-25] — Vùng 2 Las Vegas (Ưu Tiên 1): Hoàn Thiện Trọn Bộ 6 Bảng Nhân Vật Mafia (`MF-12` → `MF-17`)
+
+### Đã hoàn thiện
+- **Boss `MF-17 / DON MAGICO` (`src/assets/images/sheet_mafia_don_magico.jpg` — `1024 × 1024`):** Hổ trắng ảo thuật gia 5 góc viền tím (`FRONT · BACK · SIDE · TOP · 3/4 VIEW`), mặt góc `FRONT` cực sắc nét sẵn sàng cắt làm huy hiệu Boss, sọc tím đậm, mắt xanh ngọc, ria cong, áo đuôi tôm ve đỏ, ghi-lê đỏ cúc vàng, mũ chóp cao nghiêng và đũa phép.
+- **`MF-12 / PENGUIN DEALER` (`src/assets/images/sheet_mafia_penguin.jpg` — `1024 × 1024`):** Cánh cụt chia bài dáng trứng mập, ghi-lê đỏ, vành mũ xanh lá trong suốt, 2 vây cầm quạt 3 lá bài chỉ có hình thoi đỏ (hoàn toàn không chữ số).
+- **`MF-13 / GORILLA BOUNCER` (`src/assets/images/sheet_mafia_gorilla.jpg` — `1024 × 1024`):** Khỉ đột bảo kê vest đen kính râm tai nghe vác cánh cửa két sắt tròn che kín thân trước, lưng sau hở hoàn toàn rõ rệt trên cả 5 góc `FRONT · BACK · SIDE · TOP · 3/4 VIEW`.
+- **`MF-14 / FLAMINGO DANCER` (`src/assets/images/sheet_mafia_flamingo.jpg` — `1024 × 1024`):** Hồng hạc vũ công dáng cao mảnh cổ chữ S, gi-lê tím viền vàng, khăn lông vũ đỏ xù, mũ 3 lông vũ đỏ và giày mũi thép tím.
+- **`MF-15 / RACCOON PICKPOCKET` (`src/assets/images/sheet_mafia_raccoon.jpg` — `1024 × 1024`):** Gấu mèo móc túi dáng nhỏ nhanh nhẹn, áo kẻ đỏ–đen, mũ len đen, răng vàng, đuôi sọc và bao tải kem lấp ló xu vàng trên lưng.
+- **`MF-16 / SPOTLIGHT OWL` (`src/assets/images/sheet_mafia_owl.jpg` — `1024 × 1024`):** Cú gác đèn thân tròn mặc gi-lê an ninh huy hiệu vàng trơn (không chữ), mũ kê-pi, băng tay đỏ và đèn pha sân khấu lớn hướng thẳng phía trước trên vai phải đồng nhất cả 5 góc (không vẽ tia sáng).
+
+### Files đã thêm / chỉnh sửa
+- `src/assets/images/sheet_mafia_{don_magico,penguin,gorilla,flamingo,raccoon,owl}.jpg` *(mới — 6 file `1024×1024`)*
+- `src/art/artData.ts`, `CHANGELOG.md` *(sửa)*
+
+---
+
 ## [2026-12-25] — Bổ Sung Trọn Bộ Shop Cô Cáo (`sheet_vixen_shop.jpg`, `sheet_shop_truck.jpg`, `game/icons/potion.png`)
 
 ### Đã hoàn thiện

@@ -14,6 +14,12 @@ import sheetMafiaScorpionImg from '../assets/images/sheet_mafia_scorpion.jpg';
 import sheetMafiaElToroImg from '../assets/images/sheet_mafia_el_toro.jpg';
 import sheetPrisonWardenImg from '../assets/images/sheet_prison_warden.jpg';
 import sheetVixenShopImg from '../assets/images/sheet_vixen_shop.jpg';
+import sheetMafiaDonMagicoImg from '../assets/images/sheet_mafia_don_magico.jpg';
+import sheetMafiaPenguinImg from '../assets/images/sheet_mafia_penguin.jpg';
+import sheetMafiaGorillaImg from '../assets/images/sheet_mafia_gorilla.jpg';
+import sheetMafiaFlamingoImg from '../assets/images/sheet_mafia_flamingo.jpg';
+import sheetMafiaRaccoonImg from '../assets/images/sheet_mafia_raccoon.jpg';
+import sheetMafiaOwlImg from '../assets/images/sheet_mafia_owl.jpg';
 import turnaroundSealImg from '../assets/images/turnaround_seal.jpg';
 import turnaroundBlakImg from '../assets/images/turnaround_blak.jpg';
 import turnaroundWeaselImg from '../assets/images/turnaround_weasel.jpg';
@@ -340,6 +346,162 @@ export const TURNAROUND_BOARDS: ConceptBoard[] = [
       'File repo: src/assets/images/sheet_white_seal_v2.jpg & game/turnaround/seal_v2.png · Không vũ khí trên tay · Tối đa 3.000 tris.',
     promptUsed:
       'Clean orthographic character turnaround sheet on pure white background, 1024x1024, matching the exact 5-panel layout template (FRONT, BACK, SIDE, TOP, 3/4 VIEW) with thin rounded cyan border frames and bold italic header "SL-01 / WHITE SEAL". Clearly a seal pup standing upright: plump marshmallow-white teardrop body, smooth round head with NO external ears, big whisker pads with long whiskers, cheeky furrowed brows, two broad empty front flippers, wide flat rear tail-flipper with soft sky-blue tips, bright cyan neck bandana, no weapon.',
+  },
+  {
+    id: 'sheet_mf17_don_magico',
+    code: 'MF-17 / DON MAGICO · TRÙM VÙNG 2 LAS VEGAS (BOSS)',
+    title: 'Don Magico — Hổ Trắng Ảo Thuật Gia 5 Góc Dựng 3D (`sheet_mafia_don_magico`)',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Sọc tím đậm, mắt ngọc, ria cong, áo đuôi tôm, mũ chóp cao nghiêng & đũa phép.',
+    aspect: '1:1',
+    targetSize: '1024 × 1024 JPG',
+    imageUrl: sheetMafiaDonMagicoImg,
+    category: 'turnaround',
+    faction: 'enemy',
+    roleTag: 'Trùm Cuối Vùng 2 Las Vegas · Nhà Hát Don Magico (Boss)',
+    summary:
+      'Ông trùm tối cao của Vùng 2 Las Vegas — Don Magico: hổ trắng ảo thuật gia vai cực rộng, thân cao điệu, lông trắng sọc tím đậm, mắt xanh ngọc, ria đen uốn cong cùng nụ cười nhếch mép lộ 2 răng nanh. Khoác áo đuôi tôm tím sẫm ve đỏ, ghi-lê đỏ cúc vàng, nơ cổ đỏ lớn, găng tay trắng, đội mũ chóp cao đen băng đỏ hơi nghiêng và cầm đũa phép ngắn hai đầu trắng.',
+    pros: [
+      'Gương mặt góc FRONT siêu sắc nét và biểu cảm — cắt trực tiếp làm huy hiệu Boss màn chờ vào map không cần vẽ lại.',
+      'Khớp chuẩn 100% khung 5 ô viền tím Vùng 2 Las Vegas; góc TOP đọc rõ vành mũ chóp cao, đôi vai rộng, đuôi sọc và đũa phép.',
+      'Giữ đúng ngôn ngữ Mafia đỏ–tím đặc trưng của gia đình MF-01 → MF-11 nhưng nâng tầm thần thái trùm sân khấu hoàn toàn khác biệt với El Toro.',
+    ],
+    honestFlaws: [
+      'Đũa phép nằm tay phải ở FRONT/SIDE/TOP nhưng chuyển sang tay trái ở khung 3/4 VIEW — khi dựng 3D khóa cố định socket đũa phép bên tay phải.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/sheet_mafia_don_magico.jpg (`1024×1024`) · Budget ~2.600–3.000 tris · Cao gần bằng El Toro nhưng dáng cao thanh lịch hơn · Thêm xương phụ cho đuôi sọc và 2 vạt áo đuôi tôm.',
+    promptUsed:
+      'Clean orthographic character turnaround sheet on pure white background, 1024x1024, 5-panel layout with thin rounded purple border frames and header "MF-17 / DON MAGICO". Huge white tiger mafia boss stage magician: broad shoulders, white fur with dark purple stripes, turquoise eyes, thin curled black moustache, smug angry grin with two fangs, dark purple tailcoat with crimson lapels and two tails, crimson waistcoat with gold buttons, crimson bow tie, white gloves, tall tilted black top hat with crimson band, short black magic wand with white tips, striped tail. Matte 2-3 tone cel shading, thin closed dark outline.',
+  },
+  {
+    id: 'sheet_mf16_spotlight_owl',
+    code: 'MF-16 / SPOTLIGHT OWL · CÚ GÁC ĐÈN VÙNG 2 LAS VEGAS',
+    title: 'Cú Gác Đèn Báo Động — 5 Góc Dựng 3D (`sheet_mafia_owl`)',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Thân tròn bảo vệ, mắt vàng to, mũ kê-pi, huy hiệu trơn & đèn pha sân khấu vai phải.',
+    aspect: '1:1',
+    targetSize: '1024 × 1024 JPG',
+    imageUrl: sheetMafiaOwlImg,
+    category: 'turnaround',
+    faction: 'enemy',
+    roleTag: 'Lính Báo Động Las Vegas · Rọi Đèn Pha Từ Xa',
+    summary:
+      'Lính gác an ninh khu Đại Lộ Neon và Sòng Bạc: cú mèo thân tròn kiểu thùng rượu, lông nâu–kem, mắt vàng tròn lớn, hai chỏm lông mày nhọn dữ dằn, mặc áo gi-lê an ninh xanh đen gắn huy hiệu vàng trơn (không chữ), mũ kê-pi và băng tay đỏ. Vác chiếc đèn pha sân khấu đen cỡ đại (kính vàng nhạt, tay cầm hình chữ U) trên vai phải.',
+    pros: [
+      'Đồng bộ hình học tuyệt đối 100% trên cả 5 góc FRONT · BACK · SIDE · TOP · 3/4 VIEW — chiếc đèn pha luôn nằm chuẩn trên vai phải và hướng thẳng về phía trước.',
+      'Đèn pha kích thước siêu lớn nổi bật rõ ràng trên góc TOP 65° để người chơi nhận biết ngay lính rọi đèn báo động từ xa.',
+      'Không vẽ tia sáng (game render bằng shader/code) và huy hiệu trơn hoàn toàn không chữ.',
+    ],
+    honestFlaws: [
+      'Không có lỗi không gian đáng kể; khi dựng 3D chỉ cần tách mặt kính vàng của đèn pha làm material phát sáng riêng để bật/tắt theo trạng thái báo động.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/sheet_mafia_owl.jpg (`1024×1024`) · Budget ~1.800–2.200 tris · Tách rời socket đèn pha trên vai phải để xoay quét luồng sáng.',
+    promptUsed:
+      'Clean orthographic character turnaround sheet on pure white background, 1024x1024, 5-panel layout with thin rounded purple border frames and header "MF-16 / SPOTLIGHT OWL". Round barrel-shaped owl security guard: brown and cream feathers, huge round yellow eyes, hooked beak, pointed feather tufts, dark navy security vest with plain gold badge (no letters), navy peaked cap, crimson armband, oversized black round stage spotlight with pale yellow lens and yoke handle carried on right shoulder. No light beam drawn.',
+  },
+  {
+    id: 'sheet_mf15_raccoon_pickpocket',
+    code: 'MF-15 / RACCOON PICKPOCKET · GẤU MÈO MÓC TÚI LAS VEGAS',
+    title: 'Gấu Mèo Móc Túi Chạy Nhanh — 5 Góc Dựng 3D (`sheet_mafia_raccoon`)',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Áo kẻ sọc đỏ-đen, mũ len đen, răng vàng, đuôi sọc & bao tải vàng đeo lưng.',
+    aspect: '1:1',
+    targetSize: '1024 × 1024 JPG',
+    imageUrl: sheetMafiaRaccoonImg,
+    category: 'turnaround',
+    faction: 'enemy',
+    roleTag: 'Quái Giật Vàng & Bỏ Chạy · Vùng 2 Las Vegas',
+    summary:
+      'Tên trộm tí hon chạy siêu nhanh không đánh nhau mà chỉ chực giật vàng rồi tẩu thoát: gấu mèo lông xám nâu, mặt nạ đen quanh mắt, nụ cười ranh mãnh lộ 1 chiếc răng vàng, áo kẻ sọc đỏ–đen, mũ len đen, găng hở ngón, đuôi sọc xù dài và đeo sau lưng chiếc bao tải kem buộc dây thừng lấp ló đồng xu vàng bên trên.',
+    pros: [
+      'Nhìn phát nhận ngay "kẻ ăn trộm" trong 0.2 giây nhờ combo áo sọc đỏ–đen, mũ len đen, mặt nạ mắt và bao tải đầy đồng xu vàng trên lưng.',
+      'Góc TOP đạt điểm tuyệt đối cho camera Duckov: bao tải kem lộ xu vàng + mũ len đen + 2 tai tròn + đuôi sọc — không bao giờ nhầm với bất kỳ lính bắn súng nào.',
+      'Tỷ lệ nhỏ thấp hơn MF-01 đúng 1 cái đầu, đồng nhất 100% trên cả 5 góc xoay.',
+    ],
+    honestFlaws: [
+      'Trong góc TOP miệng bao tải hơi nghiêng sang phải trong khi ở FRONT nghiêng sang trái — khi dựng 3D đặt miệng bao buộc dây chính giữa đỉnh lưng để nhìn cân đối mọi hướng chạy.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/sheet_mafia_raccoon.jpg (`1024×1024`) · Budget ~1.600–2.000 tris · Thấp hơn MF-01 1 đầu · Gắn thêm 1 xương phụ lắc bao tải vàng khi chạy trốn.',
+    promptUsed:
+      'Clean orthographic character turnaround sheet on pure white background, 1024x1024, 5-panel layout with thin rounded purple border frames and header "MF-15 / RACCOON PICKPOCKET". Small quick raccoon thief shorter than MF-01: grey-brown fur, black eye mask, big round ears, sly grin with one gold tooth, striped fluffy tail, crimson-and-black striped shirt, black beanie, black fingerless gloves, big stuffed cream loot sack closed with rope on back with gold coins sticking out.',
+  },
+  {
+    id: 'sheet_mf14_flamingo_dancer',
+    code: 'MF-14 / FLAMINGO DANCER · HỒNG HẠC VŨ CÔNG LAS VEGAS',
+    title: 'Hồng Hạc Vũ Công Xoay Đá — 5 Góc Dựng 3D (`sheet_mafia_flamingo`)',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Dáng cao mảnh, cổ chữ S, khăn lông đỏ xù, mũ 3 lông vũ & giày mũi thép tím.',
+    aspect: '1:1',
+    targetSize: '1024 × 1024 JPG',
+    imageUrl: sheetMafiaFlamingoImg,
+    category: 'turnaround',
+    faction: 'enemy',
+    roleTag: 'Quái Xoay Tròn Đá Rồi Chóng Mặt · Vùng 2 Las Vegas',
+    summary:
+      'Vũ công sân khấu chuyên tung chiêu xoay tròn đá tầm gần rồi đứng chóng mặt: dáng cao mảnh khác hẳn toàn bộ dàn quái còn lại, thân quả lê hồng san hô, cổ dài uốn chữ S, mỏ chóp đen, mặc gi-lê tím viền vàng, quấn khăn lông vũ đỏ xù quanh gốc cổ, đội băng đô vàng cắm 3 lông vũ đỏ và mang đôi giày nhảy mũi thép màu tím chắc nịch.',
+    pros: [
+      'Silhouette độc nhất vô nhị trong toàn bộ dàn nhân vật — dáng cao mảnh, cổ dài chữ S và 3 chỏm lông đỏ giúp nhận diện tức thì giữa đám đông.',
+      'Góc TOP cực kỳ sắc nét: chùm 3 lông vũ đỏ, vòng khăn lông đỏ tròn xòe rộng và mũi giày tím đọc rõ ràng từ góc 65°.',
+      'Đồng bộ 100% tỷ lệ, màu sắc và trang phục trên cả 5 góc FRONT · BACK · SIDE · TOP · 3/4 VIEW.',
+    ],
+    honestFlaws: [
+      'Đôi chân tuy đã làm chắc khỏe theo spec nhưng vẫn mảnh hơn các con thú 2 chân khác — khi dựng 3D giữ khớp gối và cổ chân đủ dày để không bị gãy nét khi render xa.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/sheet_mafia_flamingo.jpg (`1024×1024`) · Budget ~1.900–2.300 tris · Rig cổ 2 đốt (chữ S) + xương chân dài cho đòn đá xoay vòng.',
+    promptUsed:
+      'Clean orthographic character turnaround sheet on pure white background, 1024x1024, 5-panel layout with thin rounded purple border frames and header "MF-14 / FLAMINGO DANCER". Tall flamingo show dancer with pear-shaped body, long S-shaped neck, sturdy long legs, coral pink feathers, black-tipped beak, raised angry eyebrow, matte purple vest with gold trim, wide fluffy crimson feather boa around neck base, tall headdress of three crimson feathers with gold band, chunky steel-toed purple dancing shoes.',
+  },
+  {
+    id: 'sheet_mf13_gorilla_bouncer',
+    code: 'MF-13 / GORILLA BOUNCER · KHỈ ĐỘT BẢO KÊ KHIÊN KÉT SẮT',
+    title: 'Khỉ Đột Bảo Kê Vác Cửa Két — 5 Góc Dựng 3D (`sheet_mafia_gorilla`)',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Cao 1.5× MF-01, vest đen kính râm, tai nghe & khiên cửa két tròn che kín mặt trước.',
+    aspect: '1:1',
+    targetSize: '1024 × 1024 JPG',
+    imageUrl: sheetMafiaGorillaImg,
+    category: 'turnaround',
+    faction: 'enemy',
+    roleTag: 'Đấu Sĩ Chống Đạn Mặt Trước · Đánh Vòng Sau Lưng',
+    summary:
+      'Gã bảo kê hộp đêm khổng lồ cao gấp 1.5× lính thường: lông xám tím đậm, tay dài chấm đất, đầu tụt giữa hai vai khổng lồ, đeo kính râm đen và tai nghe bảo vệ, mặc vest đen bó cà vạt đỏ. Hai tay vác cánh cửa két sắt ngân hàng tròn bằng thép xanh xám gắn bu-lông dày và tay quay vàng che gần trọn ngực bụng phía trước, còn toàn bộ lưng phía sau hở hoàn toàn.',
+    pros: [
+      'Truyền tải cơ chế gameplay tức thì 100%: nhìn góc FRONT thấy cánh cửa két sắt tròn che kín thân trước (bắn mặt trước vô dụng), nhìn góc BACK thấy mảng lưng vest đen rộng mở trống trơn để đánh móc sau.',
+      'Góc SIDE và TOP đạt độ chuẩn xác không gian 10/10 — thấy rõ độ dày tấm khiên thép phía trước và phần lưng hở phía sau.',
+      'Kính râm + tai nghe xoắn lò xo + cà vạt đỏ tạo khí chất bảo kê Las Vegas cực duyên.',
+    ],
+    honestFlaws: [
+      'Trong góc FRONT hai bàn tay khỉ đột đặt sát mép dưới khiên để khoe rõ dáng tay đô con — khi dựng 3D gắn quai cầm mặt sau cửa két để 2 tay ôm sát mép trong khiên khi tiến lên.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/sheet_mafia_gorilla.jpg (`1024×1024`) · Budget ~2.200–2.600 tris · Cao ~1.5× MF-01 · Tách rời mesh cửa két làm collider chặn đạn riêng phía trước.',
+    promptUsed:
+      'Clean orthographic character turnaround sheet on pure white background, 1024x1024, 5-panel layout with thin rounded purple border frames and header "MF-13 / GORILLA BOUNCER". Massive gorilla nightclub bouncer 1.5x MF-01 height: huge arms, tiny legs, dark grey-purple fur, black sunglasses, small earpiece, tight black suit with crimson tie, carrying a big round light grey-blue steel bank vault door shield with rim bolts and gold wheel handle covering chest and belly in front, completely unprotected broad back.',
+  },
+  {
+    id: 'sheet_mf12_penguin_dealer',
+    code: 'MF-12 / PENGUIN DEALER · CÁNH CỤT CHIA BÀI LAS VEGAS',
+    title: 'Cánh Cụt Chia Bài Phóng Boomerang — 5 Góc Dựng 3D (`sheet_mafia_penguin`)',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Thân trứng mập, ghi-lê đỏ, mũ lưỡi trai xanh trong & 2 xấp 3 lá bài rô đỏ không chữ số.',
+    aspect: '1:1',
+    targetSize: '1024 × 1024 JPG',
+    imageUrl: sheetMafiaPenguinImg,
+    category: 'turnaround',
+    faction: 'enemy',
+    roleTag: 'Xạ Thủ Phóng Lá Bài Vòng Về · Vùng 2 Las Vegas',
+    summary:
+      'Tay chia bài sòng bạc chuyên phóng lá bài bay vòng về như boomerang: chim cánh cụt mập dáng quả trứng cao ngang MF-01, lưng xanh navy đậm, bụng trắng, mỏ và chân cam, lông mày cau dữ tợn, mặc ghi-lê đỏ cúc vàng, nơ đen nhỏ, đội vành mũ chia bài màu xanh lá trong mờ và hai vây cầm 2 xòe bài (mỗi bên 3 lá kem chỉ vẽ đúng 1 hình thoi đỏ, hoàn toàn không chữ số).',
+    pros: [
+      'Tuân thủ tuyệt đối quy tắc sạch chữ: tất cả lá bài trên cả 5 góc đều chỉ vẽ hình thoi đỏ sắc nét, hoàn toàn không chữ hay số góc.',
+      'Góc TOP cực kỳ ăn tiền: vành mũ xanh lá trong suốt và 2 quạt bài xòe hai bên nổi bật ngay trên sàn tối sòng bạc.',
+      'Tạo hình tròn mập kết hợp mặt cau có cực hợp tinh thần "mặt ngầu, việc hài" của toàn dự án.',
+    ],
+    honestFlaws: [
+      'Khung SIDE đang giấu xấp bài để lộ rõ đường cong thân cánh cụt cho artist dựng khối — khi dựng 3D chỉ cần gắn 2 quạt bài đối xứng vào 2 socket vây theo góc FRONT/BACK/TOP.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/sheet_mafia_penguin.jpg (`1024×1024`) · Budget ~1.600–2.000 tris · Dùng chung tỷ lệ cao ngang MF-01 · Tách riêng quạt bài làm prop cầm tay.',
+    promptUsed:
+      'Clean orthographic character turnaround sheet on pure white background, 1024x1024, 5-panel layout with thin rounded purple border frames and header "MF-12 / PENGUIN DEALER". Short egg-shaped chubby penguin card dealer: dark navy back, white belly, thick orange beak and feet, angry eyebrows, crimson waistcoat with gold buttons, small black bow tie, green transparent dealer visor on forehead, holding a fan of three oversized cream playing cards in each flipper with ONLY one big red diamond shape per card and no letters or numbers.',
   },
   {
     id: 'sheet_mf11_prison_warden',
