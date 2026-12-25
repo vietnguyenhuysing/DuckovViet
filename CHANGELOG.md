@@ -4,6 +4,19 @@ Ghi nhận đầy đủ mọi đợt thiết kế Art, tài sản hình ảnh v�
 
 ---
 
+## [2026-12-24] — Bổ Sung Biển Hiệu & Icon Rương Đồ Nền Trong Suốt (`sign_chest.png`, `storage.png`)
+
+### Đã hoàn thiện
+- **Biển hiệu Rương đồ (`game/ui/signs/sign_chest.png` — `512 × 256 PNG` nền trong suốt):** Vẽ đồng bộ chất liệu gỗ ấm & viền đậm `#1D1626` với `sign_house.png` và `sign_garage.png`; lòng bảng nâu sẫm trống rộng (~290px ≥ 270px) để render chữ, 2 góc kim loại vàng bên phải và mặt khóa rương tròn vàng bên trái.
+- **Icon Rương đồ (`game/icons/storage.png` — `512 × 512 PNG` nền trong suốt):** Rương gỗ đóng góc 3/4 màu nâu cam `#D98425`, đai kim loại vàng `#FACC15` và mặt khóa lỗ đen đồng bộ nét với `game/icons/bag.png`, hoàn toàn không dùng màu xanh ngọc để tách biệt rõ với rương Nhà gacha.
+
+### Files đã thêm / chỉnh sửa
+- `game/ui/signs/sign_chest.png` (`512×256` PNG trong suốt), `game/icons/storage.png` (`512×512` PNG trong suốt) *(mới)*
+- `src/assets/images/ui_storage_chest_kit.jpg` *(mới)*
+- `src/art/artData.ts`, `CHANGELOG.md` *(sửa)*
+
+---
+
 ## [2026-12-24] — Vẽ Lại Bản Đồ Sân Đấu Trường Mở Rộng 96×72m (`game/maps/arena.png` — `1248 × 960`)
 
 ### Đã hoàn thiện

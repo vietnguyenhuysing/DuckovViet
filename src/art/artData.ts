@@ -68,6 +68,7 @@ import arenaCard1v2Img from '../assets/images/arena_card_1v2.jpg';
 import arenaCard3v3Img from '../assets/images/arena_card_3v3.jpg';
 import arenaIconsImg from '../assets/images/arena_icons.jpg';
 import mapArenaImg from '../assets/images/map_arena.jpg';
+import uiStorageChestKitImg from '../assets/images/ui_storage_chest_kit.jpg';
 import worldPrisonImg from '../assets/images/topdown_prison_duckov_1798045825653.jpg';
 import worldBaseImg from '../assets/images/topdown_base_duckov_1798045832591.jpg';
 import worldMexicoImg from '../assets/images/animo_seal_mexico_1798045464473.jpg';
@@ -1591,6 +1592,32 @@ export const WEAPON_BOARDS: ConceptBoard[] = [
 ];
 
 export const WORLD_BOARDS: ConceptBoard[] = [
+  {
+    id: 'ui_storage_chest_kit',
+    code: 'UI-06 · BIỂN HIỆU & ICON RƯƠNG ĐỒ (`sign_chest.png` · `storage.png`)',
+    title: 'Biển Hiệu Rương Đồ (512 × 256) & Icon Rương Gỗ Đóng (512 × 512) Nền Trong Suốt',
+    subtitle: 'Đồng bộ gỗ ấm & góc kim loại vàng với `sign_house` / `sign_garage` · Tách biệt hẳn với rương xanh ngọc Nhà gacha.',
+    aspect: '16:9',
+    targetSize: '512×256 & 512×512 PNG',
+    imageUrl: uiStorageChestKitImg,
+    category: 'world',
+    assetItems: [
+      'game/ui/signs/sign_chest.png — Biển gỗ ấm bo góc `512 × 256` nền trong suốt, lòng gỗ nâu sẫm trống rộng (~290px ≥ 270px), 2 góc kim loại vàng & mặt khóa tròn vàng bên trái',
+      'game/icons/storage.png — Icon rương gỗ đóng `512 × 512` nền trong suốt, gỗ nâu cam `#D98425`, đai kim loại vàng `#FACC15`, ổ khóa vàng lỗ đen, viền `#1D1626`, hoàn toàn không có xanh ngọc',
+    ],
+    summary:
+      'Bộ 2 tài sản nền trong suốt thay cho hình tạm của khu **Rương đồ** trên đảo căn cứ và màn hình kho đồ: biển hiệu trống chữ `game/ui/signs/sign_chest.png` (`512 × 256 PNG`) đồng nhất chất liệu gỗ–kim loại với bộ 5 biển nhà `UI-05B`, cùng icon `game/icons/storage.png` (`512 × 512 PNG`) tông gỗ nâu cam – đai vàng ấm tách biệt hoàn toàn khỏi rương capsule xanh ngọc của Nhà gacha.',
+    pros: [
+      'Lòng bảng trống rộng ~290px ở giữa `sign_chest.png` giúp chữ "Rương đồ" hiển thị cực thoáng và dễ đọc trên đảo căn cứ.',
+      'Tông gỗ cam `#D98425` + đai vàng `#FACC15` của `storage.png` tách nhận diện tức thì với rương Gacha xanh ngọc ở cả thanh kho đồ lẫn ngoài sân.',
+      'Tách nền trên phông chroma hồng `#FF00FF` cho đường viền `#1D1626` sắc nét 100%, không bóng đổ và không chữ.',
+    ],
+    honestFlaws: [
+      'Icon `storage.png` xuất độ phân giải `512 × 512` (gấp đôi cỡ `256 × 256` của các icon cũ trong `game/icons/`) đúng theo yêu cầu spec để hiển thị rõ nét cả trên nút lớn lẫn thanh kho đồ.',
+    ],
+    promptUsed:
+      'Transparent UI sign board (sign_chest.png, 512x256) matching sign_house & sign_garage: warm brown wood plank, empty darker brown recessed center panel >= 270px wide, golden right corner fittings, round golden keyhole lock plate on left edge; and closed wooden storage chest icon (storage.png, 512x512) in #D98425 orange-brown wood, #FACC15 thick golden bands, golden lock plate, thick #1D1626 outline, no teal, no text, no shadow.',
+  },
   {
     id: 'arena_card_3v3',
     code: 'ARN-04C · THẺ CHỌN CHẾ ĐỘ 3 ĐẤU 3 (`game/arena/card_3v3.png`)',
