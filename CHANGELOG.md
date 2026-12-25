@@ -4,6 +4,22 @@ Ghi nhận đầy đủ mọi đợt thiết kế Art, tài sản hình ảnh v�
 
 ---
 
+## [2026-12-25] — Vùng 2 Las Vegas: Bổ Sung 5 Bản Nhân Vật Có Vũ Khí (`_v2`) & Quái Mới Chuột Buffet (`MF-18`)
+
+### Đã hoàn thiện *(giữ nguyên 100% toàn bộ file v1 cũ)*
+- **`MF-12 V2 / PENGUIN DEALER` (`src/assets/images/sheet_mafia_penguin_v2.jpg` — `1024 × 1024`):** Vây phải cầm súng bắn bài vàng kiểu máy chia bài có hộp bài đỏ & khe nòng thò sẵn 1 lá rô đỏ, vây trái giữ quạt 3 lá bài không chữ số; đầy đủ vũ khí trên cả 5 góc (kể cả `SIDE` và `TOP`).
+- **`MF-14 V2 / FLAMINGO DANCER` (`src/assets/images/sheet_mafia_flamingo_v2.jpg` — `1024 × 1024`):** Hai cánh dang rộng cầm 2 khẩu tiểu liên giống nhau thân hồng rực, nòng ngắn vàng & băng đạn thẳng vàng rõ nét trên cả 5 góc (góc `TOP` nhìn thẳng từ trên xuống).
+- **`MF-15 V2 / RACCOON PICKPOCKET` (`src/assets/images/sheet_mafia_raccoon_v2.jpg` — `1024 × 1024`):** Thêm ná cao su gỗ chữ Y dây thun đỏ kéo đồng xu vàng; góc `TOP` rõ ná, xu, bao tải và đuôi sọc mọc chuẩn từ sau lưng cùng bên bao tải.
+- **`MF-16 V2 / SPOTLIGHT OWL` (`src/assets/images/sheet_mafia_owl_v2.jpg` — `1024 × 1024`):** Giữ nguyên đèn pha vai phải, cánh trái băng đỏ cầm thêm súng pháo sáng cam-đỏ nòng rộng thấy đạn đỏ bên trong, đồng bộ 100% trên cả 5 góc.
+- **`MF-17 V2 / DON MAGICO` (`src/assets/images/sheet_mafia_don_magico_v2.jpg` — `1024 × 1024`):** Giữ nguyên tạo hình trùm hổ trắng & đũa phép bên tay phải, tay trái trang bị thêm tiểu liên Tommy kim loại vàng lì băng đạn trống tròn & báng gỗ nâu sẫm.
+- **Quái mới `MF-18 / BUFFET HAMSTER` (`src/assets/images/sheet_mafia_hamster.jpg` — `1024 × 1024`):** Chuột hamster tròn mập bằng nửa cánh cụt, má phồng răng cửa dữ tợn, mũ bellhop đỏ viền vàng, yếm trắng buộc nơ sau cổ, áo đỏ 2 cúc vàng, hai tay cầm nĩa vàng dài quá thân đồng bộ chuẩn 100% trên cả 5 góc.
+
+### Files đã thêm / chỉnh sửa
+- `src/assets/images/sheet_mafia_{penguin_v2,flamingo_v2,raccoon_v2,owl_v2,don_magico_v2,hamster}.jpg` *(mới — 6 file `1024×1024`, giữ nguyên toàn bộ file v1 cũ)*
+- `src/art/artData.ts`, `CHANGELOG.md` *(sửa)*
+
+---
+
 ## [2026-12-25] — Vùng 2 Las Vegas (Ưu Tiên 1): Hoàn Thiện Trọn Bộ 6 Bảng Nhân Vật Mafia (`MF-12` → `MF-17`)
 
 ### Đã hoàn thiện

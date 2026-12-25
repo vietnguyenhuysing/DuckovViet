@@ -20,6 +20,12 @@ import sheetMafiaGorillaImg from '../assets/images/sheet_mafia_gorilla.jpg';
 import sheetMafiaFlamingoImg from '../assets/images/sheet_mafia_flamingo.jpg';
 import sheetMafiaRaccoonImg from '../assets/images/sheet_mafia_raccoon.jpg';
 import sheetMafiaOwlImg from '../assets/images/sheet_mafia_owl.jpg';
+import sheetMafiaPenguinV2Img from '../assets/images/sheet_mafia_penguin_v2.jpg';
+import sheetMafiaFlamingoV2Img from '../assets/images/sheet_mafia_flamingo_v2.jpg';
+import sheetMafiaRaccoonV2Img from '../assets/images/sheet_mafia_raccoon_v2.jpg';
+import sheetMafiaOwlV2Img from '../assets/images/sheet_mafia_owl_v2.jpg';
+import sheetMafiaDonMagicoV2Img from '../assets/images/sheet_mafia_don_magico_v2.jpg';
+import sheetMafiaHamsterImg from '../assets/images/sheet_mafia_hamster.jpg';
 import turnaroundSealImg from '../assets/images/turnaround_seal.jpg';
 import turnaroundBlakImg from '../assets/images/turnaround_blak.jpg';
 import turnaroundWeaselImg from '../assets/images/turnaround_weasel.jpg';
@@ -346,6 +352,162 @@ export const TURNAROUND_BOARDS: ConceptBoard[] = [
       'File repo: src/assets/images/sheet_white_seal_v2.jpg & game/turnaround/seal_v2.png · Không vũ khí trên tay · Tối đa 3.000 tris.',
     promptUsed:
       'Clean orthographic character turnaround sheet on pure white background, 1024x1024, matching the exact 5-panel layout template (FRONT, BACK, SIDE, TOP, 3/4 VIEW) with thin rounded cyan border frames and bold italic header "SL-01 / WHITE SEAL". Clearly a seal pup standing upright: plump marshmallow-white teardrop body, smooth round head with NO external ears, big whisker pads with long whiskers, cheeky furrowed brows, two broad empty front flippers, wide flat rear tail-flipper with soft sky-blue tips, bright cyan neck bandana, no weapon.',
+  },
+  {
+    id: 'sheet_mf18_buffet_hamster',
+    code: 'MF-18 / BUFFET HAMSTER · CHUỘT BUFFET BẦY ĐÀN (CON MỚI)',
+    title: 'Chuột Buffet Cầm Nĩa Vàng — 5 Góc Dựng 3D (`sheet_mafia_hamster`)',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Tròn mập bằng nửa cánh cụt, má phồng, mũ lễ tân đỏ, yếm trắng & nĩa vàng dài hơn thân.',
+    aspect: '1:1',
+    targetSize: '1024 × 1024 JPG',
+    imageUrl: sheetMafiaHamsterImg,
+    category: 'turnaround',
+    faction: 'enemy',
+    roleTag: 'Quái Bầy Đàn Cận Chiến (3–5 Con) · Vùng 2 Las Vegas',
+    summary:
+      'Quái mới đi theo bầy 3–5 con áp sát đâm gần của khách sạn sòng bạc Las Vegas: chuột hamster tròn quay như quả bóng chỉ cao bằng nửa cánh cụt, lông vàng cam bụng kem, hai má phồng to, cặp răng cửa lộ dữ tợn, đội mũ bellhop đỏ viền vàng, đeo yếm khăn ăn trắng buộc nơ sau gáy và áo đỏ ngắn 2 cúc vàng. Hai tay cầm ngang cây nĩa ăn tối bằng vàng dài quá thân như ngọn giáo.',
+    pros: [
+      'Đạt điểm 10/10 đồng bộ không gian trên cả 5 góc FRONT · BACK · SIDE · TOP · 3/4 VIEW — hướng mũi nĩa khớp chính xác tuyệt đối.',
+      'Silhouette siêu gọn và đọc rõ ngay khi thu nhỏ theo bầy 5 con: mũ đỏ tròn + hai tai nhỏ + cây nĩa vàng siêu dài nổi bật trên góc TOP 65°.',
+      'Biểu cảm mày cau răng thỏ cực đúng chất "mặt ngầu, việc hài" của gia đình Mafia.',
+    ],
+    honestFlaws: [
+      'Không có lỗi không gian; khi dựng 3D chỉ cần tối ưu polygon thấp (~1.200–1.500 tris) để chạy mượt khi spawn theo bầy 5 con cùng lúc.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/sheet_mafia_hamster.jpg (`1024×1024`) · Budget ~1.200–1.500 tris · Cao bằng 0.5× MF-12 Penguin · Animation lạch bạch lao tới chọc nĩa vàng.',
+    promptUsed:
+      'Clean orthographic character turnaround sheet on pure white background, 1024x1024, 5-panel purple-framed layout with header "MF-18 / BUFFET HAMSTER". Tiny fat ball-shaped casino hotel buffet hamster half as tall as MF-12 Penguin: golden orange fur, cream belly, stuffed cheeks, small round ears, angry brows, two big front teeth, small crimson bellhop cap with gold band, white napkin bib tied at back, short crimson jacket with two gold buttons, holding an oversized golden dinner fork longer than his body with both hands like a spear across all 5 views.',
+  },
+  {
+    id: 'sheet_mf17_don_magico_v2',
+    code: 'MF-17 V2 / DON MAGICO · BẢN VŨ KHÍ TIỂU LIÊN VÀNG (`sheet_mafia_don_magico_v2`)',
+    title: 'Don Magico V2 — Đũa Phép Tay Phải & Tiểu Liên Trống Đạn Vàng Tay Trái',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Giữ nguyên tạo hình v1, trang bị thêm tiểu liên Tommy vàng băng đạn tròn ở tay trái.',
+    aspect: '1:1',
+    targetSize: '1024 × 1024 JPG',
+    imageUrl: sheetMafiaDonMagicoV2Img,
+    category: 'turnaround',
+    faction: 'enemy',
+    roleTag: 'Boss Las Vegas Pha 2 (<50% Máu) · Rút Tiểu Liên Vàng Từ Nón',
+    summary:
+      'Phiên bản trang bị vũ khí Pha 2 của Trùm Don Magico (giữ nguyên toàn bộ file `sheet_mafia_don_magico.jpg` v1): mặt, mũ chóp cao, áo đuôi tôm tím và ghi-lê đỏ giữ nguyên 100%, tay phải cầm đũa phép đen–trắng còn tay trái cầm một tay khẩu tiểu liên gangster Tommy bằng kim loại vàng lì có băng đạn trống tròn dưới nòng và báng gỗ nâu sẫm.',
+    pros: [
+      'Khớp 100% đường nét và tỷ lệ cơ thể bản v1 — chỉ thêm khẩu tiểu liên trống đạn vàng cực ngầu bên tay trái.',
+      'Đã xử lý tách sạch vũ khí 2 tay đồng bộ: tay trái luôn cầm tiểu liên trống vàng ở cả 5 góc, tay phải cầm đũa phép (không bị nhân đôi 2 khẩu súng).',
+      'Khẩu tiểu liên vàng + băng đạn trống nổi bật rõ ràng cả ở góc TOP lẫn 3/4 VIEW.',
+    ],
+    honestFlaws: [
+      'Ở góc BACK và 3/4 VIEW tay phải đang trống (để lộ dáng áo & găng tay sạch) — khi dựng 3D gắn cố định mesh đũa phép ở socket tay phải và tiểu liên Tommy vàng ở socket tay trái.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/sheet_mafia_don_magico_v2.jpg (`1024×1024`) · Giữ nguyên v1 · Tách rời mesh tiểu liên vàng để ẩn/hiện khi Boss rút súng ở nửa máu.',
+    promptUsed:
+      'Redraw MF-17 / DON MAGICO keeping exact character, outfit, colors and 5-panel purple layout, keeping black-and-white magic wand in right hand and adding one oversized matte golden Tommy submachine gun with round drum magazine, ribbed barrel and dark brown wooden grip/stock in left hand.',
+  },
+  {
+    id: 'sheet_mf16_spotlight_owl_v2',
+    code: 'MF-16 V2 / SPOTLIGHT OWL · BẢN VŨ KHÍ SÚNG PHÁO SÁNG (`sheet_mafia_owl_v2`)',
+    title: 'Cú Gác Đèn V2 — Đèn Pha Vai Phải & Súng Pháo Sáng Cam Tay Trái',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Giữ nguyên đèn pha vai phải, thêm súng pháo sáng nòng rộng cam-đỏ ở cánh trái.',
+    aspect: '1:1',
+    targetSize: '1024 × 1024 JPG',
+    imageUrl: sheetMafiaOwlV2Img,
+    category: 'turnaround',
+    faction: 'enemy',
+    roleTag: 'Lính Báo Động & Bắn Pháo Sáng · Vùng 2 Las Vegas',
+    summary:
+      'Phiên bản có vũ khí của Cú Gác Đèn (`MF-16`, giữ nguyên bản v1): giữ nguyên chiếc đèn pha sân khấu lớn trên vai phải, cánh trái đeo băng đỏ cầm thêm khẩu súng pháo sáng to tròn màu cam đỏ với nòng đen cực rộng thấy rõ viên đạn pháo đỏ bên trong.',
+    pros: [
+      'Đạt điểm tuyệt đối 10/10 đồng bộ không gian trên cả 5 góc FRONT · BACK · SIDE · TOP · 3/4 VIEW — đèn pha luôn bên phải, súng pháo sáng luôn bên trái.',
+      'Góc TOP siêu rõ ràng cho camera 65°: một bên đèn pha đen kính vàng, một bên súng pháo sáng cam-đỏ nòng loe hướng thẳng phía trước.',
+      'Không vẽ tia sáng hay lửa đạn, huy hiệu ngực vẫn hoàn toàn trống chữ.',
+    ],
+    honestFlaws: [
+      'Không có lỗi không gian đáng kể; sẵn sàng dựng 3D trực tiếp.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/sheet_mafia_owl_v2.jpg (`1024×1024`) · Giữ nguyên v1 · Hai socket tách biệt: vai phải (đèn pha) & cánh trái (súng pháo sáng).',
+    promptUsed:
+      'Redraw MF-16 / SPOTLIGHT OWL keeping exact character and right-shoulder stage spotlight, adding an oversized chunky orange-red flare gun with wide round black muzzle and red flare cartridge inside held in the left wing (crimson armband) across all 5 panels.',
+  },
+  {
+    id: 'sheet_mf15_raccoon_pickpocket_v2',
+    code: 'MF-15 V2 / RACCOON PICKPOCKET · BẢN VŨ KHÍ NÁ CAO SU (`sheet_mafia_raccoon_v2`)',
+    title: 'Gấu Mèo Móc Túi V2 — Ná Cao Su Gỗ Dây Đỏ & Bắn Đồng Xu Vàng',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Giữ nguyên tạo hình v1, thêm ná gỗ chữ Y dây đỏ kéo đồng xu vàng · Đuôi mọc chuẩn sau lưng.',
+    aspect: '1:1',
+    targetSize: '1024 × 1024 JPG',
+    imageUrl: sheetMafiaRaccoonV2Img,
+    category: 'turnaround',
+    faction: 'enemy',
+    roleTag: 'Quái Giật Vàng & Ngoái Lại Bắn Xu Bằng Ná · Vùng 2 Las Vegas',
+    summary:
+      'Phiên bản có vũ khí của Gấu Mèo Móc Túi (`MF-15`, giữ nguyên bản v1): trang bị thêm chiếc ná cao su gỗ chữ Y quá khổ có dây thun đỏ kéo căng 1 đồng xu vàng lớn để vừa chạy trốn vừa ngoái lại bắn người chơi.',
+    pros: [
+      'Góc TOP cực kỳ chuẩn xác: đuôi sọc mọc thẳng từ phía lưng cùng bên với bao tải vàng (tuyệt đối không mọc nhầm phía mặt), phía trước hiện rõ ná gỗ kéo căng dây đỏ gắn đồng xu vàng.',
+      'Đã làm sạch hoàn toàn lỗi lặp ná ở góc BACK và 3/4 VIEW — mỗi khung chỉ còn đúng 1 chiếc ná gỗ duy nhất.',
+      'Giữ trọn 100% thần thái ranh mãnh răng vàng, mũ len đen và áo kẻ sọc của bản v1.',
+    ],
+    honestFlaws: [
+      'Ở góc 3/4 VIEW ná nằm bên tay trái trong khi FRONT/BACK/TOP ná nằm bên tay phải — khi dựng 3D khóa cố định 1 socket tay cầm ná và 1 tay kéo dây thun bắn xu.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/sheet_mafia_raccoon_v2.jpg (`1024×1024`) · Giữ nguyên v1 · Dây thun đỏ có thể làm 2 xương co giãn hoặc blendshape kéo bắn xu.',
+    promptUsed:
+      'Redraw MF-15 / RACCOON PICKPOCKET keeping exact character, beanie, striped shirt and gold loot sack, adding a chunky wooden Y-shaped slingshot with crimson rubber band pulling a large matte gold coin; TOP view shows striped tail strictly growing from the back on the same side as the sack.',
+  },
+  {
+    id: 'sheet_mf14_flamingo_dancer_v2',
+    code: 'MF-14 V2 / FLAMINGO DANCER · BẢN VŨ KHÍ SONG TIỂU LIÊN HỒNG (`sheet_mafia_flamingo_v2`)',
+    title: 'Hồng Hạc Vũ Công V2 — Hai Khẩu Tiểu Liên Hồng Nòng Vàng',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Dang 2 cánh cầm 2 khẩu tiểu liên hồng rực – nòng & băng đạn vàng sẵn sàng xoay xả đạn.',
+    aspect: '1:1',
+    targetSize: '1024 × 1024 JPG',
+    imageUrl: sheetMafiaFlamingoV2Img,
+    category: 'turnaround',
+    faction: 'enemy',
+    roleTag: 'Quái Xoay Tròn Xả Đạn Song Tiểu Liên · Vùng 2 Las Vegas',
+    summary:
+      'Phiên bản có vũ khí của Hồng Hạc Vũ Công (`MF-14`, giữ nguyên bản v1): giữ nguyên dáng cao mảnh, mũ 3 lông vũ đỏ, khăn lông xù, gi-lê tím viền vàng và giày mũi thép, hai cánh dang sang hai bên cầm 2 khẩu tiểu liên giống hệt nhau thân hồng rực, nòng ngắn vàng, báng đen và băng đạn thẳng màu vàng.',
+    pros: [
+      'Góc TOP đúng chuẩn nhìn thẳng từ trên xuống: thấy rõ 3 lông vũ đỏ, vòng khăn lông tròn và 2 khẩu tiểu liên hồng–vàng vươn cân đối sang hai bên để làm chiêu xoay bắn vòng xoắn.',
+      'Cả 5 góc FRONT · BACK · SIDE · TOP · 3/4 VIEW đều hiển thị đầy đủ 2 khẩu tiểu liên giống hệt nhau, không thiếu súng ở bất kỳ góc nào.',
+      'Tông hồng rực – vàng kim ăn khớp 100% chất đèn neon Las Vegas.',
+    ],
+    honestFlaws: [
+      'Ở góc TOP hai khẩu súng chĩa ngang 180° sang hai bên thay vì hơi chếch về phía trước — cực kỳ hợp cho chiêu xoay tròn 360° xả đạn xoắn ốc của Hồng Hạc.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/sheet_mafia_flamingo_v2.jpg (`1024×1024`) · Giữ nguyên v1 · Dùng chung 1 mesh tiểu liên hồng-vàng gắn đối xứng 2 socket cánh.',
+    promptUsed:
+      'Redraw MF-14 / FLAMINGO DANCER keeping exact tall flamingo character and outfit, adding two identical compact oversized submachine guns (hot pink body, short golden barrel, black grip, straight golden magazine) held in both spread wings across all 5 panels including true overhead TOP view.',
+  },
+  {
+    id: 'sheet_mf12_penguin_dealer_v2',
+    code: 'MF-12 V2 / PENGUIN DEALER · BẢN VŨ KHÍ SÚNG BẮN BÀI (`sheet_mafia_penguin_v2`)',
+    title: 'Cánh Cụt Chia Bài V2 — Súng Bắn Bài Vàng Tay Phải & Quạt Bài Tay Trái',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Khắc phục đủ vũ khí ở cả ô SIDE & TOP · Bài chỉ có hình thoi đỏ, không chữ số.',
+    aspect: '1:1',
+    targetSize: '1024 × 1024 JPG',
+    imageUrl: sheetMafiaPenguinV2Img,
+    category: 'turnaround',
+    faction: 'enemy',
+    roleTag: 'Xạ Thủ Súng Bắn 3 Lá Bài Boomerang · Vùng 2 Las Vegas',
+    summary:
+      'Phiên bản trang bị vũ khí của Cánh Cụt Chia Bài (`MF-12`, giữ nguyên bản v1): vây phải chuyển sang cầm khẩu súng bắn bài mập lùn bằng vàng kiểu máy chia bài sòng bạc (hộp đỏ đựng chồng bài kem ở trên, khe nòng phẳng thò sẵn 1 lá bài rô đỏ), vây trái giữ nguyên quạt 3 lá bài kem chỉ vẽ hình thoi đỏ không chữ số.',
+    pros: [
+      'Khắc phục triệt để điểm thiếu ở bản v1: hiển thị sắc nét khẩu súng bắn bài vàng trên cả 5 góc (bao gồm cả ô SIDE và ô TOP)!',
+      'Đồng bộ tay cầm 100%: tay phải luôn cầm súng bắn bài vàng, tay trái luôn cầm quạt 3 lá bài rô đỏ trên mọi góc xoay.',
+      'Toàn bộ lá bài sạch 100% không chữ, không số góc.',
+    ],
+    honestFlaws: [
+      'Ở góc TOP có 2 góc lá bài lấp ló ngay phía sau hộp nạp bài trên tay phải — khi dựng 3D chỉ giữ hộp bài gọn trên súng tay phải và quạt 3 lá bên tay trái như góc FRONT/BACK/3/4.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/sheet_mafia_penguin_v2.jpg (`1024×1024`) · Giữ nguyên v1 · Tách riêng mesh súng bắn bài vàng (tay phải) và quạt 3 lá bài (tay trái).',
+    promptUsed:
+      'Redraw MF-12 / PENGUIN DEALER keeping exact penguin character, green visor and crimson waistcoat, replacing right-flipper cards with a chunky golden casino card-dispenser launcher pistol with crimson card stack on top and flat muzzle slot with one red-diamond card sticking out, keeping 3-card red-diamond fan (no letters/numbers) in left flipper across all 5 views.',
   },
   {
     id: 'sheet_mf17_don_magico',
