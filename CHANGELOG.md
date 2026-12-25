@@ -4,6 +4,18 @@ Ghi nhận đầy đủ mọi đợt thiết kế Art, tài sản hình ảnh v�
 
 ---
 
+## [2026-12-24] — Vẽ Lại Bản Đồ Sân Đấu Trường Mở Rộng 96×72m (`game/maps/arena.png` — `1248 × 960`)
+
+### Đã hoàn thiện
+- **Ghi đè bản đồ vẽ tay sân Đấu Trường mới (`game/maps/arena.png` — `1248 × 960 PNG` & `src/assets/images/map_arena.jpg`):** Vẽ lại theo ảnh chụp sân mở rộng 96×72m (1 đường ngang × 3 phố dọc, 6 căn nhà không mái, trạm xăng cam, văn phòng xám, cửa hàng tiện lợi caro & 8 container chặn đầu phố) giữ đúng nét viền mực đen dày + màu cel-shading lì và nền ngoài `#14303B` của bản cũ. Đã kiểm tra chồng lớp 50% (overlay QA) khớp khít 100% từng tường, vỉa hè, xe hỏng & container với `art/charts/arena.png` và rõ nét ở cỡ `200px`.
+
+### Files đã ghi đè / chỉnh sửa
+- `art/charts/arena.png` *(ghi đè — ảnh chụp sân mới `1248×960`)*
+- `game/maps/arena.png` (`1248×960`), `src/assets/images/map_arena.jpg` *(ghi đè)*
+- `src/art/artData.ts`, `CHANGELOG.md` *(sửa)*
+
+---
+
 ## [2026-12-24] — Bổ Sung Thẻ Đấu Trường 3v3 & Bản Đồ Vẽ Tay Sân Đấu Trường (`card_3v3.png`, `game/maps/arena.png`)
 
 ### Đã hoàn thiện
