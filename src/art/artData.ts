@@ -13,6 +13,7 @@ import sheetMafiaVultureImg from '../assets/images/sheet_mafia_vulture.jpg';
 import sheetMafiaScorpionImg from '../assets/images/sheet_mafia_scorpion.jpg';
 import sheetMafiaElToroImg from '../assets/images/sheet_mafia_el_toro.jpg';
 import sheetPrisonWardenImg from '../assets/images/sheet_prison_warden.jpg';
+import sheetVixenShopImg from '../assets/images/sheet_vixen_shop.jpg';
 import turnaroundSealImg from '../assets/images/turnaround_seal.jpg';
 import turnaroundBlakImg from '../assets/images/turnaround_blak.jpg';
 import turnaroundWeaselImg from '../assets/images/turnaround_weasel.jpg';
@@ -73,6 +74,8 @@ import uiStorageChestKitImg from '../assets/images/ui_storage_chest_kit.jpg';
 import iconsMissingFourImg from '../assets/images/icons_missing_four.jpg';
 import storyMapPieceImg from '../assets/images/story_map_piece.jpg';
 import forgeMissingKitImg from '../assets/images/forge_missing_kit.jpg';
+import sheetShopTruckImg from '../assets/images/sheet_shop_truck.jpg';
+import iconPotionShowcaseImg from '../assets/images/icon_potion_showcase.jpg';
 import worldPrisonImg from '../assets/images/topdown_prison_duckov_1798045825653.jpg';
 import worldBaseImg from '../assets/images/topdown_base_duckov_1798045832591.jpg';
 import worldMexicoImg from '../assets/images/animo_seal_mexico_1798045464473.jpg';
@@ -286,6 +289,32 @@ export const MASTER_DIRECTION_A_BOARD: ConceptBoard = {
 };
 
 export const TURNAROUND_BOARDS: ConceptBoard[] = [
+  {
+    id: 'sheet_npc01_vixen_shop',
+    code: 'NPC-01 / FOX SHOPKEEPER · CÔ CÁO CHỦ SHOP (`sheet_vixen_shop`)',
+    title: 'Cô Cáo Chủ Shop Di Động — 5 Góc Dựng 3D (Tay Trống · Chân Tách)',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Lông cam #F0843A, váy xanh ngọc #1FB5A6, tạp dề trắng, nơ hồng, khăn vàng & hoa tai hồng.',
+    aspect: '1:1',
+    targetSize: '1024 × 1024 JPG',
+    imageUrl: sheetVixenShopImg,
+    category: 'turnaround',
+    faction: 'ally',
+    roleTag: 'NPC Chủ Cửa Hàng Căn Cứ · Tư Thế Trung Lập Dễ Làm Animation Vẫy Chào',
+    summary:
+      'Cô cáo chủ tiệm di động thân thiện đứng bên chiếc xe bán tải chở hàng. Giữ đúng tỷ lệ đầu to thân mập đồng bộ 100% với Mèo Đen Blak (`turnaround_blak`): lông cam sáng `#F0843A`, mõm má bụng kem, tai cao chóp nâu đậm, mắt xanh lục ấm có mi dài, đuôi xù chóp kem to, mặc váy xanh ngọc `#1FB5A6` tay trắng bồng, tạp dề trắng có 1 túi giữa, đai hồng thắt nơ sau lưng, khăn cổ vàng `#FACC15` và bông hoa hồng cài tai.',
+    pros: [
+      'Khớp chuẩn 100% bố cục 5 khung viền xanh ngọc (`FRONT · BACK · SIDE · TOP · 3/4 VIEW`) và tỷ lệ nhân vật Hướng A.',
+      'Hai cánh tay dang nhẹ, bàn tay trống hoàn toàn và hai chân tách rõ ràng trên mọi góc — cực tiện gắn rig làm động tác vẫy tay chào người chơi.',
+      'Vị trí bông hoa hồng bên tai trái khớp chính xác hình học trên cả 4 góc FRONT, BACK, TOP và 3/4 VIEW; góc TOP có chiếc đuôi lớn + nơ hồng + hoa hồng nhận diện ngay tức thì.',
+    ],
+    honestFlaws: [
+      'Ở khung SIDE (quay mặt phải), bông hoa hồng xuất hiện ở tai gần camera thay vì khuất sau tai trái — khi dựng 3D chỉ cần gắn cố định bông hoa ở tai trái đúng theo FRONT · BACK · TOP · 3/4 VIEW.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/sheet_vixen_shop.jpg (`1024×1024`) · Budget ~2.000–2.400 tris · Dùng chung rig 2 chân ngắn với Blak + thêm 2 xương mềm cho đuôi xù và vạt váy khi vẫy tay chào.',
+    promptUsed:
+      'Clean orthographic character turnaround sheet on pure white background, 1024x1024, matching the exact 5-panel layout template (FRONT, BACK, SIDE, TOP, 3/4 VIEW) with thin rounded teal border frames and bold italic header "NPC-01 / FOX SHOPKEEPER". Charming friendly young adult fox lady running a travelling shop, standing upright on two legs with chunky big-head proportions matching turnaround_blak: bright orange fur (#F0843A), cream muzzle/cheeks/belly, tall pointed ears with dark brown tips, big warm green eyes with long lashes, dark brown paws, very big fluffy orange tail with cream tip, modest teal dress (#1FB5A6) with short puffy white sleeves, white apron with one front pocket, pink sash tied in a bow at back, yellow neckerchief (#FACC15), pink flower by ear, neutral standing pose with empty hands and legs apart, thick #1D1626 outline, matte 2-3 tone cel shading.',
+  },
   {
     id: 'sheet_sl01_white_seal_v2',
     code: 'SL-01 V2 / WHITE SEAL · CHUẨN DÁNG HẢI CẨU THẬT (`sheet_white_seal_v2`)',
@@ -1622,6 +1651,60 @@ export const WEAPON_BOARDS: ConceptBoard[] = [
 ];
 
 export const WORLD_BOARDS: ConceptBoard[] = [
+  {
+    id: 'env12_shop_truck',
+    code: 'ENV-12 / SHOP TRUCK · XE BÁN TẢI CHỞ HÀNG (`sheet_shop_truck`)',
+    title: 'Xe Bán Tải Chủ Shop — 5 Góc Dựng 3D (Quầy Hàng Mặt Phải)',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Thân đỏ san hô #E4576A, mái bạt sọc vàng-kem, quầy hạ bên phải & hàng hóa trên thùng.',
+    aspect: '1:1',
+    targetSize: '1024 × 1024 JPG',
+    imageUrl: sheetShopTruckImg,
+    category: 'world',
+    assetItems: [
+      'src/assets/images/sheet_shop_truck.jpg (`1024 × 1024`) — 5 góc viền xanh ngọc đồng bộ 100% chất liệu & nét viền `#1D1626` với `garage.png` & `forge.png`',
+      'Thân xe tải nhỏ cổ điển đỏ san hô `#E4576A`, mui và viền kính màu kem, bánh cao su lớn, đèn pha tròn ấm, cản thép, mái bạt nghiêng sọc vàng `#FACC15` & kem `#FBEED3`',
+      'Mặt bên PHẢI (phía hành khách) hạ thành quầy hàng bày dãy bình máu đỏ nút bần; trên thùng chở 2 thùng gỗ, 1 rương kho báu xanh ngọc góc vàng & 1 mũ sắt xanh ô-liu — không biển hiệu, không chữ, không nhân vật',
+    ],
+    summary:
+      'Bảng kỹ thuật 5 góc cho chiếc xe bán tải di động của cô cáo chủ shop, đồng nhất tuyệt đối phong cách đồ chơi lì 2–3 tông cel-shading và viền `#1D1626` của nhà xe (`garage.png`) và nhà rèn (`forge.png`). Cả 5 góc FRONT · BACK · SIDE · TOP · 3/4 VIEW đều đã được canh chuẩn không gian 3D 100% để quầy hàng hạ thành cùng dãy bình máu luôn nằm thống nhất ở **mặt bên phải xe** (phía hành khách hướng về người chơi).',
+    pros: [
+      'Đồng bộ hình học 100% trên cả 5 góc: quầy bày bình máu luôn nằm đúng mặt phải xe ở FRONT (trái ảnh), BACK (phải ảnh), SIDE (mũi xe quay phải lộ trọn quầy), TOP (cạnh phải theo hướng chạy) và 3/4 VIEW.',
+      'Đầy đủ trọn vẹn 4 nhóm hàng hóa theo spec: 2 thùng gỗ, 1 rương kho báu xanh ngọc góc vàng, 1 mũ lính ô-liu trên thùng và hàng bình thủy tinh nước đỏ nút bần trên quầy.',
+      'Hoàn toàn không có biển hiệu, không chữ, không tài xế và không bóng đổ mặt đất — sẵn sàng dựng 3D ngay.',
+    ],
+    honestFlaws: [
+      'Ở góc 3/4 VIEW, vị trí rương xanh ngọc hơi nằm gần cabin hơn thùng gỗ trong khi ở góc SIDE/BACK rương nằm về phía đuôi thùng — khi dựng 3D xếp cố định thùng gỗ + mũ lính phía trước cabin và rương xanh ngọc phía đuôi thùng như góc SIDE/BACK là rõ đẹp nhất.',
+    ],
+    promptUsed:
+      'Clean orthographic prop turnaround sheet on pure white background, 1024x1024, 5-panel teal-framed layout (FRONT, BACK, SIDE showing passenger/right counter, TOP, 3/4 VIEW) with header "ENV-12 / SHOP TRUCK". Chunky old pickup truck turned into a travelling shop matching garage.png & forge.png style: coral red body (#E4576A), cream roof & window frames, big dark wheels, round headlights, steel bumper, wooden frame with yellow & cream striped awning (#FACC15, #FBEED3), passenger/right side bed wall folded down as a shop counter holding round red potion bottles with cork stoppers; inside open bed: 2 wooden crates, 1 closed teal treasure chest with golden corners, 1 olive army helmet. Thick #1D1626 outline, matte cel shading, no characters, no sign board, no text.',
+  },
+  {
+    id: 'ui_icon_potion',
+    code: 'UI-08 · ICON BÌNH MÁU NỀN TRONG SUỐT (`game/icons/potion.png`)',
+    title: 'Icon Bình Máu Thủy Tinh Đỏ — Nền Trong Suốt (`512 × 512 PNG`)',
+    subtitle: 'Bình tròn nghiêng nhẹ, nút bần, đai cổ vàng, 3/4 nước đỏ #E2354F, trái tim kem giữa thân & vệt sáng thủy tinh · Rõ nét ở 48px.',
+    aspect: '16:9',
+    targetSize: '512 × 512 PNG (Trong suốt)',
+    imageUrl: iconPotionShowcaseImg,
+    category: 'world',
+    assetItems: [
+      'game/icons/potion.png (`512 × 512` PNG RGBA trong suốt) — đồng bộ độ dày viền `#1D1626` và tô phẳng 2–3 tông với `heart.png` và `bag.png`',
+      'Chi tiết đúng spec: bình thủy tinh tròn cổ ngắn hơi nghiêng, nút bần nâu + vòng vàng mảnh quanh cổ, đầy 3/4 nước đỏ tươi `#E2354F` có mặt thoáng đỏ nhạt, 1 trái tim trắng kem ở giữa và vệt bóng thủy tinh trắng',
+      'Đã kiểm tra hiển thị trực quan trên nền tối ở kích thước `64px` và `48px` (bên phải bảng) — nhận diện tức thì không cần chữ hay dấu cộng',
+    ],
+    summary:
+      'Icon bình máu dùng cho nút uống hồi máu trong trận và ô vật phẩm đầu tiên của Shop cô cáo. Vẽ đồng bộ tuyệt đối phong cách chunky 2–3 tông lì và viền `#1D1626` dày của `heart.png` và `bag.png`, tách nền trong suốt sạch viền 100% và xử lý phần thủy tinh trong mờ tông xanh băng nhẹ để bật rõ trên cả nền sáng lẫn nút HUD tối cỡ `48px`.',
+    pros: [
+      'Độ tương phản đỏ `#E2354F` – tim trắng kem – thủy tinh xanh băng – nút bần cổ vàng cực sắc nét ngay cả khi thu nhỏ còn `48px`.',
+      'Tách nền trong suốt hoàn toàn không lem viền, không dấu chữ thập, không bọt khí thừa, không lấp lánh và không bóng đổ.',
+      'Trình bày kèm bản kiểm tra kích thước thực tế `220px / 64px / 48px` trên nền tối HUD ngay trong Art Bible.',
+    ],
+    honestFlaws: [
+      'Xuất chuẩn `512 × 512` RGBA (đồng bộ với `storage.png`, `hand.png`, `switch.png`, `zone_map.png`, `chest_map.png`) để sắc nét trên cả màn hình Shop lẫn nút uống nhỏ.',
+    ],
+    promptUsed:
+      'Single game icon on transparent background, 512x512, matching heart.png and bag.png style: one round glass potion bottle with short neck, brown cork stopper and thin golden ring around the neck, slightly tilted, filling most of the frame, 3/4 full of bright red drink (#E2354F) with lighter red surface, one simple cream-white heart in the middle, one white highlight on the glass, thick #1D1626 outline, flat matte 2-3 tone cel shading, readable at 48px, no cross, no text, no sparkles, no shadow.',
+  },
   {
     id: 'forge_missing_kit',
     code: 'FRG-05 · BỘ MẢNH NHÀ RÈN BỔ SUNG & CẬP NHẬT PANEL GỖ / TAB PHẲNG (`game/ui/forge/`)',

@@ -4,6 +4,21 @@ Ghi nhận đầy đủ mọi đợt thiết kế Art, tài sản hình ảnh v�
 
 ---
 
+## [2026-12-25] — Bổ Sung Trọn Bộ Shop Cô Cáo (`sheet_vixen_shop.jpg`, `sheet_shop_truck.jpg`, `game/icons/potion.png`)
+
+### Đã hoàn thiện
+- **Cô cáo chủ shop `NPC-01 / FOX SHOPKEEPER` (`src/assets/images/sheet_vixen_shop.jpg` — `1024 × 1024`):** Bảng 5 góc viền xanh ngọc (`FRONT · BACK · SIDE · TOP · 3/4 VIEW`) giữ nguyên tỷ lệ đầu to thân mập của `turnaround_blak`: lông cam `#F0843A`, mõm má bụng kem, mắt xanh lục mi dài, đuôi xù chóp kem, váy xanh ngọc `#1FB5A6` tay trắng bồng, tạp dề trắng 1 túi, đai nơ hồng sau lưng, khăn vàng `#FACC15`, hoa hồng cài tai; tay trống dang nhẹ & hai chân tách rời để dễ gắn rig vẫy chào.
+- **Xe bán tải chở hàng `ENV-12 / SHOP TRUCK` (`src/assets/images/sheet_shop_truck.jpg` — `1024 × 1024`):** Bảng 5 góc viền xanh ngọc đồng bộ nét vẽ & chất liệu với `garage.png` và `forge.png`: thân đỏ san hô `#E4576A`, mui kem, bạt sọc vàng-kem (`#FACC15`, `#FBEED3`), thành thùng bên phải (phía hành khách) hạ xuống làm quầy bày dãy bình máu đỏ nút bần cùng 2 thùng gỗ, 1 rương xanh ngọc góc vàng & 1 mũ sắt ô-liu trên thùng. Đã canh khớp hình học 100% cả 5 góc để quầy hàng luôn nằm đúng mặt phải xe, không biển hiệu và không chữ.
+- **Icon Bình máu (`game/icons/potion.png` — `512 × 512 PNG` nền trong suốt):** Bình thủy tinh tròn hơi nghiêng, nút bần, đai cổ vàng, đầy 3/4 nước đỏ `#E2354F` mặt thoáng đỏ nhạt, trái tim trắng kem ở giữa và vệt sáng thủy tinh trắng, đồng bộ nét viền `#1D1626` với `heart.png` và `bag.png`, đã kiểm tra đọc rõ ở `48px` trên nền tối.
+
+### Files đã thêm / chỉnh sửa
+- `src/assets/images/sheet_vixen_shop.jpg` (`1024×1024`), `src/assets/images/sheet_shop_truck.jpg` (`1024×1024`) *(mới)*
+- `game/icons/potion.png` (`512×512` PNG nền trong suốt) *(mới)*
+- `src/assets/images/icon_potion_showcase.jpg` *(mới — bảng trưng bày & kiểm tra cỡ `48px` trên Art Bible)*
+- `src/art/artData.ts`, `CHANGELOG.md` *(sửa)*
+
+---
+
 ## [2026-12-25] — Bổ Sung Trọn Bộ 14 Hình Còn Thiếu (Boss Cai Ngục · 4 Icon · Mảnh Bản Đồ · 8 Mảnh UI Nhà Rèn)
 
 ### Đã hoàn thiện
