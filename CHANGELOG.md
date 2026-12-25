@@ -4,6 +4,30 @@ Ghi nhận đầy đủ mọi đợt thiết kế Art, tài sản hình ảnh v�
 
 ---
 
+## [2026-12-25] — Bổ Sung Trọn Bộ 14 Hình Còn Thiếu (Boss Cai Ngục · 4 Icon · Mảnh Bản Đồ · 8 Mảnh UI Nhà Rèn)
+
+### Đã hoàn thiện
+- **Boss màn Nhà Giam `MF-11 / PRISON WARDEN` (`src/assets/images/sheet_prison_warden.jpg` — `1024 × 1024`):** Bảng 5 góc dựng 3D viền đỏ thẫm (`FRONT · BACK · SIDE · TOP · 3/4 VIEW`) cùng loài heo rừng đỏ sẫm với `MF-07`, mặc đồng phục cai ngục tím đậm, cầu vai vàng to, mũ kê-pi, vết sẹo chân mày trái, nanh mẻ, chùm chìa khóa bên hông và cầm khẩu shotgun bơm báng gỗ đồng nhất trên cả 5 góc.
+- **4 icon tách nền trong suốt (`game/icons/*.png` — `512 × 512 PNG`):**
+  - `hand.png`: Găng tay trắng chỉ ngón trỏ hướng chéo lên-trái, cổ tay xanh `#0EA5E9`.
+  - `switch.png`: Cần gạt công tắc đế vàng `#FACC15`, cần xám nghiêng phải, núm tròn đỏ `#DC2626`.
+  - `zone_map.png` & `chest_map.png`: Chung chính xác 1 khung tờ bản đồ kem `#F3D596` gấp 3 — bản `zone_map` có 3 phòng nâu & đường xanh dương `#0EA5E9` (không dấu X/rương), bản `chest_map` có 1 rương kho báu xanh ngọc góc vàng & dấu X đỏ `#DC2626` góc trên phải.
+- **Mảnh bản đồ cốt truyện (`game/story/map_piece.png` — `1024 × 1024 PNG` nền trong suốt):** Nửa trái tờ bản đồ `#F3D596` xé rách răng cưa dọc mép phải, có núi nâu, xương rồng xanh, chấm tròn xanh xuất phát góc dưới trái và đường nét đứt đỏ bị cắt ngang đúng mép rách, không dấu X và không chữ.
+- **8 mảnh UI Nhà rèn tách nền trong suốt (`game/ui/forge/*.png`):**
+  - **5 mảnh mới:** `button_blue.png` (`614×233`, nút xanh trời), `strip.png` (`952×111`, thanh chỉ số tối `#2E2830`), `box.png` (`394×148`, ô tối viền thép xám), `close.png` (`323×327`, ô vuông đỏ nâu viền thép xám không dấu X), `niche.png` (`919×285`, hốc tường be ấm ánh đèn giữa 2 trụ đá xám).
+  - **3 mảnh ghi đè sửa thiết kế:** `panel.png` (`1920×1200`, 4 ván gỗ nâu đỏ nằm ngang bên trong, viền thép xanh xám, 4 góc cam đinh tán, hoàn toàn trống chữ), `tab.png` & `tab_on.png` (`460×280`, tỷ lệ 5:3 đầu phẳng 100% không còn mấu nhô).
+
+### Files đã thêm / ghi đè / chỉnh sửa
+- `src/assets/images/sheet_prison_warden.jpg` (`1024×1024`) *(mới)*
+- `game/icons/{hand,switch,zone_map,chest_map}.png` *(mới — 4 file PNG `512×512` nền trong suốt)*
+- `game/story/map_piece.png` *(mới — `1024×1024` PNG nền trong suốt)*
+- `game/ui/forge/{button_blue,strip,box,close,niche}.png` *(mới — 5 file PNG nền trong suốt)*
+- `game/ui/forge/{panel,tab,tab_on}.png` *(ghi đè — 3 file PNG nền trong suốt)*
+- `src/assets/images/{icons_missing_four,story_map_piece,forge_missing_kit}.jpg` *(mới — bảng trưng bày Art Bible)*
+- `src/art/artData.ts`, `CHANGELOG.md` *(sửa)*
+
+---
+
 ## [2026-12-24] — Bổ Sung Biển Hiệu & Icon Rương Đồ Nền Trong Suốt (`sign_chest.png`, `storage.png`)
 
 ### Đã hoàn thiện

@@ -12,6 +12,7 @@ import sheetMafiaBoarImg from '../assets/images/sheet_mafia_boar_v2_179808205375
 import sheetMafiaVultureImg from '../assets/images/sheet_mafia_vulture.jpg';
 import sheetMafiaScorpionImg from '../assets/images/sheet_mafia_scorpion.jpg';
 import sheetMafiaElToroImg from '../assets/images/sheet_mafia_el_toro.jpg';
+import sheetPrisonWardenImg from '../assets/images/sheet_prison_warden.jpg';
 import turnaroundSealImg from '../assets/images/turnaround_seal.jpg';
 import turnaroundBlakImg from '../assets/images/turnaround_blak.jpg';
 import turnaroundWeaselImg from '../assets/images/turnaround_weasel.jpg';
@@ -69,6 +70,9 @@ import arenaCard3v3Img from '../assets/images/arena_card_3v3.jpg';
 import arenaIconsImg from '../assets/images/arena_icons.jpg';
 import mapArenaImg from '../assets/images/map_arena.jpg';
 import uiStorageChestKitImg from '../assets/images/ui_storage_chest_kit.jpg';
+import iconsMissingFourImg from '../assets/images/icons_missing_four.jpg';
+import storyMapPieceImg from '../assets/images/story_map_piece.jpg';
+import forgeMissingKitImg from '../assets/images/forge_missing_kit.jpg';
 import worldPrisonImg from '../assets/images/topdown_prison_duckov_1798045825653.jpg';
 import worldBaseImg from '../assets/images/topdown_base_duckov_1798045832591.jpg';
 import worldMexicoImg from '../assets/images/animo_seal_mexico_1798045464473.jpg';
@@ -307,6 +311,32 @@ export const TURNAROUND_BOARDS: ConceptBoard[] = [
       'File repo: src/assets/images/sheet_white_seal_v2.jpg & game/turnaround/seal_v2.png · Không vũ khí trên tay · Tối đa 3.000 tris.',
     promptUsed:
       'Clean orthographic character turnaround sheet on pure white background, 1024x1024, matching the exact 5-panel layout template (FRONT, BACK, SIDE, TOP, 3/4 VIEW) with thin rounded cyan border frames and bold italic header "SL-01 / WHITE SEAL". Clearly a seal pup standing upright: plump marshmallow-white teardrop body, smooth round head with NO external ears, big whisker pads with long whiskers, cheeky furrowed brows, two broad empty front flippers, wide flat rear tail-flipper with soft sky-blue tips, bright cyan neck bandana, no weapon.',
+  },
+  {
+    id: 'sheet_mf11_prison_warden',
+    code: 'MF-11 / PRISON WARDEN · BOSS MÀN NHÀ GIAM (`sheet_prison_warden`)',
+    title: 'Cai Ngục Heo Rừng — Boss Màn Nhà Giam 5 Góc Dựng 3D',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Đồng phục cai ngục tím đậm, cầu vai vàng, mũ kê-pi, sẹo chân mày, nanh mẻ, chùm chìa khóa & shotgun.',
+    aspect: '1:1',
+    targetSize: '1024 × 1024 JPG',
+    imageUrl: sheetPrisonWardenImg,
+    category: 'turnaround',
+    faction: 'enemy',
+    roleTag: 'Boss Màn Vượt Ngục · Xả Đạn Shotgun & Trấn Giữ Cổng Nhà Giam',
+    summary:
+      'Ông trùm canh giữ màn Nhà Giam — cùng loài heo rừng đỏ sẫm với MF-07 Mafia Boar nhưng đô con và dữ dằn hơn hẳn: mặc quân phục cai ngục màu tím đậm hai hàng cúc vàng, cầu vai vàng to bản, đội mũ kê-pi cai ngục gắn phù hiệu vàng, có vết sẹo chéo trên chân mày trái, một bên nanh ngà bị mẻ đầu, chùm chìa khóa nhà giam treo bên hông và hai tay ôm khẩu shotgun bơm báng gỗ cỡ lớn.',
+    pros: [
+      'Khớp chuẩn 100% bố cục 5 khung viền đỏ thẫm FRONT · BACK · SIDE · TOP · 3/4 VIEW đồng bộ gia đình Mafia MF-01 → MF-10.',
+      'Hướng cầm khẩu shotgun bơm đồng nhất tuyệt đối trên cả 5 góc xoay, chùm chìa khóa hông phải thấy rõ ở FRONT · BACK · SIDE · 3/4 VIEW.',
+      'Góc TOP siêu rõ cho camera Duckov 65°: mũ kê-pi gắn huy hiệu vàng + 2 cầu vai vàng rực + nanh ngà + nòng shotgun dài tách hẳn khỏi MF-07 và lính chó săn MF-04.',
+    ],
+    honestFlaws: [
+      'Trên góc TOP chùm chìa khóa bị tay phải cầm báng shotgun che khuất tự nhiên — khi rigging 3D gắn chùm chìa khóa vào xương hông phải kèm vật lý lắc nhẹ theo bước đi.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/sheet_prison_warden.jpg (`1024×1024`) · Budget đề xuất ~2.400–2.800 tris · Scale ngang ~1.35× lính thường · Dùng chung khung xương MF-07 + xương phụ lắc chùm chìa khóa.',
+    promptUsed:
+      'Clean orthographic character turnaround sheet on pure white background, 1024x1024, matching the exact 5-panel layout template (FRONT, BACK, SIDE, TOP, 3/4 VIEW) with thin rounded crimson border frames and bold italic header "MF-11 / PRISON WARDEN". Chunky low-poly cel-shaded Mafia Prison Warden wild boar boss (same crimson-red wild boar species as MF-07): dark purple double-breasted prison warden uniform with brass buttons, big gold shoulder pads, dark purple peaked warden cap with gold shield badge, scar across left eyebrow, one chipped ivory tusk, ring of silver prison keys hanging at the hip, holding an oversized chunky pump-action shotgun with wooden stock and pump forend consistently across all 5 views.',
   },
   {
     id: 'sheet_mf10_el_toro',
@@ -1592,6 +1622,91 @@ export const WEAPON_BOARDS: ConceptBoard[] = [
 ];
 
 export const WORLD_BOARDS: ConceptBoard[] = [
+  {
+    id: 'forge_missing_kit',
+    code: 'FRG-05 · BỘ MẢNH NHÀ RÈN BỔ SUNG & CẬP NHẬT PANEL GỖ / TAB PHẲNG (`game/ui/forge/`)',
+    title: '5 Mảnh UI Nhà Rèn Mới + Panel Lòng Gỗ (1920×1200) & Tab Đầu Phẳng (5:3)',
+    subtitle: 'button_blue · strip · box · close · niche (mới) · Ghi đè panel.png (4 ván gỗ ngang trống) & tab/tab_on.png (đầu phẳng hoàn toàn).',
+    aspect: '16:9',
+    targetSize: '8 PNG RGBA trong suốt',
+    imageUrl: forgeMissingKitImg,
+    category: 'world',
+    assetItems: [
+      'game/ui/forge/panel.png (1920×1200 — ghi đè): 4 ván gỗ nâu đỏ nằm ngang bên trong, viền thép xanh xám, 4 góc cam gắn đinh tán xám, hoàn toàn trống chữ',
+      'game/ui/forge/tab.png & tab_on.png (460×280 — ghi đè, tỷ lệ 5:3): Hình chữ nhật bo góc đầu phẳng 100% không mấu nhô — thép tối (tab) & xanh trời sáng (tab_on)',
+      'game/ui/forge/button_blue.png (614×233, ~5:2): Nút xanh trời sáng bo góc đồng bộ với button.png vàng',
+      'game/ui/forge/strip.png (952×111, ~10:1) & box.png (394×148, ~3:1): Thanh chỉ số tối #2E2830 và ô tối viền thép xám',
+      'game/ui/forge/close.png (323×327, 1:1): Ô vuông đỏ nâu viền thép xám không vẽ dấu X (game tự xếp dấu X lên)',
+      'game/ui/forge/niche.png (919×285, ~3:1): Hốc trưng bày súng gồm 2 trụ đá xám hai bên, tường be ấm và thanh đèn hắt sáng phía trên',
+    ],
+    summary:
+      'Hoàn thiện trọn vẹn 8 mảnh UI Nhà rèn còn thiếu và sửa triệt để 2 lỗi của đợt trước: ghi đè `panel.png` (`1920×1200`) sang lòng 4 ván gỗ nâu đỏ nằm ngang trống sạch (bỏ hoàn toàn khung thép rỗng), ghi đè `tab.png` & `tab_on.png` (`460×280`, tỷ lệ 5:3) thành tab đầu phẳng không mấu nhô, đồng thời bổ sung đủ 5 mảnh mới `button_blue.png`, `strip.png`, `box.png`, `close.png` và `niche.png` tách nền trong suốt 100%.',
+    pros: [
+      'Tất cả 8 file PNG đều tách nền trên phông chroma `#FF00FF`, viền `#1D1626` sắc nét không loang viền, hoàn toàn không chữ và không dấu X thừa.',
+      '`tab.png` & `tab_on.png` giữ nguyên bo góc và vát sáng không méo hình ở đúng tỷ lệ ngang 5:3 (`460×280`), đầu trên phẳng tuyệt đối.',
+      'Hốc `niche.png` có ánh đèn vàng ấm từ thanh đèn trên hắt xuống tường be giữa 2 trụ đá xám cực tôn dáng súng 3D khi hiển thị.',
+    ],
+    honestFlaws: [
+      'Cả 8 file đều xuất ở độ phân giải cao (từ ~320px đến 1920px) để đảm bảo kéo 9-slice trên mọi tỷ lệ màn hình điện thoại & tablet không bị vỡ nét.',
+    ],
+    promptUsed:
+      '8 transparent Forge UI plates matching forge_mockup & sign_forge style: wooden-plank empty panel (1920x1200, 4 horizontal reddish-brown planks, steel border, 4 orange riveted corners), flat-top 5:3 tab & tab_on (no top notch), sky-blue button_blue (5:2), dark steel strip (10:1), dark steel-rimmed box (3:1), empty reddish-brown close square without X (1:1), and stone-pillar warm beige display niche with top light bar (3:1).',
+  },
+  {
+    id: 'story_map_piece',
+    code: 'STR-01 · MẢNH BẢN ĐỒ XÉ RÁCH (`game/story/map_piece.png`)',
+    title: 'Mảnh Nửa Trái Bản Đồ Kho Báu Xé Rách — Vật Phẩm Cốt Truyện (1024 × 1024)',
+    subtitle: 'Giấy da #F3D596 rách răng cưa mép phải · Núi nâu · Xương rồng xanh · Điểm xuất phát xanh dương & đường nét đứt đỏ bị cắt ngang.',
+    aspect: '1:1',
+    targetSize: '1024 × 1024 PNG (Trong suốt)',
+    imageUrl: storyMapPieceImg,
+    category: 'world',
+    assetItems: [
+      'game/story/map_piece.png — 1024 × 1024 PNG nền trong suốt (RGBA)',
+      'Bố cục kể chuyện: Nửa trái tờ bản đồ cổ #F3D596 bị xé rách răng cưa dọc mép phải; núi nâu góc trên trái, cây xương rồng xanh phía trên phải, chấm xanh điểm xuất phát góc dưới trái và đường nét đứt đỏ đứt ngang ngay mép rách',
+      'Hoàn toàn không có dấu X đích đến (nằm ở nửa phải đã thất lạc), không chữ, không bóng đổ',
+    ],
+    summary:
+      'Vật phẩm cốt truyện hiển thị lớn trên màn hình khi Hải Cẩu Trắng nhặt được manh mối trong màn Nhà Giam. Tờ giấy da vàng kem `#F3D596` bị xé đứt dọc theo mép phải với đường rách răng cưa sắc nét: nhìn thấy dãy núi nâu, cây xương rồng Mexico và đường chỉ đỏ nét đứt khởi đầu từ chấm tròn xanh dương nhưng bị đứt ngang đúng chỗ rách, khơi gợi hành trình truy tìm nửa còn lại.',
+    pros: [
+      'Truyền tải câu chuyện tức thì không cần chữ: nhìn vết xé răng cưa cắt ngang đường nét đứt đỏ là người chơi hiểu ngay mình mới có một nửa bản đồ.',
+      'Nét viền `#1D1626` dày dặn và tông giấy `#F3D596` đồng nhất 100% với bộ icon `zone_map.png` và `chest_map.png`.',
+      'Xuất chuẩn `1024 × 1024` nền trong suốt siêu nét cho popup cốt truyện toàn màn hình.',
+    ],
+    honestFlaws: [
+      'Các vết khía cổ nhỏ ở viền trên/trái/dưới làm tăng cảm giác giấy cũ nhưng vẫn tách biệt rất rõ với mép phải xé rách lớn lộ lớp giấy xơ sáng.',
+    ],
+    promptUsed:
+      'Torn LEFT HALF of an ancient treasure map on #F3D596 warm parchment paper with a jagged vertical torn right edge showing lighter paper tear fibers, 1024x1024 transparent PNG: small brown mountain, green saguaro cactus, blue starting circle in lower-left, red dashed path cut off right at the torn right edge, NO red X, NO text, thick #1D1626 outline, 2-tone cel shading, no drop shadow.',
+  },
+  {
+    id: 'icons_missing_four',
+    code: 'UI-07 · 4 ICON TƯƠNG TÁC & BẢN ĐỒ NỀN TRONG SUỐT (`game/icons/*.png`)',
+    title: 'Bộ 4 Icon Còn Thiếu: Hand · Switch · Zone Map · Chest Map (512 × 512)',
+    subtitle: 'hand.png · switch.png · zone_map.png · chest_map.png · Nền trong suốt 512×512 · Hai icon bản đồ chung khung nếp gấp 100%.',
+    aspect: '1:1',
+    targetSize: '4 × 512×512 PNG (Trong suốt)',
+    imageUrl: iconsMissingFourImg,
+    category: 'world',
+    assetItems: [
+      'game/icons/hand.png (512×512): Găng tay trắng hoạt hình chỉ ngón trỏ hướng chéo lên trên-trái, cổ tay xanh cyan #0EA5E9 ở góc dưới-phải',
+      'game/icons/switch.png (512×512): Cần gạt công tắc đế kim loại vàng #FACC15, cần xám nghiêng sang phải, đầu tròn đỏ #DC2626',
+      'game/icons/zone_map.png (512×512): Bản đồ giấy kem #F3D596 mở phẳng gồm 3 phòng nâu và đường nối xanh dương #0EA5E9 (không dấu X, không rương)',
+      'game/icons/chest_map.png (512×512): Đúng cùng khung tờ bản đồ mở phẳng đó, đặt 1 rương kho báu xanh ngọc góc vàng đóng kín cùng dấu X đỏ đậm #DC2626 ở góc trên phải',
+    ],
+    summary:
+      'Hoàn tất 4 icon còn thiếu trong `game/icons/` (`512 × 512 PNG` nền trong suốt), bám chuẩn nét viền đậm `#1D1626` và tô phẳng 2 tông của bộ icon chính `bag.png` & `storage.png`. Cặp `zone_map.png` và `chest_map.png` được vẽ chung 1 bố cục tờ bản đồ gấp 3 khớp kích thước tới từng pixel để đồng bộ hoàn hảo trên HUD.',
+    pros: [
+      'Tách nền từ phông chroma `#FF00FF` sạch viền tuyệt đối, đọc rõ ngay cả khi thu nhỏ xuống `32px` trên HUD điện thoại.',
+      '`zone_map.png` và `chest_map.png` dùng chung chính xác 1 dáng tờ giấy gấp 3 (`407×363` bên trong canvas `512×512`), nhìn là nhận ra ngay cùng bộ.',
+      '`hand.png` chỉ hướng chéo lên-trái đúng góc nút tương tác trên màn hình; `switch.png` tương phản vàng–đỏ bật cực rõ.',
+    ],
+    honestFlaws: [
+      'Cả 4 icon xuất ở cỡ `512 × 512` (đồng bộ với `storage.png`) giúp dùng chung được cho cả nút hành động lớn lẫn icon HUD nhỏ.',
+    ],
+    promptUsed:
+      '4 matching chunky 2D mobile game UI icons on transparent background (512x512 each) with thick #1D1626 outline and matte 2-tone cel shading: (1) hand.png — white cartoon glove pointing index finger toward upper-left with #0EA5E9 blue cuff at lower-right; (2) switch.png — #FACC15 yellow metal base lever leaning right with #DC2626 red round knob; (3) zone_map.png — unfolded #F3D596 cream paper map with 3 brown rooms and #0EA5E9 blue path, no X, no chest; (4) chest_map.png — exact same unfolded paper map shape with 1 closed turquoise-and-gold treasure chest and bold #DC2626 red X in upper-right corner.',
+  },
   {
     id: 'ui_storage_chest_kit',
     code: 'UI-06 · BIỂN HIỆU & ICON RƯƠNG ĐỒ (`sign_chest.png` · `storage.png`)',
