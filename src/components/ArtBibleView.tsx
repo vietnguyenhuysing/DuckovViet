@@ -444,10 +444,10 @@ export const ArtBibleView: React.FC<ArtBibleViewProps> = ({
                   Kho Vũ Khí Hướng A · Tham Khảo Trực Tiếp Các Dòng Súng Kinh Điển Của Escape from Duckov
                 </p>
                 <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.06] text-[#F4F7FA]">
-                  18 Mẫu Súng Chuẩn 3D (Lục · SMG · Shotgun · Rifle · Tỉa)
+                  42 Mẫu Súng &amp; Vũ Khí Độc Lạ Chuẩn 3D (Kèm 24 Vũ Khí Las Vegas)
                 </h1>
                 <p className="text-sm sm:text-base text-[#B6C3CE] leading-relaxed">
-                  Phủ đủ lộ trình từ khẩu <strong className="text-white">PM khởi đầu</strong> trong trại giam, cường hóa bằng Kim Loại/Nhựa tại Nhà Rèn lên <strong className="text-white">AK-103 / MP-155 ULTIMA / DT MDR-556</strong>, đến các dòng súng nguyên tố & hài hước quay tại <strong className="text-white">Nhà Gacha</strong>.
+                  Phủ đủ lộ trình từ khẩu <strong className="text-white">PM khởi đầu</strong> trong trại giam, cường hóa tại Nhà Rèn lên <strong className="text-white">AK-103 / MP-155 ULTIMA / DT MDR-556</strong>, đến <strong className="text-white">24 vũ khí độc lạ Las Vegas</strong> (Sòng Bạc · Ảo Thuật · Đại Lộ Neon · Hồ Bơi · Cận Chiến Dị).
                 </p>
               </div>
 
@@ -455,6 +455,7 @@ export const ArtBibleView: React.FC<ArtBibleViewProps> = ({
                 {(
                   [
                     { id: 'all', label: `Tất cả (${WEAPON_BOARDS.length})` },
+                    { id: 'vegas_exotic', label: 'Las Vegas Độc Lạ (4)' },
                     { id: 'pistol_smg', label: 'Lục & SMG' },
                     { id: 'shotgun', label: 'Shotgun' },
                     { id: 'rifle', label: 'Súng Trường' },

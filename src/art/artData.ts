@@ -54,6 +54,10 @@ import wpnPistolsSmgsImg from '../assets/images/wpn_kit_pistols_smgs_17980476806
 import wpnShotgunsImg from '../assets/images/wpn_kit_shotguns_1798047662187.jpg';
 import wpnRiflesImg from '../assets/images/wpn_kit_rifles_1798047663578.jpg';
 import wpnSnipersSpecialImg from '../assets/images/wpn_kit_snipers_special_1798047665067.jpg';
+import wpnVegasCasinoImg from '../assets/images/wpn_kit_vegas_casino.jpg';
+import wpnVegasMagicImg from '../assets/images/wpn_kit_vegas_magic.jpg';
+import wpnVegasNeonImg from '../assets/images/wpn_kit_vegas_neon.jpg';
+import wpnVegasMeleeImg from '../assets/images/wpn_kit_vegas_melee.jpg';
 import iconKitMainImg from '../assets/images/icon_kit_main.jpg';
 import iconKitSignsImg from '../assets/images/icon_kit_signs.jpg';
 import portraitSealImg from '../assets/images/portrait_seal.jpg';
@@ -106,7 +110,7 @@ export const TURNAROUND_TEMPLATE_URL = '/assets/aistudio/image_14215fc3.png';
 
 export type CharacterFaction = 'ally' | 'enemy';
 export type EnvZoneId = 'prison' | 'base' | 'mexico';
-export type WeaponClassId = 'pistol_smg' | 'shotgun' | 'rifle' | 'sniper_special';
+export type WeaponClassId = 'pistol_smg' | 'shotgun' | 'rifle' | 'sniper_special' | 'vegas_exotic';
 
 export interface TileSliceSpec {
   cols: number;
@@ -1819,6 +1823,142 @@ export const ENV_ASSET_BOARDS: ConceptBoard[] = [
 ];
 
 export const WEAPON_BOARDS: ConceptBoard[] = [
+  {
+    id: 'wpn_kit_vegas_casino',
+    code: 'WPN-05 · LAS VEGAS · SÒNG BẠC & BÀI BẠC (`wpn_kit_vegas_casino`)',
+    title: 'Bộ 6 Vũ Khí Sòng Bạc Độc Lạ — Máy Xèng · Cò Quay · Phỉnh · Bài · Xúc Xắc · Két Thu Ngân',
+    subtitle: 'Đại Liên Máy Xèng · Shotgun Bàn Cò Quay · Súng Bắn Phỉnh Cưa Đĩa · Tiểu Liên Quạt Bài · Phóng Xúc Xắc Nổ · Lục Két Thu Ngân Vàng.',
+    aspect: '16:9',
+    targetSize: '1376 × 768 JPG (3×2)',
+    imageUrl: wpnVegasCasinoImg,
+    category: 'weapon',
+    weaponClass: 'vegas_exotic',
+    roleTag: 'Vũ Khí Độc Lạ Vùng 2 Las Vegas · Chủ Đề Sòng Bạc · 6 Mẫu Chuẩn 3D',
+    assetItems: [
+      '1. Đại Liên Máy Xèng (Slot-Machine Jackpot Minigun) — Súng 6 nòng xoay thân máy đánh bạc 3 cuộn biểu tượng Cá · Sao · Kim Cương (không chữ số), cần gạt đỏ bên hông, hộp chứa xu vàng phía dưới (nổ Jackpot xả đạn xu chí mạng)',
+      '2. Shotgun Bàn Cò Quay (Roulette-Wheel Drum Shotgun) — Shotgun 2 nòng đồng vàng báng nhung đỏ gắn bàn cò quay đỏ–đen làm ổ đạn trống khổng lồ (bắn nảy đạn bi thép ngẫu nhiên)',
+      '3. Súng Bắn Phỉnh Cưa Đĩa (Poker-Chip Disc Launcher) — Phóng phỉnh casino sọc đỏ–ngọc–vàng xếp cột dọc trên nóc, thò sẵn 1 phỉnh ở khe nòng dẹt (đạn đĩa cắt xuyên nhiều mục tiêu)',
+      '4. Tiểu Liên Quạt Bài Thoi (Card-Fan Boomerang SMG) — SMG tím đậm viền vàng gắn quạt bài kem hình thoi đỏ & bích đen trên thân (xả chùm bài bay boomerang)',
+      '5. Súng Phóng Xúc Xắc Nổ (Lucky-Dice Grenade Launcher) — Phóng lựu ổ xoay vàng–xanh nỉ chứa viên xúc xắc trắng chấm đỏ khổng lồ (nổ sát thương theo mặt 1–6 chấm)',
+      '6. Lục Két Thu Ngân Vàng (Cash-Register Heavy Pistol) — Lục đồng vàng mập có 4 phím bấm tròn trơn trên nóc & ngăn kéo tiền nhỏ dưới nòng (bắn trúng rơi thêm xu thưởng)',
+    ],
+    summary:
+      'Bộ 6 vũ khí mở đầu cho kho trang bị độc lạ Vùng 2 Las Vegas, chuyển hóa toàn bộ biểu tượng sòng bạc kinh điển thành súng đồ chơi cel-shading lì đồng bộ tuyệt đối với `WPN-01 → WPN-04`. Mọi chi tiết máy xèng, cò quay, phỉnh, lá bài và phím két đều sạch 100% chữ số để giữ dáng siêu sắc nét ở góc camera 65°.',
+    pros: [
+      'Đủ chính xác 6/6 vũ khí bố cục lưới 3×2 quay phải đồng nhất, nền trắng sạch bóng và viền `#1D1626` chuẩn Hướng A.',
+      'Silhouette từng khẩu cực kỳ khác biệt: ổ trống cò quay, cột phỉnh dựng đứng, quạt bài xòe, viên xúc xắc lớn — nhìn phát nhận ra cơ chế bắn ngay lập tức.',
+      'Hoàn toàn không chữ, không số trên máy xèng, bàn roulette, phỉnh hay lá bài.',
+    ],
+    honestFlaws: [
+      'Cột phỉnh trên khẩu Súng Bắn Phỉnh khá cao so với thân súng — khi gắn lên tay nhân vật có thể nén chiều cao cột phỉnh xuống ~75% để không che mặt Hải Cẩu từ góc 65°.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/wpn_kit_vegas_casino.jpg (`1376×768`) · Gắn thêm bone quay cho bàn Roulette, trống Xúc Xắc và cuộn Máy Xèng khi bắn.',
+    promptUsed:
+      'Clean 3D-ready mobile game weapon concept sheet on pure white background, strict 3x2 grid facing right, Direction A matte cel shading, zero text/numbers: Slot-Machine Jackpot Minigun (fish/star/diamond reels), Roulette-Wheel Drum Shotgun, Poker-Chip Disc Launcher, Card-Fan Boomerang SMG, Lucky-Dice Grenade Launcher, Cash-Register Heavy Pistol.',
+  },
+  {
+    id: 'wpn_kit_vegas_magic',
+    code: 'WPN-06 · LAS VEGAS · ẢO THUẬT & NHÀ HÁT (`wpn_kit_vegas_magic`)',
+    title: 'Bộ 6 Vũ Khí Ảo Thuật & Sân Khấu — Nón Thỏ · Đũa Phép · Cưa Hộp · Đèn Pha · Dây Nhung · Cầu Disco',
+    subtitle: 'Súng Cối Nón Chóp Thỏ Bông · Súng Tỉa Đũa Phép · Súng Cưa Hộp Ảo Thuật · Pháo Đèn Pha · Bắn Dây Nhung Đỏ · Súng Cầu Disco 3 Nòng.',
+    aspect: '16:9',
+    targetSize: '1376 × 768 JPG (3×2)',
+    imageUrl: wpnVegasMagicImg,
+    category: 'weapon',
+    weaponClass: 'vegas_exotic',
+    roleTag: 'Vũ Khí Boss Don Magico & Nhà Hát Las Vegas · 6 Mẫu Chuẩn 3D',
+    assetItems: [
+      '1. Súng Cối Nón Chóp Thỏ Bông (Top-Hat Rabbit Mortar) — Súng kíp báng gỗ tím nòng là chiếc nón chóp cao đen băng đỏ có chú thỏ trắng tinh nghịch thò 2 tai ra ngoài (bắn thỏ bông lao nổ)',
+      '2. Súng Tỉa Đũa Phép Sao Vàng (Magic-Wand Sniper Rifle) — Bắn tỉa nòng đũa phép sọc đen–trắng, đầu nòng vòng ngôi sao vàng & ống ngắm đôi kiểu kính xem kịch đồng thau',
+      '3. Súng Cưa Hộp Ảo Thuật (Sawing-Trick Saw Carbine) — Thân hộp ảo thuật tím gắn sao vàng kẹp lưỡi cưa đĩa thép răng cưa ngay miệng nòng (phóng đĩa cưa nảy tường)',
+      '4. Pháo Đèn Pha Sân Khấu (Stage-Spotlight Heavy Cannon) — Pháo hạng nặng từ đèn pha sân khấu đen kính vàng lì có 4 cánh chắn sáng (bắn xung ánh sáng làm chói/choáng quái)',
+      '5. Súng Bắn Dây Nhung Đỏ (Velvet-Rope Harpoon Launcher) — Súng móc câu đồng vàng nạp mũi giáo tua rua vàng & cuộn dây nhung đỏ dưới bụng (kéo quái lại hoặc kéo người chơi lướt tới)',
+      '6. Súng Cầu Disco Tán Xạ (Disco-Ball Tri-Barrel Blaster) — Súng năng lượng tím–hồng ôm quả cầu Disco đa giác xanh bạc giữa khung & 3 nòng vàng ngắn (bắn tia dội tán xạ nhiều hướng)',
+    ],
+    summary:
+      'Bộ 6 vũ khí đậm chất sân khấu kịch & ảo thuật gắn liền với Khu 5 Nhà Hát của Boss Hổ Trắng Don Magico (`MF-17`). Kết hợp hoàn hảo tinh thần "mặt ngầu, việc hài" từ khẩu Cối Nón Chóp Thỏ Bông cho tới Súng Tỉa Đũa Phép và Cầu Disco 3 Nòng.',
+    pros: [
+      'Đã tinh chỉnh sạch 100% đôi tai thỏ ở khẩu Súng Cối Nón Chóp Thỏ Bông (đúng 2 tai gọn gàng trong vành nón tròn mượt).',
+      'Phối màu tím đậm – đỏ nhung – vàng đồng – hồng neon khớp tuyệt đối với bộ đạo cụ Khu 5 (`env_kit_vegas_theater`).',
+      'Không vẽ tia sáng hay hiệu ứng loang màu tĩnh trên Pháo Đèn Pha và Cầu Disco — sẵn sàng để code VFX tự do trong engine.',
+    ],
+    honestFlaws: [
+      'Súng Cối Nón Chóp có vành nón loe rộng nên khi dựng 3D đặt pivot tay cầm hơi lùi về phía báng để giữ cân đối lúc chạy.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/wpn_kit_vegas_magic.jpg (`1376×768`) · Tách mesh lưỡi cưa (khẩu #3) và quả cầu Disco (khẩu #6) để xoay liên tục theo trục.',
+    promptUsed:
+      'Clean 3D-ready mobile game weapon concept sheet on pure white background, strict 3x2 grid facing right, Direction A matte cel shading, zero text/glow/beams: Top-Hat Rabbit Mortar, Magic-Wand Sniper Rifle with opera-glass scope, Sawing-Trick Circular Saw Carbine, Stage-Spotlight Heavy Cannon, Velvet-Rope Harpoon Launcher, Disco-Ball Tri-Barrel Blaster.',
+  },
+  {
+    id: 'wpn_kit_vegas_neon',
+    code: 'WPN-07 · LAS VEGAS · ĐẠI LỘ NEON & TIỆC BỂ BƠI (`wpn_kit_vegas_neon`)',
+    title: 'Bộ 6 Vũ Khí Đại Lộ Neon & Hồ Bơi — Hồng Hạc · Vịt Cao Su · Ô Cocktail · Sâm-Panh · Đầu Xe Limo · Máy Hát',
+    subtitle: 'Súng Ống Neon Hồng Hạc · Bệ Phóng Vịt Cao Su · Tiểu Liên Ô Cocktail · Shotgun Bật Nút Sâm-Panh · Súng Trường Đầu Xe Limo · Pháo Đĩa Than.',
+    aspect: '16:9',
+    targetSize: '1376 × 768 JPG (2×3)',
+    imageUrl: wpnVegasNeonImg,
+    category: 'weapon',
+    weaponClass: 'vegas_exotic',
+    roleTag: 'Vũ Khí Khu 2 Đại Lộ Neon & Khu 3 Hồ Bơi Hoàng Gia · 6 Mẫu Chuẩn 3D',
+    assetItems: [
+      '1. Súng Ống Neon Hồng Hạc (Neon-Flamingo Tube Carbine) — Súng trường xám đen uốn ống kính neon hồng–ngọc phẳng lì tạo dáng cổ chim hồng hạc dọc thân (bắn tia xung neon liên thanh)',
+      '2. Bệ Phóng Vịt Cao Su Khổng Lồ (Rubber-Duck Pool Bazooka) — Ống phóng phao bơi xanh ngọc–hồng đeo vòng phao sọc, nạp đầu đạn vịt cao su vàng quá khổ ngay miệng ống (bắn vịt nổ sóng nước đẩy lùi)',
+      '3. Tiểu Liên Ô Cocktail (Cocktail-Umbrella Pool SMG) — SMG tiệc bể bơi xanh–san hô có bình đá lạnh trên nóc, băng đạn ống hút cong hồng & lưỡi lê ô giấy cocktail sọc dưới nòng',
+      '4. Shotgun Bật Nút Sâm-Panh (Champagne-Cork Pump Shotgun) — Chai sâm-panh xanh lục cổ bọc giấy vàng & chốt bẫy đồng, miệng nòng nút bần gỗ to đùng (bắn nút bần đập choáng kèm bọt khí hình nón)',
+      '5. Súng Trường Đầu Xe Limo (Limousine-Hood Heavy Rifle) — Súng hạng nặng đen–crôm mô phỏng mũi xe Limousine cổ điển: lưới tản nhiệt đầu nòng, đèn pha vàng, kính chắn gió tím làm ống ngắm & đuôi vây cá',
+      '6. Pháo Đĩa Than Máy Hát Neon (Retro Jukebox Vinyl Cannon) — Khẩu đại bác máy hát cổ đỏ–ngọc–vàng phóng đĩa than đen nhãn hồng phẳng lì (đạn đĩa nhạc gây sát thương sóng âm diện rộng)',
+    ],
+    summary:
+      'Bộ 6 vũ khí mang trọn sắc màu rực rỡ của Khu 2 Đại Lộ Neon và Khu 3 Hồ Bơi Hoàng Gia. Điểm nhấn hài hước cực mạnh cho banner sự kiện và Nhà Gacha là Bệ Phóng Vịt Cao Su Khổng Lồ, Shotgun Bật Nút Sâm-Panh và Súng Trường Đầu Xe Limo.',
+    pros: [
+      'Bố cục lưới 2×3 rộng rãi cho từng mẫu súng dài (Bazooka, Shotgun Sâm-Panh, Súng Đầu Xe Limo) thể hiện đầy đủ chi tiết mà không bị chật.',
+      'Toàn bộ ống neon trên khẩu Hồng Hạc và Máy Hát đều tô lì cel-shading 2 tông đúng quy chuẩn, hoàn toàn không bloom hay nhòe sáng.',
+      'Cực hợp bộ đạo cụ Khu 2 & Khu 3 (`env_kit_vegas_strip`, `env_kit_vegas_pool`), đồng bộ tuyệt đối 1 bảng màu hồng–ngọc–vàng.',
+    ],
+    honestFlaws: [
+      'Vòng ống neon hình cổ hồng hạc ở khẩu #1 có nét hơi mảnh — khi dựng 3D làm dày đường kính ống thêm ~20% để đọc rõ từ camera 65°.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/wpn_kit_vegas_neon.jpg (`1376×768`) · Tách riêng đầu đạn Vịt Cao Su (#2), Nút Bần (#4) và Đĩa Than (#6) làm prefab đạn bay thực tế trong game.',
+    promptUsed:
+      'Clean 3D-ready mobile game weapon concept sheet on pure white background, 2x3 grid facing right, Direction A matte cel shading, zero text/glow: Neon-Flamingo Tube Carbine, Rubber-Duck Pool Bazooka, Cocktail-Umbrella Pool SMG, Champagne-Cork Pump Shotgun, Limousine-Hood Heavy Rifle, Retro Jukebox Vinyl Cannon.',
+  },
+  {
+    id: 'wpn_kit_vegas_melee',
+    code: 'WPN-08 · LAS VEGAS · CẬN CHIẾN & ĐẠO CỤ ĐỘC LẠ (`wpn_kit_vegas_melee`)',
+    title: 'Bộ 6 Vũ Khí Cận Chiến & Đạo Cụ Kỳ Quái — Nĩa Vàng · Gậy Neon · Trumpet · Cơ Bi-A · Búa Trụ VIP · Càng Gắp Gấu',
+    subtitle: 'Trường Thương Nĩa Vàng Buffet · Gậy Bóng Chày Ống Neon · Kèn Trumpet Thổi Bay · Cơ Bi-A Nạm Bi Gai · Búa Trụ Dây Nhung VIP · Súng Càng Gắp Gấu.',
+    aspect: '16:9',
+    targetSize: '1376 × 768 JPG (2×3)',
+    imageUrl: wpnVegasMeleeImg,
+    category: 'weapon',
+    weaponClass: 'vegas_exotic',
+    roleTag: 'Cận Chiến Đẩy Lùi · Hút Đồ · Vũ Khí Đùa Vui Las Vegas · 6 Mẫu Chuẩn 3D',
+    assetItems: [
+      '1. Trường Thương Nĩa Vàng Buffet (Giant Golden Buffet Fork-Spear) — Cây nĩa tiệc khách sạn bằng vàng lì 4 răng khổng lồ quấn cán nhung đỏ & chùy vàng (cùng hệ vũ khí với MF-18 Chuột Buffet)',
+      '2. Gậy Bóng Chày Ống Neon (Neon-Tube Baseball Bat) — Gậy tím đậm quấn ống neon zíc-zắc hồng–ngọc bằng băng keo đen & cục pin tia sét dưới chuôi (đánh cận chiến giật điện làm chậm)',
+      '3. Kèn Trumpet Hơi Thổi Bay (Golden Jazz-Trumpet Blunderbuss) — Kèn đồng vàng phòng trà gắn báng gỗ, 3 phím bấm & dải ruy-băng đỏ (thổi sóng âm hình nón đẩy văng cả bầy quái)',
+      '4. Cơ Bi-A Nạm Bi Gai (Pool-Cue Billiard Mace) — Cây cơ bi-a gỗ nẹp đồng gắn quả bi đen gai vàng (vòng trắng trơn không chữ số 8 — quật vỡ giáp cận chiến)',
+      '5. Búa Trụ Dây Nhung VIP (VIP Stanchion Warhammer) — Cột chắn đồng thau tiền sảnh khách sạn biến thành búa tạ khổng lồ quấn dây nhung đỏ (đập chấn động diện rộng)',
+      '6. Súng Càng Gắp Gấu Vàng (Arcade Claw-Machine Grabber Gun) — Súng khí nén máy gắp thú vàng–hồng có cuộn cáp thép & càng gắp 3 ngàm bạc (bắn càng gắp kéo rương/xu hoặc tóm quái từ xa)',
+    ],
+    summary:
+      'Bộ 6 vũ khí cận chiến & đạo cụ tương tác cực dị dành riêng cho lối chơi đổi gió tại Las Vegas: từ thương nĩa vàng Buffet đồng bộ với Chuột Hamster `MF-18`, gậy bóng chày neon giật điện, kèn Jazz thổi bay quái cho tới Súng Càng Gắp Gấu chuyên tóm đồ & kéo địch.',
+    pros: [
+      'Lưới 2×3 sạch sẽ thoáng mắt, tất cả 6 món đều đặt ngang chuẩn hướng phải (cán bên trái, đầu đánh/nòng bên phải) dễ căn pivot tay cầm.',
+      'Quả bi đen trên Cơ Bi-A sạch hoàn toàn (chỉ vẽ chấm trắng trơn không số 8), đồng bộ nguyên tắc 0 chữ số toàn dự án.',
+      'Mở ra cơ chế gameplay mới cực vui: đẩy lùi (Kèn Trumpet), kéo mục tiêu/nhặt xu từ xa (Càng Gắp Gấu), đập choáng (Búa Trụ VIP) và chọc xuyên (Nĩa Vàng).',
+    ],
+    honestFlaws: [
+      'Bốn ngạnh của Trường Thương Nĩa Vàng và 3 ngàm Càng Gắp Gấu hơi mảnh — khi dựng 3D tăng độ dày khối thêm ~15% để giữ độ chắc chắn ở góc nhìn xa.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/wpn_kit_vegas_melee.jpg (`1376×768`) · Càng Gắp Gấu (#6) tách đầu ngàm 3 càng mở/khép + dây cáp kéo giãn động bằng code.',
+    promptUsed:
+      'Clean 3D-ready mobile game weapon concept sheet on pure white background, 2x3 grid facing right, Direction A matte cel shading, zero text/numbers/sparks: Giant Golden Buffet Fork-Spear, Neon-Tube Baseball Bat with battery pack, Golden Jazz-Trumpet Blunderbuss, Pool-Cue Billiard Mace (blank white circle, no number 8), VIP Stanchion Warhammer, Arcade Claw-Machine Grabber Gun.',
+  },
   {
     id: 'wpn_kit_game_five_ortho',
     code: 'WPN-00 · BỘ 5 KHẨU SÚNG CHUẨN DỰNG 3D (`game/turnaround/weapons.png`)',

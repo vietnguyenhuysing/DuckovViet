@@ -4,6 +4,21 @@ Ghi nhận đầy đủ mọi đợt thiết kế Art, tài sản hình ảnh v�
 
 ---
 
+## [2026-12-25] — Thiết Kế 24 Vũ Khí Độc Lạ Phong Cách Las Vegas (`WPN-05` → `WPN-08`)
+
+### Đã hoàn thiện *(4 bảng concept chuẩn 3D `1376 × 768`, đồng bộ cel-shading lì Hướng A, sạch 100% chữ số & hiệu ứng tĩnh)*
+- **`WPN-05` Sòng Bạc & Bài Bạc (`src/assets/images/wpn_kit_vegas_casino.jpg` — 6 mẫu):** Đại Liên Máy Xèng (3 cuộn Cá · Sao · Kim Cương), Shotgun Bàn Cò Quay, Súng Bắn Phỉnh Cưa Đĩa, Tiểu Liên Quạt Bài Thoi, Súng Phóng Xúc Xắc Nổ, Lục Két Thu Ngân Vàng.
+- **`WPN-06` Ảo Thuật & Nhà Hát (`src/assets/images/wpn_kit_vegas_magic.jpg` — 6 mẫu):** Súng Cối Nón Chóp Thỏ Bông (đã xử lý sạch đúng 2 tai thỏ trong vành nón), Súng Tỉa Đũa Phép Sao Vàng, Súng Cưa Hộp Ảo Thuật, Pháo Đèn Pha Sân Khấu, Súng Bắn Dây Nhung Đỏ, Súng Cầu Disco 3 Nòng.
+- **`WPN-07` Đại Lộ Neon & Tiệc Bể Bơi (`src/assets/images/wpn_kit_vegas_neon.jpg` — 6 mẫu):** Súng Ống Neon Hồng Hạc, Bệ Phóng Vịt Cao Su Khổng Lồ, Tiểu Liên Ô Cocktail, Shotgun Bật Nút Sâm-Panh, Súng Trường Đầu Xe Limo, Pháo Đĩa Than Máy Hát Neon.
+- **`WPN-08` Cận Chiến & Đạo Cụ Kỳ Quái (`src/assets/images/wpn_kit_vegas_melee.jpg` — 6 mẫu):** Trường Thương Nĩa Vàng Buffet, Gậy Bóng Chày Ống Neon, Kèn Trumpet Hơi Thổi Bay, Cơ Bi-A Nạm Bi Gai, Búa Trụ Dây Nhung VIP, Súng Càng Gắp Gấu Vàng.
+- **Art Bible (`src/components/ArtBibleView.tsx` & `src/art/artData.ts`):** Thêm nhóm lọc **Las Vegas Độc Lạ (4)** ngay trong tab **Kho Súng** để duyệt nhanh toàn bộ 24 vũ khí mới.
+
+### Files đã thêm / chỉnh sửa
+- `src/assets/images/wpn_kit_vegas_casino.jpg`, `src/assets/images/wpn_kit_vegas_magic.jpg`, `src/assets/images/wpn_kit_vegas_neon.jpg`, `src/assets/images/wpn_kit_vegas_melee.jpg` (`1376×768`) *(mới)*
+- `src/art/artData.ts`, `src/components/ArtBibleView.tsx`, `CHANGELOG.md` *(sửa)*
+
+---
+
 ## [2026-12-25] — Bổ Sung Bộ Công Trường Đang Xây Căn Cứ `ENV-13 / UNDER CONSTRUCTION` (`env_kit_base_construction.jpg`)
 
 ### Đã hoàn thiện
