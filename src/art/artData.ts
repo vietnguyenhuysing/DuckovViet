@@ -96,6 +96,7 @@ import envKitVegasExplosivesImg from '../assets/images/env_kit_vegas_explosives.
 import tileKitVegasImg from '../assets/images/tile_kit_vegas.jpg';
 import envKitVegasCasinoImg from '../assets/images/env_kit_vegas_casino.jpg';
 import envKitVegasTheaterImg from '../assets/images/env_kit_vegas_theater.jpg';
+import envKitBaseConstructionImg from '../assets/images/env_kit_base_construction.jpg';
 import worldPrisonImg from '../assets/images/topdown_prison_duckov_1798045825653.jpg';
 import worldBaseImg from '../assets/images/topdown_base_duckov_1798045832591.jpg';
 import worldMexicoImg from '../assets/images/animo_seal_mexico_1798045464473.jpg';
@@ -1983,6 +1984,33 @@ export const WEAPON_BOARDS: ConceptBoard[] = [
 ];
 
 export const WORLD_BOARDS: ConceptBoard[] = [
+  {
+    id: 'env_kit_base_construction',
+    code: 'ENV-13 / UNDER CONSTRUCTION · CÔNG TRƯỜNG ĐANG XÂY CĂN CỨ (`env_kit_base_construction`)',
+    title: 'Bộ Nhà Đang Xây Dựng Căn Cứ — 6 Ô Công Trường Lưới 3×2 (`1536 × 1024`)',
+    subtitle: 'Nhà rèn đang xây · Nhà rương đang xây · Giàn giáo · Ván gỗ, gạch & bao xi măng · Xe rùa, xẻng cát & hộp đồ nghề · Rào chắn sọc vàng-đen & cọc giao thông.',
+    aspect: '16:9',
+    targetSize: '1536 × 1024 JPG (3×2)',
+    imageUrl: envKitBaseConstructionImg,
+    category: 'world',
+    assetItems: [
+      'Hàng trên (3 hạng mục lớn): (1) Nhà rèn đang xây dở — tường đá kem thấp ngang eo, vòm lò đá nguội trống bên trong, cột & xà gỗ trần chưa lợp ngói, ống khói xám tựa tường · (2) Nhà rương đang xây dở — khung 4 cột & kèo gỗ trần, mái bạt sọc xanh-kem phủ nửa mái, ván gỗ đóng 1 bên vách, bên trong trống chưa có rương · (3) Giàn giáo gỗ 1 tầng ván & thang ngắn',
+      'Hàng dưới (3 cụm đạo cụ công trường): (4) Chồng ván gỗ, chồng gạch đỏ & bao xi măng trống chữ · (5) Xe rùa gỗ chở cát, xẻng cắm đống cát & hộp đồ nghề có búa · (6) Rào chắn 2 ngựa gỗ thanh sọc vàng-đen trống chữ & cọc tiêu cam-trắng',
+      'Đồng bộ 100% góc camera ~50° 3/4, nét viền #1D1626 và chất liệu gỗ ấm của `forge.png` & `garage.png` — tươi sáng gọn gàng đúng cảm giác đang xây dựng, không có chữ trên đạo cụ',
+    ],
+    summary:
+      'Bảng mẫu dựng 3D khu công trường **đang xây dựng** cho các công trình chưa mở khóa trên đảo căn cứ (Nhà rèn & Rương đồ). Toàn bộ 6 ô viền xanh ngọc giữ góc nhìn ~50° và phong cách đồ chơi lì đồng nhất tuyệt đối với `forge.png` và `garage.png`, truyền tải rõ cảm giác tươi mới, ngăn nắp đang thi công chứ không bị hư hỏng đổ nát.',
+    pros: [
+      'Nhận diện tức thì hai công trình dở dang: Nhà rèn nổi bật với vòm lò đá nguội & ống khói xám tựa tường; Nhà rương nổi bật với khung gỗ & tấm bạt sọc xanh-kem phủ nửa mái.',
+      'Toàn bộ 6 khung đều thoáng sạch, không chữ trên bao xi măng hay thanh rào chắn, không bóng đổ mặt đất và không nhân vật.',
+      'Màu gỗ ấm, gạch đỏ tươi, cát vàng và sọc vàng-đen mang không khí xây dựng vui tươi đúng tinh thần đảo căn cứ.',
+    ],
+    honestFlaws: [
+      'Không có lỗi bố cục; ở cụm (4) có 3 bao xi măng xếp chồng gọn (thay vì 2) giúp cụm vật liệu cân khối đẹp mắt hơn trên mặt đất.',
+    ],
+    promptUsed:
+      'Clean prop sheet on pure white background, 1536x1024 (3x2 grid), thin rounded teal border frames, header "ENV-13 / UNDER CONSTRUCTION", matching forge.png & garage.png ~50-degree high 3/4 angle, warm wood browns, matte 2-3 tone cel shading, thick #1D1626 outline. Top row: (1) unfinished forge with waist-high cream stone walls, empty cold stone furnace arch, bare wood posts/beams & leaning grey chimney pipe; (2) unfinished storage shed with 4-post bare wood frame, half green-cream striped canvas drape, one plank wall, no chest; (3) small wooden scaffold with ladder. Bottom row: (4) wood planks, brick stack & blank cement sacks; (5) sand wheelbarrow, shovel in sand heap & toolbox with hammer; (6) blank yellow-dark striped wooden trestle barrier & orange traffic cone. Cheerful & tidy under construction, no characters, no extra text, no ground shadows.',
+  },
   {
     id: 'env_kit_vegas_theater',
     code: 'VGS-04B · KHU 5 NHÀ HÁT DON MAGICO (`env_kit_vegas_theater.jpg`)',

@@ -4,6 +4,19 @@ Ghi nhận đầy đủ mọi đợt thiết kế Art, tài sản hình ảnh v�
 
 ---
 
+## [2026-12-25] — Bổ Sung Bộ Công Trường Đang Xây Căn Cứ `ENV-13 / UNDER CONSTRUCTION` (`env_kit_base_construction.jpg`)
+
+### Đã hoàn thiện
+- **Bảng mẫu 3D nhà đang xây dựng (`src/assets/images/env_kit_base_construction.jpg` — `1536 × 1024`, lưới 3×2 viền xanh ngọc):** Đồng bộ 100% góc nhìn ~50°, viền `#1D1626` và chất liệu gỗ ấm với `forge.png` và `garage.png`, không khí gọn gàng tươi vui đúng cảm giác đang thi công (không đổ nát), hoàn toàn không chữ trên biển/bao/rào chắn:
+  - **Hàng trên (3 hạng mục lớn):** Nhà rèn đang xây (tường đá kem ngang eo, vòm lò đá nguội trống, cột & kèo gỗ trần, ống khói xám tựa tường) · Nhà rương đang xây (khung 4 cột & kèo gỗ trần, mái bạt sọc xanh-kem phủ nửa mái, ván gỗ 1 vách, trống bên trong) · Giàn giáo gỗ 1 tầng & thang ngắn.
+  - **Hàng dưới (3 cụm đạo cụ):** Chồng ván gỗ, chồng gạch & bao xi măng trống · Xe rùa chở cát, xẻng cắm đống cát & hộp đồ nghề có búa · Rào chắn 2 ngựa gỗ thanh sọc vàng-đen trống chữ & cọc giao thông cam-trắng.
+
+### Files đã thêm / chỉnh sửa
+- `src/assets/images/env_kit_base_construction.jpg` (`1536×1024`) *(mới)*
+- `src/art/artData.ts`, `CHANGELOG.md` *(sửa)*
+
+---
+
 ## [2026-12-25] — Hoàn Tất 100% Vùng 2 Las Vegas: Khu 4 Sòng Bạc, Khu 5 Nhà Hát & Nâng Cấp Thẻ Vùng (`vegas.png`)
 
 ### Đã hoàn thiện *(hoàn thành trọn bộ 14/14 hình Vùng 2 Las Vegas + 5 bản vũ khí `_v2` + Chuột Buffet `MF-18`)*
