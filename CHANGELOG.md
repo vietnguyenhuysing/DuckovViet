@@ -4,6 +4,24 @@ Ghi nhận đầy đủ mọi đợt thiết kế Art, tài sản hình ảnh v�
 
 ---
 
+## [2026-12-26] — Bộ Còn Thiếu Đồng Hành (Đợt 1 · 6/12 Hình: Đủ 100% Ưu Tiên 1 + 4 Hình Ưu Tiên 2)
+
+### Đã hoàn thiện *(hoàn tất toàn bộ 6/6 bảng nhân vật đồng hành + khung mảnh ghép + 6 icon kỹ năng đồng hành)*
+- **#1 Bíp — Vịt Phi Công (`src/assets/images/sheet_ally_duck.jpg` — `1024 × 1024`, Ưu tiên 1):** Bảng 5 góc viền xanh ngọc `CP-06 / DUCK PILOT` (vàng chanh, mũ da phi công kính xanh, khăn đỏ san hô, áo khoác da mở, kèn đồng bóng đỏ sau lưng, cánh trống chân tách, không mày giận).
+- **#2 Khung Mảnh Ghép (`game/icons/shard_frame.png` — `512 × 512` RGBA PNG, Ưu tiên 1):** Mảnh ghép 2 mấu (trên, phải) & 2 hõm (trái, dưới), viền trắng–xám trung tính dễ tint theo bậc hiếm, nền ngoài và ruột giữa trong suốt 100% sạch viền halo.
+- **#3 Gai — Nhím Nổi Loạn (`src/assets/images/sheet_ally_hedgehog.jpg` — `1024 × 1024`, Ưu tiên 2):** Bảng 5 góc viền xanh ngọc `CP-03 / HEDGEHOG PUNK` (~20 gai tím chàm chóp cam chĩa sau, gi-lê jean, băng cổ tay đen, cười 1 răng tinh nghịch, không mày giận).
+- **#4 Vôn — Kỳ Giông Thợ Điện (`src/assets/images/sheet_ally_axolotl.jpg` — `1024 × 1024`, Ưu tiên 2):** Bảng 5 góc viền xanh ngọc `CP-04 / AXOLOTL ELECTRICIAN` (da hồng, đúng 6 nhánh mang hồng đậm, quần yếm vàng, kính hàn cyan, găng cao su, bình điện cuộn đồng sau lưng, không tia sét tĩnh).
+- **#5 Sáu Sấu — Cá Sấu Thuyền Trưởng (`src/assets/images/sheet_ally_crocodile.jpg` — `1024 × 1024`, Ưu tiên 2):** Bảng 5 góc **viền vàng Huyền Thoại** `CP-05 / CROCODILE CAPTAIN` (to gấp 1.3× chiều cao & 2× chiều rộng Blak, lông mày trắng vui vẻ, áo khoác hải quân cầu vai vàng, mũ mỏ neo).
+- **#6 Bộ 6 Icon Kỹ Năng Đồng Hành (`src/assets/images/icon_kit_ally_skills.jpg` — `1536 × 1024`, Ưu tiên 2):** Lưới chuẩn 3×2 nền trắng (Bồn tắm quýt, Mai rùa chặn đạn, Quả cầu gai, Sét nhảy 3 bi, 3 Đạn đại bác lửa, 3 Bom cá nóc) kèm **Tile Slicer 3×2** trong Art Bible.
+
+### Files đã thêm / chỉnh sửa
+- `src/assets/images/sheet_ally_duck.jpg`, `src/assets/images/sheet_ally_hedgehog.jpg`, `src/assets/images/sheet_ally_axolotl.jpg`, `src/assets/images/sheet_ally_crocodile.jpg` (`1024×1024`) *(mới)*
+- `src/assets/images/icon_kit_ally_skills.jpg` (`1536×1024`), `src/assets/images/icon_shard_frame_showcase.jpg` (`512×512`) *(mới)*
+- `game/icons/shard_frame.png` (`512×512` RGBA PNG) *(mới)*
+- `src/art/artData.ts`, `CHANGELOG.md` *(sửa)*
+
+---
+
 ## [2026-12-26] — Bộ Đồng Hành, Điểm Danh & Cây Kỹ Năng (Ưu Tiên 1 · 6/14 Hình)
 
 ### Đã hoàn thiện *(trọn bộ 6/6 hình Ưu Tiên 1 sẵn sàng dựng 3D & gắn vào game)*

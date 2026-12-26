@@ -108,6 +108,12 @@ import envKitRecruitPostImg from '../assets/images/env_kit_recruit_post.jpg';
 import iconKitSealSkillsImg from '../assets/images/icon_kit_seal_skills.jpg';
 import envKitSealSkillsImg from '../assets/images/env_kit_seal_skills.jpg';
 import portraitBlakRadioImg from '../assets/images/portrait_blak_radio.jpg';
+import sheetAllyDuckImg from '../assets/images/sheet_ally_duck.jpg';
+import sheetAllyHedgehogImg from '../assets/images/sheet_ally_hedgehog.jpg';
+import sheetAllyAxolotlImg from '../assets/images/sheet_ally_axolotl.jpg';
+import sheetAllyCrocodileImg from '../assets/images/sheet_ally_crocodile.jpg';
+import iconKitAllySkillsImg from '../assets/images/icon_kit_ally_skills.jpg';
+import iconShardFrameShowcaseImg from '../assets/images/icon_shard_frame_showcase.jpg';
 import worldPrisonImg from '../assets/images/topdown_prison_duckov_1798045825653.jpg';
 import worldBaseImg from '../assets/images/topdown_base_duckov_1798045832591.jpg';
 import worldMexicoImg from '../assets/images/animo_seal_mexico_1798045464473.jpg';
@@ -321,6 +327,110 @@ export const MASTER_DIRECTION_A_BOARD: ConceptBoard = {
 };
 
 export const TURNAROUND_BOARDS: ConceptBoard[] = [
+  {
+    id: 'sheet_cp06_duck_pilot',
+    code: 'CP-06 / DUCK PILOT · BÍP — VỊT PHI CÔNG (`sheet_ally_duck`)',
+    title: 'Bíp (Vịt Phi Công Kèn Báo Động) — 5 Góc Dựng 3D · Tay Trống · Chân Tách',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Lông vàng chanh #FFD93B, mỏ cam cười tươi, mũ da phi công kính xanh, khăn đỏ san hô & kèn đồng bóng đỏ sau lưng.',
+    aspect: '1:1',
+    targetSize: '1024 × 1024 JPG',
+    imageUrl: sheetAllyDuckImg,
+    category: 'turnaround',
+    faction: 'ally',
+    roleTag: 'Đồng Hành Tăng Tốc / Gọi Kèn Báo Động · Nhỏ Nhắn Lanh Chanh · Không Mày Giận',
+    summary:
+      'Chú vịt phi công nhỏ nhắn, lanh chanh và siêu ồn ào: lông vàng chanh sáng (`#FFD93B`), mỏ cam mở rộng cười tươi, 3 chỏm lông sau đầu, đội mũ phi công da nâu đẩy kính xanh lên trán, khăn cổ đỏ san hô (`#E4576A`), áo khoác da mở vạt và chiếc kèn đồng lớn bóng bóp đỏ đeo chéo sau lưng hướng loa lên trên.',
+    pros: [
+      'Góc TOP siêu rõ nét cho camera 65°: nổi bật ngay mũ phi công, cặp kính xanh, mỏ cam và chiếc kèn đồng bóng đỏ lớn vắt sau lưng.',
+      'Hai cánh tròn kiểu găng tay để trống hoàn toàn, tách khỏi thân và hai chân màng cam tách rõ trên cả 5 góc xoay.',
+      'Biểu cảm hồn nhiên thân thiện tuyệt đối, hoàn toàn không có lông mày giận của phe Mafia.',
+    ],
+    honestFlaws: [
+      'Ở góc TOP và 3/4 VIEW miệng loa kèn hướng sang bên phải người vịt (khớp 100% với BACK), còn ở FRONT/SIDE loa kèn nằm bên phải camera — khi dựng 3D khóa cố định dây đeo kèn chéo 1 chiều chuẩn theo BACK & TOP.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/sheet_ally_duck.jpg (`1024×1024`) · Thấp hơn Mèo Blak một chút · Tách mesh kèn đồng sau lưng để rung/nhảy khi kích hoạt kỹ năng Kèn Báo Động.',
+    promptUsed:
+      'Clean orthographic character turnaround sheet on pure white background, 1024x1024, 5-panel teal-framed layout with header "CP-06 / DUCK PILOT". Lively small young duck pilot standing upright: bright lemon yellow feathers (#FFD93B), cheerful wide orange beak (#FF8A3D), brown leather pilot cap with light-blue goggles pushed up on forehead, coral red scarf (#E4576A), open brown leather jacket, big matte brass horn with red rubber ball slung on back pointing up, empty rounded mitten wings away from body, orange webbed feet apart, no angry eyebrows.',
+  },
+  {
+    id: 'sheet_cp03_hedgehog_punk',
+    code: 'CP-03 / HEDGEHOG PUNK · GAI — NHÍM NỔI LOẠN (`sheet_ally_hedgehog`)',
+    title: 'Gai (Nhím Đâm Gai) — 5 Góc Dựng 3D · 20 Gai Tím Chàm Chóp Cam & Áo Gi-lê Denim',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Mặt kem cười nhếch 1 răng nhỏ, ~20 gai tím chàm #3C3A78 chóp cam #FF8A3D chĩa sau, gi-lê jean xanh & băng cổ tay đen.',
+    aspect: '1:1',
+    targetSize: '1024 × 1024 JPG',
+    imageUrl: sheetAllyHedgehogImg,
+    category: 'turnaround',
+    faction: 'ally',
+    roleTag: 'Đồng Hành Bắn Gai Xung Quanh · Nhỏ Gọn Gan Dạ · Tay Trống · Chân Tách',
+    summary:
+      'Chú nhím nhỏ nhưng gan dạ: mặt và bụng màu kem, mắt xanh dương tươi, cười tinh nghịch lộ 1 chiếc răng nhỏ (lông mày vui vẻ, không mày giận), nguyên đầu và lưng phủ ~20 chiếc gai lớn đơn giản màu tím chàm đậm (`#3C3A78`) chóp cam sáng (`#FF8A3D`) chĩa về sau, mặc áo gi-lê jean không tay và đeo băng cổ tay đen.',
+    pros: [
+      'Góc TOP và BACK đạt điểm tuyệt đối: nguyên cụm gai tím chàm chóp cam rực rỡ nhận diện từ trên xuống không thể nhầm với bất kỳ nhân vật nào.',
+      'Hai tay trống tách khỏi thân, hai chân tách rõ và đồng nhất 100% số lượng gai & quần áo trên cả 5 khung hình.',
+      'Hoàn toàn không mày giận, không vũ khí cầm tay, giữ nét lém lỉnh đáng yêu của phe đồng minh.',
+    ],
+    honestFlaws: [
+      'Không có lỗi không gian hay tỷ lệ; sẵn sàng dựng 3D trực tiếp.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/sheet_ally_hedgehog.jpg (`1024×1024`) · Thấp hơn Mèo Blak một chút · Tận dụng hình dáng cụm gai lưng cho hoạt ảnh cuộn tròn phóng gai.',
+    promptUsed:
+      'Clean orthographic character turnaround sheet on pure white background, 1024x1024, 5-panel teal-framed layout with header "CP-03 / HEDGEHOG PUNK". Small fearless young hedgehog standing upright: cream face/belly, bright blue eyes, cheeky one-sided grin with one tooth, friendly eyebrows (no angry brows), ~20 big thick dark indigo spikes (#3C3A78) with bright orange tips (#FF8A3D) pointing back, sleeveless denim vest, black wristbands, empty hands away from body, legs apart.',
+  },
+  {
+    id: 'sheet_cp04_axolotl_electrician',
+    code: 'CP-04 / AXOLOTL ELECTRICIAN · VÔN — KỲ GIÔNG THỢ ĐIỆN (`sheet_ally_axolotl`)',
+    title: 'Vôn (Kỳ Giông Thợ Điện) — 5 Góc Dựng 3D · 6 Nhánh Mang Hồng Đậm & Ba-Lô Cuộn Đồng',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Da hồng nhạt #F7A8BE, 6 mang #C93C78, quần yếm vàng #FACC15, kính hàn cyan, găng cao su & ắc quy cuộn đồng sau lưng.',
+    aspect: '1:1',
+    targetSize: '1024 × 1024 JPG',
+    imageUrl: sheetAllyAxolotlImg,
+    category: 'turnaround',
+    faction: 'ally',
+    roleTag: 'Đồng Hành Hệ Điện (Giật Sét Lan) · Tay Trống · Chân Tách · Không Tia Sét Tĩnh',
+    summary:
+      'Chú kỳ giông thợ điện hiền lành tò mò của cả đội: da hồng mềm (`#F7A8BE`), đầu tròn dẹt rộng, mắt đen nhỏ xa nhau cười rạng rỡ, **đúng 6 nhánh mang hồng đậm (`#C93C78`)** chia 3 nhánh mỗi bên, đuôi dẹt có vây dài, mặc quần yếm thợ vàng (`#FACC15`), kính hàn tròn mắt xanh cyan trên trán, găng tay cao su đen và ba-lô bình điện xám gắn 1 cuộn dây đồng trên lưng.',
+    pros: [
+      'Góc TOP có silhouette 10/10 độc nhất vô nhị: 6 nhánh mang xòe hai bên, cặp kính hàn cyan, cuộn dây đồng sau lưng và chiếc đuôi hồng dài.',
+      'Đồng bộ hình học chính xác 100% trên cả 5 góc FRONT · BACK · SIDE · TOP · 3/4 VIEW.',
+      'Hoàn toàn không vẽ tia sét/lửa điện tĩnh, hai bàn tay găng cao su trống tách thân dễ gắn súng điện.',
+    ],
+    honestFlaws: [
+      'Không có lỗi không gian; khi dựng 3D có thể gắn thêm 1 xương mềm cho đuôi kỳ giông vẫy nhẹ lúc chạy.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/sheet_ally_axolotl.jpg (`1024×1024`) · Dùng chung rig 2 chân ngắn + socket phát hiệu ứng tia sét từ cuộn đồng trên lưng.',
+    promptUsed:
+      'Clean orthographic character turnaround sheet on pure white background, 1024x1024, 5-panel teal-framed layout with header "CP-04 / AXOLOTL ELECTRICIAN". Cute curious axolotl electrician standing upright: soft pink skin (#F7A8BE), wide flat round head, small far-apart black eyes, happy smile, 3 thick dark magenta gill branches per side (#C93C78), long flat finned tail, yellow work overalls (#FACC15), round cyan welding goggles on forehead, dark rubber gloves, grey battery pack with copper coil on back, empty hands away from body, legs apart, no sparks.',
+  },
+  {
+    id: 'sheet_cp05_crocodile_captain',
+    code: 'CP-05 / CROCODILE CAPTAIN · SÁU SẤU — THUYỀN TRƯỞNG HUYỀN THOẠI (`sheet_ally_crocodile`)',
+    title: 'Sáu Sấu (Cá Sấu Thuyền Trưởng) — 5 Góc Dựng 3D · Khung Viền Vàng Bậc Huyền Thoại',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Cao 1.3× & rộng 2× Blak · Da xanh #3E8E5A, lông mày trắng vui vẻ, áo khoác hải quân #27407A cầu vai vàng & mũ mỏ neo.',
+    aspect: '1:1',
+    targetSize: '1024 × 1024 JPG',
+    imageUrl: sheetAllyCrocodileImg,
+    category: 'turnaround',
+    faction: 'ally',
+    roleTag: 'Đồng Hành Huyền Thoại (Cỡ Lớn · Gọi Pháo Đại Bác) · Hiền Lành Hào Sảng',
+    summary:
+      'Đồng hành bậc Huyền Thoại to lớn nhất đội (khung viền vàng nổi bật): ông chú cá sấu thuyền trưởng vui tính cao gấp 1.3× và rộng gấp 2× Mèo Blak — da xanh đậm (`#3E8E5A`), bụng vàng xanh, mõm rộng cười hả hê, mắt hổ phách ấm, lông mày trắng rậm thân thiện (không giận dữ), hàng gai tam giác chạy dọc sống lưng đến đuôi, khoác áo thuyền trưởng xanh hải quân (`#27407A`) mở ngực có cúc vàng + cầu vai tua vàng và đội mũ trắng–xanh gắn 1 mỏ neo vàng.',
+    pros: [
+      'Thần thái thuyền trưởng hiền lành hào sảng cực kỳ khác biệt — hoàn toàn không bị nhầm với Boss Mafia dù thân hình to lớn.',
+      'Góc TOP siêu rõ: đỉnh mũ thuyền trưởng trắng, mõm cá sấu dài, hai cầu vai tua vàng lớn và hàng gai đuôi.',
+      'Hai tay trống tách khỏi thân, hai chân đứng tách vững chãi, không cầm vũ khí hay tẩu thuốc.',
+    ],
+    honestFlaws: [
+      'Không có lỗi bố cục hay hình học; sẵn sàng dựng 3D trực tiếp ở hệ số kích thước 1.3×.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/sheet_ally_crocodile.jpg (`1024×1024`) · Cao ~1.3× & rộng ~2× Mèo Blak · Thêm xương phụ cho đuôi lớn & 2 vạt áo khoác.',
+    promptUsed:
+      'Clean orthographic character turnaround sheet on pure white background, 1024x1024, 5-panel GOLDEN-framed layout with header "CP-05 / CROCODILE CAPTAIN". Big jolly old crocodile sea captain (~1.3x taller, 2x wider than cat): deep green skin (#3E8E5A), lighter yellow-green belly, long wide laughing snout, warm amber eyes, friendly raised thick white eyebrows, triangular plates down back and thick tail, open navy captain coat (#27407A) with gold buttons and golden shoulder pads, white & navy captain cap with golden anchor, empty hands away from body, legs apart, no weapons/pipe.',
+  },
   {
     id: 'sheet_cp01_capybara_medic',
     code: 'CP-01 / CAPYBARA MEDIC · BƠ — CHUỘT LANG NƯỚC (`sheet_ally_capybara`)',
@@ -2217,6 +2327,71 @@ export const WEAPON_BOARDS: ConceptBoard[] = [
 ];
 
 export const WORLD_BOARDS: ConceptBoard[] = [
+  {
+    id: 'icon_shard_frame',
+    code: 'UI-ICON · KHUNG MẢNH GHÉP ĐỒNG HÀNH (`game/icons/shard_frame.png`)',
+    title: 'Khung Mảnh Ghép Rỗng Ruột — Trắng Xám Dễ Nhuộm Màu Theo Bậc (`512 × 512 RGBA PNG`)',
+    subtitle: '1 mấu tròn trên · 1 mấu tròn phải · 1 hõm tròn trái · 1 hõm tròn dưới · Ruột vuông cắt rỗng trong suốt 100% để đặt chân dung đồng hành vào giữa.',
+    aspect: '1:1',
+    targetSize: '512 × 512 RGBA PNG',
+    imageUrl: iconShardFrameShowcaseImg,
+    category: 'world',
+    assetItems: [
+      'File game: game/icons/shard_frame.png (`512 × 512 PNG32` nền ngoài & ruột giữa đều trong suốt 100%, đã kiểm tra trên nền tối sạch bóng 0 viền thừa)',
+      'Đúng chuẩn mảnh ghép: 1 mấu lồi trên + 1 mấu lồi phải + 1 hõm lõm trái + 1 hõm lõm dưới, viền ngoài `#1D1626` dày & viền ruột trong mảnh hơn',
+      'Thuần tông trắng–xám trung tính (vát sáng góc trên trái, bóng xám nhẹ góc dưới phải) để game nhân màu (tint) sang Xám / Xanh Lá / Xanh Dương / Tím / Vàng theo độ hiếm',
+    ],
+    summary:
+      'Icon khung mảnh ghép dùng chung cho hệ thống thu thập mảnh của toàn bộ đồng hành (`game/icons/shard_frame.png`, `512 × 512` PNG nền trong suốt cả bên ngoài lẫn ruột giữa). Ảnh minh họa bên trên được đặt trên nền tối để kiểm chứng độ sắc nét viền ngoài & lỗ khoét giữa.',
+    pros: [
+      'Tách alpha bằng phương pháp chroma-key chuẩn xác đến từng pixel — viền `#1D1626` sắc nét, ruột rỗng 100% và sắc độ hoàn toàn trung tính (không ám màu) để tint mọi bậc hiếm đều đẹp.',
+      'Đọc cực rõ kể cả khi thu nhỏ về `48px` trên thẻ mảnh và hiệu ứng bay mảnh từ thùng dù.',
+    ],
+    honestFlaws: [
+      'Không có lỗi cắt nền hay ám màu; sẵn sàng gắn trực tiếp vào UI mảnh ghép.',
+    ],
+    promptUsed:
+      'Single game icon 512x512 transparent background (chroma-keyed & despilled to pure PNG32 RGBA): chunky front-facing jigsaw puzzle piece frame with top knob, right knob, left notch, bottom notch, wide neutral light grey-white beveled rim, completely cut-out hollow transparent middle, thick outer #1D1626 outline and thinner inner outline, zero text/sparkles/glow.',
+  },
+  {
+    id: 'icon_kit_ally_skills',
+    code: 'ALLY-SKILLS · BỘ 6 ICON KỸ NĂNG ĐỒNG HÀNH (`icon_kit_ally_skills` · LƯỚI 3×2)',
+    title: '6 Icon Kỹ Năng Chủ Động Đồng Hành — Lưới 3×2 Chuẩn Cắt Ô (`1536 × 1024`)',
+    subtitle: 'Hàng trên: Bồn Tắm Quýt (Bơ) · Mai Rùa Chặn Đạn (Mai) · Quả Cầu Gai (Gai) · Hàng dưới: Sét Giật 3 Bi (Vôn) · Mưa Đạn Pháo (Sáu Sấu) · Mưa Bom Cá Nóc (Blak).',
+    aspect: '16:9',
+    targetSize: '1536 × 1024 JPG (3×2)',
+    imageUrl: iconKitAllySkillsImg,
+    category: 'world',
+    tileSliceSpec: {
+      cols: 3,
+      rows: 2,
+      insetPx: 6,
+      tiles: [
+        { id: 'ally_capybara_bath', label: '1 · Bơ · Bồn Tắm Quýt', filename: 'ally_skill_01_capybara_bath.png' },
+        { id: 'ally_turtle_shell', label: '2 · Mai · Rụt Mai Rùa', filename: 'ally_skill_02_turtle_shell.png' },
+        { id: 'ally_hedgehog_spikes', label: '3 · Gai · Bắn Gai Tròn', filename: 'ally_skill_03_hedgehog_spikes.png' },
+        { id: 'ally_axolotl_chain', label: '4 · Vôn · Sét Nhảy 3 Mục Tiêu', filename: 'ally_skill_04_axolotl_chain.png' },
+        { id: 'ally_croc_barrage', label: '5 · Sáu Sấu · Mưa Đại Bác', filename: 'ally_skill_05_croc_barrage.png' },
+        { id: 'ally_blak_fishbombs', label: '6 · Blak · 3 Bom Cá Nóc', filename: 'ally_skill_06_blak_fishbombs.png' },
+      ],
+    },
+    assetItems: [
+      'Hàng trên (1 → 3): (1) Bồn tắm gỗ tròn đầy nước xanh nhạt thả 1 quả quýt cam & 2 vệt hơi nước (Bơ) · (2) Mai rùa xanh cổ vịt đóng kín viền kem dày kèm 3 vệt va đập vàng (Mai) · (3) Quả cầu gai tím chàm chóp cam cuộn tròn có gai văng ra xung quanh (Gai)',
+      'Hàng dưới (4 → 6): (4) Tia sét vàng dày nhảy zíc-zắc qua 3 viên bi xám tròn (Vôn) · (5) 3 viên đạn đại bác đen rơi xuống kéo đuôi lửa cam ngắn (Sáu Sấu) · (6) 3 quả bom cá nóc giống hệt `fish_bomb.png` rơi theo hàng xiên cháy ngòi (Blak)',
+    ],
+    summary:
+      'Trọn bộ **6 icon kỹ năng của 6 đồng hành** (Bơ · Mai · Gai · Vôn · Sáu Sấu · Blak) xếp chuẩn lưới **3 cột × 2 hàng** (`1536 × 1024`) trên nền trắng sạch, đồng bộ 100% độ dày viền và màu sắc của `game/icons/fish_bomb.png`. Tích hợp sẵn **Tile Slicer 3×2** cắt rời từng icon ngay trong Art Bible.',
+    pros: [
+      'Mỗi icon là 1 hình khối lớn siêu rõ ràng, nhìn ở cỡ `48px` nhận ngay kỹ năng của đồng hành nào.',
+      'Ba quả bom cá nóc ở ô #6 khớp như bản sao với `game/icons/fish_bomb.png` đang chạy trong game.',
+      'Lưới 3×2 đều đẹp trên nền trắng thuần, hoàn toàn không khung, không chữ, không bóng đổ.',
+    ],
+    honestFlaws: [
+      'Không có lỗi bố cục; sẵn sàng cắt lưới 3×2 trực tiếp.',
+    ],
+    promptUsed:
+      'Game icon sheet on pure white background, 1536x1024, 3x2 equal centered cells, no frames/labels/text, matching fish_bomb.png & icon_kit_main.jpg: (1) wooden bath tub with light blue water, orange tangerine & steam, (2) closed dark teal turtle shell with cream rim & 3 yellow impact lines, (3) curled indigo-orange spike ball firing spikes, (4) thick yellow lightning bolt jumping through 3 grey balls, (5) 3 falling black cannonballs with short orange flames, (6) 3 attached fish bombs falling in slanted row with burning fuses.',
+  },
   {
     id: 'env_kit_recruit_post',
     code: 'ENV-14 / RECRUIT POST · TRẠM CHIÊU MỘ CỦA BLAK (`env_kit_recruit_post`)',
