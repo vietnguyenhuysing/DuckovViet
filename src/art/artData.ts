@@ -94,6 +94,8 @@ import envKitVegasStripImg from '../assets/images/env_kit_vegas_strip.jpg';
 import envKitVegasPoolImg from '../assets/images/env_kit_vegas_pool.jpg';
 import envKitVegasExplosivesImg from '../assets/images/env_kit_vegas_explosives.jpg';
 import tileKitVegasImg from '../assets/images/tile_kit_vegas.jpg';
+import envKitVegasCasinoImg from '../assets/images/env_kit_vegas_casino.jpg';
+import envKitVegasTheaterImg from '../assets/images/env_kit_vegas_theater.jpg';
 import worldPrisonImg from '../assets/images/topdown_prison_duckov_1798045825653.jpg';
 import worldBaseImg from '../assets/images/topdown_base_duckov_1798045832591.jpg';
 import worldMexicoImg from '../assets/images/animo_seal_mexico_1798045464473.jpg';
@@ -1982,6 +1984,58 @@ export const WEAPON_BOARDS: ConceptBoard[] = [
 
 export const WORLD_BOARDS: ConceptBoard[] = [
   {
+    id: 'env_kit_vegas_theater',
+    code: 'VGS-04B · KHU 5 NHÀ HÁT DON MAGICO (`env_kit_vegas_theater.jpg`)',
+    title: 'Khu 5: Nhà Hát Don Magico — 10 Đạo Cụ Sân Khấu Đấu Trùm Lưới 5×2 (`1376 × 768`)',
+    subtitle: 'Nón chóp cao khổng lồ úp ngược (nguyên & rách hông) · Rèm sân khấu đỏ · Hộp cưa đôi có bánh xe · Đèn pha chân 3 · Góc sàn gỗ đèn chân · 3 ghế rạp · Lồng chim vàng mở · Chồng 3 rương sao · Két tròn hé cửa.',
+    aspect: '16:9',
+    targetSize: '1376 × 768 JPG (5×2)',
+    imageUrl: envKitVegasTheaterImg,
+    category: 'world',
+    assetItems: [
+      'Hàng 1: Nón chóp cao đen băng đỏ khổng lồ úp ngược (đủ to cho Boss hổ trắng chui vào) · Đúng chiếc nón đó bị xé toạc bên hông · Rèm sân khấu đỏ vén gọn trên thanh vàng · Hộp ảo thuật cưa đôi màu tím gắn sao vàng có bánh xe · Đèn pha sân khấu trên chân ba (không vẽ tia sáng)',
+      'Hàng 2: Mảnh góc sàn sân khấu gỗ có bậc thấp & dãy đèn chân · Hàng 3 ghế nhà hát đỏ ngang eo · Lồng chim tròn bằng vàng mở cửa trống rỗng · Chồng 3 rương du lịch dán hình sao (không chữ) · Két sắt tròn có tay quay vàng hé cửa',
+    ],
+    summary:
+      'Trọn bộ 10 đạo cụ đấu trường Trùm Cuối Khu 5 (Nhà Hát Don Magico), lưới 5×2 cực gọn trên nền trắng sạch bóng. Cặp nón chóp cao đen băng đỏ khổng lồ ở trạng thái nguyên vẹn và rách toạc khớp tỷ lệ tuyệt đối với thân hình Boss Hổ Trắng Don Magico (`MF-17`).',
+    pros: [
+      'Đủ chính xác 10/10 vật thể trên lưới 5×2 thoáng đều, hoàn toàn không chữ số, không tia sáng tĩnh và không chồng lấn.',
+      'Hai trạng thái nón chóp cao khổng lồ (úp ngược nguyên & xé rách hông) đồng bộ kích thước và phối màu 100%, dùng trực tiếp cho cơ chế Boss chui nón & bắn vỡ nón.',
+      'Bảng màu đỏ thẫm – tím đậm – vàng kim sang trọng đồng nhất tuyệt đối với Khu 4 Sòng Bạc.',
+    ],
+    honestFlaws: [
+      'Không có lỗi bố cục hay thừa chữ; toàn bộ 10 món tách rời sắc nét sẵn sàng dựng 3D.',
+    ],
+    promptUsed:
+      'Environment prop sheet 1376x768, 5x2 grid matching env_kit_arena style: magician theater stage (rich crimson, dark violet, gold). Row 1: giant upside-down black top hat with crimson band, same giant hat torn open at side, crimson stage curtain drawn on golden rail, tall purple sawing-trick box with gold stars on wheels, black stage spotlight on tripod (no beam); Row 2: wooden stage floor corner with footlights, row of 3 crimson theater seats, big open empty golden birdcage, stack of 3 star-stickered travel trunks (no text), round steel safe with gold wheel door ajar.',
+  },
+  {
+    id: 'env_kit_vegas_casino',
+    code: 'VGS-04A · KHU 4 SÒNG BẠC VẬN ĐỎ (`env_kit_vegas_casino.jpg`)',
+    title: 'Khu 4: Sòng Bạc Vận Đỏ — 10 Đạo Cụ Trong Nhà Lưới 5×2 (`1376 × 768`)',
+    subtitle: 'Máy đánh bạc cá-sò-sao (nguyên & vỡ tung xu vàng) · Dãy 3 máy · Bàn bài bán nguyệt · Bàn cò quay đỏ-đen · Quầy thu ngân · Ghế nhung ôm cột vàng · Vách ngăn đỏ · Chồng phỉnh đổ · Cửa két mở.',
+    aspect: '16:9',
+    targetSize: '1376 × 768 JPG (5×2)',
+    imageUrl: envKitVegasCasinoImg,
+    category: 'world',
+    assetItems: [
+      'Hàng 1: Máy đánh bạc đỏ-vàng có cần gạt (3 cuộn chỉ vẽ cá, vỏ sò & sao — không chữ số) · Đúng máy đó bị đập vỡ tung xu vàng tràn ra · Dãy 3 máy đánh bạc sát nhau · Bàn bài bán nguyệt nỉ xanh (bài chỉ vẽ hình thoi đỏ) & chồng phỉnh · Bàn cò quay tròn xen kẽ ô đỏ-đen (không số)',
+      'Hàng 2: Quầy thu ngân sòng bạc có song sắt vàng trống chữ · Ghế sofa nhung đỏ tròn ôm trụ cột vàng · Vách ngăn đỏ thấp có lan can vàng · Chồng phỉnh casino khổng lồ bị đổ ngang eo (không chữ số) · Khung cửa két thép gắn tường mở toang',
+    ],
+    summary:
+      'Trọn bộ 10 đạo cụ trong nhà cho Khu 4 (Sòng Bạc Vận Đỏ), đã sắp gọn thành lưới 5×2 đồng nhất hoàn toàn với 4 khu còn lại. Bao gồm đầy đủ cặp máy đánh bạc nguyên vẹn và bản vỡ bung xu vàng để làm thùng đồ bắn vỡ ngay trong trận.',
+    pros: [
+      'Sạch chữ và số 100% trên cả 3 cuộn máy đánh bạc (chỉ vẽ cá · vỏ sò · sao), mặt bài (chỉ vẽ thoi đỏ), bàn cò quay, quầy thu ngân và phỉnh casino khổng lồ.',
+      'Bản máy đánh bạc vỡ khớp 100% thiết kế bản nguyên vẹn với nắp vỡ bung và đồng xu vàng văng tung tóe.',
+      'Tất cả 10 đạo cụ tách bạch tuyệt đối trên nền trắng `1376 × 768`, không chồng lấn hay sót mảnh thừa.',
+    ],
+    honestFlaws: [
+      'Không có lỗi bố cục; toàn bộ 10 đạo cụ đồng nhất góc nhìn isometric 3/4 và tỷ lệ chắn đạn ngang eo.',
+    ],
+    promptUsed:
+      'Environment prop sheet 1376x768, 5x2 grid matching env_kit_arena style: grand casino interior (crimson, dark violet, gold). Row 1: chunky crimson & gold slot machine with fish/shell/star reels (no text/numbers), same slot machine smashed open spilling gold coins, row of 3 slot machines, half-round green felt card table with red-diamond cards & chips, round roulette wheel table in crimson/black wedges (no numbers); Row 2: blank cashier booth with golden bars, round velvet sofa around golden pillar, low crimson partition wall with golden rail, toppled stack of giant casino chips (no numbers), open steel bank vault door in wall piece.',
+  },
+  {
     id: 'tile_kit_vegas',
     code: 'VGS-06 · BỘ 9 Ô NỀN SEAMLESS LAS VEGAS (`tile_kit_vegas.jpg` · `1536 × 1536`)',
     title: 'Ô Nền Vùng 2 Las Vegas — 9 Ô Vuông 3×3 Nhìn Thẳng 90° (Hỗ Trợ Cắt Ô Trực Tiếp)',
@@ -2151,7 +2205,7 @@ export const WORLD_BOARDS: ConceptBoard[] = [
       'Hoàn toàn không có nhân vật, thú, thương hiệu thật hay chữ viết.',
     ],
     honestFlaws: [
-      'Góc trên bên trái ảnh bị bám một cụm hầm mỏ/đường ray theo ảnh mẫu `mexico.png` — có thể vẽ lại bản v2 bỏ hẳn cụm hầm mỏ này cùng đợt 2 tấm cuối (Sòng bạc & Nhà hát) nếu bạn muốn thuần Las Vegas 100%.',
+      'Đã nâng cấp lên bản v2 xóa sạch cụm hầm mỏ góc trên trái và thay bằng đường chân trời cao ốc neon + biển hồng hạc đêm thuần Las Vegas 100%, giữ trọn bố cục 5 khu và dải đáy tối cho tên vùng.',
     ],
     promptUsed:
       'Wide region card illustration 1600x900 matching game/regions/mexico.png style: desert gambling city at midnight from high 3/4 angle, road from shabby motel with broken blank neon sign along wet palm boulevard & fountain past turquoise pool with giant yellow rubber duck to golden-dome casino topped by crimson-curtain top-hat theater, blue pickup truck driving right, big moon, dark red horizon mountains, calm darker bottom fifth, no text, no characters.',

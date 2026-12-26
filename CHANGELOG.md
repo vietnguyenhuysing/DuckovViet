@@ -4,6 +4,20 @@ Ghi nhận đầy đủ mọi đợt thiết kế Art, tài sản hình ảnh v�
 
 ---
 
+## [2026-12-25] — Hoàn Tất 100% Vùng 2 Las Vegas: Khu 4 Sòng Bạc, Khu 5 Nhà Hát & Nâng Cấp Thẻ Vùng (`vegas.png`)
+
+### Đã hoàn thiện *(hoàn thành trọn bộ 14/14 hình Vùng 2 Las Vegas + 5 bản vũ khí `_v2` + Chuột Buffet `MF-18`)*
+- **#11 Khu 4 Sòng Bạc Vận Đỏ (`src/assets/images/env_kit_vegas_casino.jpg` — `1376 × 768`):** Đủ 10 đạo cụ trong nhà lưới 5×2 sạch chữ số (máy đánh bạc cá–sò–sao nguyên & bản vỡ bung xu vàng, dãy 3 máy, bàn bài bán nguyệt thoi đỏ, bàn cò quay đỏ–đen không số, quầy thu ngân song vàng, ghế nhung ôm cột vàng, vách ngăn đỏ, chồng phỉnh khổng lồ đổ, khung cửa két mở).
+- **#12 Khu 5 Nhà Hát Don Magico (`src/assets/images/env_kit_vegas_theater.jpg` — `1376 × 768`):** Đủ 10 đạo cụ sân khấu lưới 5×2 (nón chóp cao đen băng đỏ khổng lồ úp ngược nguyên & rách hông, rèm đỏ vén thanh vàng, hộp cưa đôi tím gắn sao có bánh xe, đèn pha chân ba không tia sáng, góc sàn gỗ đèn chân, 3 ghế nhà hát đỏ, lồng chim vàng mở trống, chồng 3 rương sao không chữ, két tròn tay quay vàng hé cửa).
+- **Nâng cấp #7 Thẻ chọn vùng Las Vegas (`game/regions/vegas.png` — `1600 × 900 PNG` & `src/assets/images/region_vegas.jpg`):** Xóa bỏ hoàn toàn cụm hầm mỏ bám từ ảnh mẫu Mexico ở góc trên trái, thay bằng đường chân trời cao ốc neon hồng–xanh ngọc + biển hồng hạc đêm thuần Las Vegas 100%.
+
+### Files đã thêm / ghi đè / chỉnh sửa
+- `src/assets/images/env_kit_vegas_casino.jpg` (`1376×768`), `src/assets/images/env_kit_vegas_theater.jpg` (`1376×768`) *(mới)*
+- `game/regions/vegas.png` (`1600×900` PNG), `src/assets/images/region_vegas.jpg` *(ghi đè bản sạch thuần Las Vegas)*
+- `src/art/artData.ts`, `CHANGELOG.md` *(sửa)*
+
+---
+
 ## [2026-12-25] — Vùng 2 Las Vegas (Ưu Tiên 2 · Đợt 1): 6/8 Hình Bối Cảnh, Thẻ Vùng, Đồ Nổ & Ô Nền
 
 ### Đã hoàn thiện *(đủ trọn bộ dựng ngay Khu 1 + Khu 2 + Khu 3 + Thẻ vùng)*
