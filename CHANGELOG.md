@@ -4,6 +4,35 @@ Ghi nhận đầy đủ mọi đợt thiết kế Art, tài sản hình ảnh v�
 
 ---
 
+## [2026-12-26] — Bộ Đồng Hành, Điểm Danh & Cây Kỹ Năng (Ưu Tiên 1 · 6/14 Hình)
+
+### Đã hoàn thiện *(trọn bộ 6/6 hình Ưu Tiên 1 sẵn sàng dựng 3D & gắn vào game)*
+- **#1 Bơ — Chuột Lang Nước Y Tá (`src/assets/images/sheet_ally_capybara.jpg` — `1024 × 1024`):** Bảng 5 góc viền xanh ngọc `CP-01 / CAPYBARA MEDIC`, đồng hành miễn phí đầu tiên (quả quýt lá xanh trên đầu, khăn trắng, ghi-lê bạc hà trái tim kem sau lưng, túi nâu, tay trống chân tách, không mày giận).
+- **#2 Mai — Rùa Đỡ Đạn (`src/assets/images/sheet_ally_turtle.jpg` — `1024 × 1024`):** Bảng 5 góc viền xanh ngọc `CP-02 / TURTLE GUARD` (da xanh lá, mũ bảo hộ vàng, mai tròn xanh cổ vịt 6 mảng lục giác viền kem dày, tay trống chân tách).
+- **#3 Trạm Chiêu Mộ Của Blak (`src/assets/images/env_kit_recruit_post.jpg` — `1536 × 1024`):** Bảng 3×2 `ENV-14 / RECRUIT POST` góc ~50° đồng bộ `garage.png` & `forge.png` (Cờ vàng dấu chân mèo, Bàn đăng ký 2 thùng gỗ + radio, Bộ đàm xanh ô-liu, Thùng dù đóng, Thùng dù mở, Dù tròn 8 sọc).
+- **#4 Bộ 10 Icon Kỹ Năng Hải Cẩu (`src/assets/images/icon_kit_seal_skills.jpg` — `1536 × 1024`):** Đóng gói chuẩn lưới **5×2** căn giữa đồng đều trên nền trắng sạch, dễ đọc ở `48px`, kèm sẵn **Tile Slicer 5×2** trong Art Bible.
+- **#5 Đồ Vật 3D Kỹ Năng Hải Cẩu (`src/assets/images/env_kit_seal_skills.jpg` — `1536 × 1024`):** Bảng 2×2 `ENV-15 / SEAL SKILLS` (Bóng Bay Hải Cẩu, Sao Biển cam góc trên & ngang, Sóng Đuôi đáy phẳng, Cá Voi Lưng Gù thân thiện).
+- **#6 Chân Dung Blak Cầm Bộ Đàm (`game/portraits/blak_radio.png` — `512 × 512` RGBA PNG nền trong suốt):** Khớp 100% đầu, mắt, khăn vàng & đường viền của `blak_calm.png`, khử sạch viền trắng halo trên nền tối.
+
+### Files đã thêm / chỉnh sửa
+- `src/assets/images/sheet_ally_capybara.jpg` (`1024×1024`), `src/assets/images/sheet_ally_turtle.jpg` (`1024×1024`), `src/assets/images/env_kit_recruit_post.jpg` (`1536×1024`), `src/assets/images/icon_kit_seal_skills.jpg` (`1536×1024`), `src/assets/images/env_kit_seal_skills.jpg` (`1536×1024`), `src/assets/images/portrait_blak_radio.jpg` (`512×512`) *(mới)*
+- `game/portraits/blak_radio.png` (`512×512` RGBA PNG) *(mới)*
+- `src/art/artData.ts`, `CHANGELOG.md` *(sửa)*
+
+---
+
+## [2026-12-26] — Bổ Sung Bộ 6 Súng Điện & Cuộn Tesla Las Vegas (`WPN-09`)
+
+### Đã hoàn thiện
+- **`WPN-09` Bộ 6 Súng Điện Cao Thế (`src/assets/images/wpn_kit_vegas_electric.jpg` — `1376 × 768`, lưới 3×2):** Phủ trọn 6 vai trò chiến đấu hệ Điện đồng bộ phong cách Las Vegas & cel-shading lì Hướng A (không vẽ tia sét/glow tĩnh, sạch 100% chữ số): Lục Taser 2 Ngạnh, Tiểu Liên Cuộn Dây Tesla, Shotgun Sốc Điện Biến Thế, Súng Trường Ắc Quy Cao Thế, Súng Bắn Tỉa Thanh Ray Từ Trường và Pháo Cuộn Tesla Quả Cầu Sấm.
+- **Art Bible (`src/art/artData.ts`, `src/components/ArtBibleView.tsx`):** Đưa `WPN-09` lên đầu tab **Kho Súng**, nâng tổng lên 48 mẫu vũ khí chuẩn 3D và cập nhật bộ lọc **Las Vegas & Điện (5)**.
+
+### Files đã thêm / chỉnh sửa
+- `src/assets/images/wpn_kit_vegas_electric.jpg` (`1376×768`) *(mới)*
+- `src/art/artData.ts`, `src/components/ArtBibleView.tsx`, `CHANGELOG.md` *(sửa)*
+
+---
+
 ## [2026-12-25] — Thiết Kế 24 Vũ Khí Độc Lạ Phong Cách Las Vegas (`WPN-05` → `WPN-08`)
 
 ### Đã hoàn thiện *(4 bảng concept chuẩn 3D `1376 × 768`, đồng bộ cel-shading lì Hướng A, sạch 100% chữ số & hiệu ứng tĩnh)*

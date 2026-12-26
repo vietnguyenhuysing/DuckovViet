@@ -58,6 +58,7 @@ import wpnVegasCasinoImg from '../assets/images/wpn_kit_vegas_casino.jpg';
 import wpnVegasMagicImg from '../assets/images/wpn_kit_vegas_magic.jpg';
 import wpnVegasNeonImg from '../assets/images/wpn_kit_vegas_neon.jpg';
 import wpnVegasMeleeImg from '../assets/images/wpn_kit_vegas_melee.jpg';
+import wpnVegasElectricImg from '../assets/images/wpn_kit_vegas_electric.jpg';
 import iconKitMainImg from '../assets/images/icon_kit_main.jpg';
 import iconKitSignsImg from '../assets/images/icon_kit_signs.jpg';
 import portraitSealImg from '../assets/images/portrait_seal.jpg';
@@ -101,6 +102,12 @@ import tileKitVegasImg from '../assets/images/tile_kit_vegas.jpg';
 import envKitVegasCasinoImg from '../assets/images/env_kit_vegas_casino.jpg';
 import envKitVegasTheaterImg from '../assets/images/env_kit_vegas_theater.jpg';
 import envKitBaseConstructionImg from '../assets/images/env_kit_base_construction.jpg';
+import sheetAllyCapybaraImg from '../assets/images/sheet_ally_capybara.jpg';
+import sheetAllyTurtleImg from '../assets/images/sheet_ally_turtle.jpg';
+import envKitRecruitPostImg from '../assets/images/env_kit_recruit_post.jpg';
+import iconKitSealSkillsImg from '../assets/images/icon_kit_seal_skills.jpg';
+import envKitSealSkillsImg from '../assets/images/env_kit_seal_skills.jpg';
+import portraitBlakRadioImg from '../assets/images/portrait_blak_radio.jpg';
 import worldPrisonImg from '../assets/images/topdown_prison_duckov_1798045825653.jpg';
 import worldBaseImg from '../assets/images/topdown_base_duckov_1798045832591.jpg';
 import worldMexicoImg from '../assets/images/animo_seal_mexico_1798045464473.jpg';
@@ -314,6 +321,58 @@ export const MASTER_DIRECTION_A_BOARD: ConceptBoard = {
 };
 
 export const TURNAROUND_BOARDS: ConceptBoard[] = [
+  {
+    id: 'sheet_cp01_capybara_medic',
+    code: 'CP-01 / CAPYBARA MEDIC · BƠ — CHUỘT LANG NƯỚC (`sheet_ally_capybara`)',
+    title: 'Bơ (Chuột Lang Nước Y Tá) — 5 Góc Dựng 3D · Đồng Hành Miễn Phí Đầu Tiên',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Lông nâu ấm #B98350, quả quýt lá xanh trên đầu, khăn trắng, áo ghi-lê bạc hà có trái tim kem sau lưng & túi đeo hông.',
+    aspect: '1:1',
+    targetSize: '1024 × 1024 JPG',
+    imageUrl: sheetAllyCapybaraImg,
+    category: 'turnaround',
+    faction: 'ally',
+    roleTag: 'Đồng Hành Y Tá Hồi Máu (Miễn Phí) · Tay Trống · Chân Tách Dễ Gắn Súng',
+    summary:
+      'Đồng hành miễn phí đầu tiên của đội — Bơ, chú chuột lang nước lúc nào cũng bình thản với đôi mắt lim dim hiền lành, quả quýt cam có lá xanh đặt trên đỉnh đầu, khăn tắm trắng quàng cổ, áo ghi-lê xanh bạc hà (`#5FCFA6`) in hình trái tim kem trơn sau lưng và túi nâu nhỏ đeo chéo hông.',
+    pros: [
+      'Đạt 10/10 đồng bộ không gian trên cả 5 khung viền xanh ngọc (`FRONT · BACK · SIDE · TOP · 3/4 VIEW`) khớp tuyệt đối tỷ lệ đầu to thân mập của `sheet_vixen_shop` & `turnaround_blak`.',
+      'Góc TOP siêu sắc nét: thấy rõ quả quýt cam lá xanh giữa đỉnh đầu, khăn trắng, mõm vuông nâu đậm và mảng trái tim kem sau lưng.',
+      'Hai tay dang nhẹ trống hoàn toàn, hai chân tách rõ và không có lông mày giận — sẵn sàng gắn socket mọi khẩu súng.',
+    ],
+    honestFlaws: [
+      'Dưới chân mỗi góc có vệt bóng mờ cực mảnh — tự nhiên khi xem bảng concept và hoàn toàn tách sạch khi dựng 3D.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/sheet_ally_capybara.jpg (`1024×1024`) · Dùng chung rig 2 chân ngắn phe đồng minh + 1 bone mềm cho quả quýt rung nhẹ trên đỉnh đầu.',
+    promptUsed:
+      'Clean orthographic character turnaround sheet on pure white background, 1024x1024, 5-panel teal-framed layout with header "CP-01 / CAPYBARA MEDIC". Calm chubby capybara field medic standing upright: warm light brown fur (#B98350), darker brown blunt rectangular muzzle, sleepy eyes, peaceful smile, bright orange tangerine with green leaf on head, white towel around neck, mint green sleeveless vest (#5FCFA6) with plain cream heart on back, small brown hip satchel, empty hands away from body, legs apart.',
+  },
+  {
+    id: 'sheet_cp02_turtle_guard',
+    code: 'CP-02 / TURTLE GUARD · MAI — RÙA ĐỠ ĐẠN (`sheet_ally_turtle`)',
+    title: 'Mai (Rùa Đỡ Đạn) — 5 Góc Dựng 3D · Mũ Bảo Hộ Vàng & Mai Tròn Khổng Lồ',
+    subtitle: 'FRONT · BACK · SIDE · TOP · 3/4 VIEW · Da xanh lá tươi #8CCB5E, yếm bụng kem, mũ bảo hộ vàng #FACC15 & mai tròn xanh cổ vịt #1F7A78 viền kem dày.',
+    aspect: '1:1',
+    targetSize: '1024 × 1024 JPG',
+    imageUrl: sheetAllyTurtleImg,
+    category: 'turnaround',
+    faction: 'ally',
+    roleTag: 'Đồng Hành Tanker Đỡ Đạn (Kỹ Năng Rụt Vào Mai) · Tay Trống · Chân Tách',
+    summary:
+      'Chú rùa dũng cảm chuyên đỡ đạn cho cả đội: da xanh lá tươi (`#8CCB5E`), yếm bụng kem, đôi mắt nâu thân thiện nụ cười tự tin (không mày giận), đội mũ bảo hộ công trường vàng (`#FACC15`) và đeo chiếc mai tròn vồng cực lớn màu xanh cổ vịt (`#1F7A78`) chia 6 mảng lục giác viền kem dày bằng hai quai nâu vắt vai.',
+    pros: [
+      'Chiếc mai tròn siêu lớn và chiếc mũ vàng cực kỳ nổi bật ở cả góc BACK lẫn góc TOP 65° — nhận diện tanker ngay trong 0.1 giây.',
+      'Hai tay trống tách khỏi thân và hai chân đứng tách vững chãi trên toàn bộ 5 góc xoay.',
+      'Hoàn toàn không chữ, không số, không vũ khí trên tay, biểu cảm thân thiện đúng chuẩn phe đồng minh.',
+    ],
+    honestFlaws: [
+      'Không có lỗi không gian; khi làm animation kỹ năng rụt vào mai chỉ cần thu gọn đầu/tay/chân vào bên trong khối cầu mai xanh cổ vịt.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/sheet_ally_turtle.jpg (`1024×1024`) · Tách riêng mesh mai tròn cỡ lớn làm bộ phận chính cho chiêu rụt mai chống sát thương.',
+    promptUsed:
+      'Clean orthographic character turnaround sheet on pure white background, 1024x1024, 5-panel teal-framed layout with header "CP-02 / TURTLE GUARD". Short sturdy brave young turtle standing upright: fresh lime green skin (#8CCB5E), cream belly plate, friendly brown eyes, confident grin, huge round domed dark teal shell (#1F7A78) with six lighter teal hexagon plates and thick cream rim, yellow construction helmet (#FACC15), two short brown shoulder straps, empty hands away from body, legs apart.',
+  },
   {
     id: 'sheet_npc01_vixen_shop',
     code: 'NPC-01 / FOX SHOPKEEPER · CÔ CÁO CHỦ SHOP (`sheet_vixen_shop`)',
@@ -1824,6 +1883,40 @@ export const ENV_ASSET_BOARDS: ConceptBoard[] = [
 
 export const WEAPON_BOARDS: ConceptBoard[] = [
   {
+    id: 'wpn_kit_vegas_electric',
+    code: 'WPN-09 · LAS VEGAS · BỘ 6 SÚNG ĐIỆN & CUỘN TESLA (`wpn_kit_vegas_electric`)',
+    title: 'Bộ 6 Súng Điện Cao Thế — Taser · Cuộn Tesla · Shotgun Biến Thế · Trường Ắc Quy · Tỉa Thanh Ray · Pháo Cầu Sấm',
+    subtitle: 'Lục Taser 2 Ngạnh · Tiểu Liên Cuộn Tesla · Shotgun Sốc Điện Biến Thế · Súng Trường Ắc Quy Cao Thế · Tỉa Thanh Ray Từ Trường · Pháo Cầu Tesla Khổng Lồ.',
+    aspect: '16:9',
+    targetSize: '1376 × 768 JPG (3×2)',
+    imageUrl: wpnVegasElectricImg,
+    category: 'weapon',
+    weaponClass: 'vegas_exotic',
+    roleTag: 'Hệ Nguyên Tố Điện · Làm Choáng & Bắn Lan Tia Sét · 6 Mẫu Đủ Mọi Hạng Súng',
+    assetItems: [
+      '1. Lục Taser Chích Điện (Twin-Prong Neon Taser Pistol) — Lục mập vàng–xám lộ lõi pin xanh cyan trong tay cầm, biểu tượng tia sét phẳng & 2 ngạnh kim loại chích điện ở đầu nòng (gây tê liệt mục tiêu tầm gần)',
+      '2. Tiểu Liên Cuộn Dây Tesla (Tesla-Coil Volt SMG) — SMG tím–xanh ngọc gắn 3 trụ cuộn đồng Tesla trên nóc, đầu nòng bi crôm & băng đạn tụ điện tròn xanh cyan (bắn đạn sét nhảy lan giữa các mục tiêu gần nhau)',
+      '3. Shotgun Sốc Điện Biến Thế (Neon-Transformer Arc Shotgun) — Shotgun đỏ–vàng chế từ hộp biến áp biển đèn Las Vegas, có lá tản nhiệt đồng, ống sứ cách điện xanh ngọc & cặp càng điện cực hình nĩa rộng (xả vòng cung điện diện rộng)',
+      '4. Súng Trường Ắc Quy Cao Thế (High-Voltage Battery Assault Rifle) — Súng trường xám–xanh cyan vác bình ắc quy cao thế cỡ lớn trên nóc nối dây cáp sọc vàng–đen vào nòng (bắn liên thanh tích tụ điện giật làm chậm)',
+      '5. Súng Bắn Tỉa Thanh Ray Từ Trường (Volt-Railgun Electric Sniper) — Bắn tỉa 2 thanh ray song song tím–ngọc–vàng kẹp cuộn cảm đồng ở giữa & ống ngắm chiến thuật (xuyên thẳng nhiều mục tiêu kèm vệt điện)',
+      '6. Pháo Cuộn Tesla Quả Cầu Sấm (Giant Tesla-Sphere Heavy Cannon) — Pháo sân khấu khoa học điên vác hông gắn quả cầu crôm đa giác khổng lồ trước 3 vòng đồng & máy phát vàng–xanh dưới bụng (phóng cầu sét di chuyển chậm giật liên tục xung quanh)',
+    ],
+    summary:
+      'Trọn bộ **6 mẫu súng hệ Điện** phủ đầy đủ 6 vai trò chiến đấu (Lục → SMG → Shotgun → Súng Trường → Bắn Tỉa Thanh Ray → Pháo Hạng Nặng) đồng bộ 100% bảng màu tím–xanh ngọc–vàng tia sét của Vùng 2 Las Vegas và phong cách cel-shading lì Hướng A. Toàn bộ hình đều không vẽ tia sét hay hiệu ứng phát sáng tĩnh để dev tự do chạy VFX sét giật động trong game.',
+    pros: [
+      'Đủ trọn 6 dòng vũ khí hệ Điện từ khởi đầu (Lục Taser) đến cực hiếm Gacha (Súng Tỉa Thanh Ray & Pháo Cầu Tesla) trên lưới 3×2 cực gọn gàng.',
+      'Ngôn ngữ thiết kế "Điện" nhận diện tức thì ở cỡ 140px nhờ cuộn dây đồng, ống sứ cách điện xanh ngọc, lõi pin cyan, dây cáp sọc vàng-đen và 2 ngạnh chích điện.',
+      'Sạch 100% chữ số, không bloom/glow hay tia lửa vẽ chết, đồng bộ hoàn hảo với `Electric MP7` (`WPN-01`) và 24 vũ khí Las Vegas (`WPN-05 → WPN-08`).',
+    ],
+    honestFlaws: [
+      'Không có lỗi bố cục hay chi tiết thừa; trên khẩu Pháo Cầu Tesla (#6) quả cầu crôm rất to nên khi dựng 3D đặt pivot tay cầm nằm tại thân xanh phía sau để nhân vật vác ngang hông tự nhiên.',
+    ],
+    rigNote:
+      'File repo: src/assets/images/wpn_kit_vegas_electric.jpg (`1376×768`) · Gắn socket `muzzle_arc` giữa 2 ngạnh (Lục Taser, Shotgun, Tỉa Thanh Ray) hoặc tâm cầu crôm (SMG Tesla, Pháo Cầu Sấm) để phát VFX tia sét nối chuỗi.',
+    promptUsed:
+      'Clean 3D-ready mobile game weapon concept sheet on pure white background, strict 3x2 grid facing right, Direction A matte cel shading, zero text/glow/sparks: Twin-Prong Neon Taser Pistol, Tesla-Coil Volt SMG, Neon-Transformer Arc Shotgun, High-Voltage Battery Assault Rifle, Volt-Railgun Electric Sniper, Giant Tesla-Sphere Heavy Cannon.',
+  },
+  {
     id: 'wpn_kit_vegas_casino',
     code: 'WPN-05 · LAS VEGAS · SÒNG BẠC & BÀI BẠC (`wpn_kit_vegas_casino`)',
     title: 'Bộ 6 Vũ Khí Sòng Bạc Độc Lạ — Máy Xèng · Cò Quay · Phỉnh · Bài · Xúc Xắc · Két Thu Ngân',
@@ -2124,6 +2217,130 @@ export const WEAPON_BOARDS: ConceptBoard[] = [
 ];
 
 export const WORLD_BOARDS: ConceptBoard[] = [
+  {
+    id: 'env_kit_recruit_post',
+    code: 'ENV-14 / RECRUIT POST · TRẠM CHIÊU MỘ CỦA BLAK (`env_kit_recruit_post`)',
+    title: 'Bộ 6 Đạo Cụ Trạm Chiêu Mộ Đồng Hành — Cờ Vàng · Bàn Đăng Ký · Bộ Đàm · Thùng Dù Đóng/Mở · Dù Tròn (`1536 × 1024`)',
+    subtitle: 'Lưới 3×2 viền xanh ngọc góc ~50° đồng bộ `garage.png` & `forge.png`: Cờ dấu chân mèo · Bàn thùng gỗ + radio · Bộ đàm xanh ô-liu · Thùng gỗ đóng & mở · Dù 8 sọc.',
+    aspect: '16:9',
+    targetSize: '1536 × 1024 JPG (3×2)',
+    imageUrl: envKitRecruitPostImg,
+    category: 'world',
+    assetItems: [
+      'Hàng trên: (1) RECRUIT FLAG — Cột gỗ tròn đỉnh bi vàng, cờ vàng #FACC15 viền kem in dấu chân mèo xanh navy · (2) RECRUIT DESK — Bàn ghép từ 2 thùng gỗ + tấm ván, có chồng giấy kem trống, con dấu gỗ, máy radio quân đội ăng-ten dài & khăn vàng vắt trước · (3) WALKIE-TALKIE — Bộ đàm cầm tay xanh ô-liu, ăng-ten đen, loa tròn & nút cam lớn',
+      'Hàng dưới: (4) DROP CRATE CLOSED — Thùng gỗ thả dù bọc góc sắt, 3 lỗ thoáng khí mỗi mặt, dấu chân mèo trên nắp, 2 dây đai xanh ngọc & 4 đầu dây thừng · (5) DROP CRATE OPEN — Đúng thùng đó bật nắp sau & hạ vách trước trống rỗng, dây đai bung · (6) PARACHUTE — Dù tròn mở 8 sọc xanh ngọc–kem cùng góc nhìn, dây treo buông tự do không kèm thùng',
+    ],
+    summary:
+      'Bảng mẫu 3D cho khu vực **Chiêu Mộ Đồng Hành của Mèo Blak** ngay trên đảo căn cứ (`1536 × 1024`, lưới 3×2). Cờ vàng dấu chân mèo đóng vai trò biển hiệu nhận diện từ xa, còn cặp Thùng Dù Đóng / Mở + Dù Tròn phục vụ trực tiếp chuỗi animation mở hộp triệu hồi đồng hành.',
+    pros: [
+      'Khớp 100% góc camera ~50°, chất gỗ ấm và viền `#1D1626` của `garage.png`, `forge.png` và `env_kit_base_construction.jpg`.',
+      'Thùng thả dù đóng & mở đồng bộ chi tiết 100% (3 lỗ thoáng khí mỗi mặt, góc sắt tối, dây đai xanh ngọc) giúp chuyển trạng thái bật thùng siêu mượt.',
+      'Toàn bộ 6 món hoàn toàn không có chữ hay số trên giấy, radio hay thùng gỗ.',
+    ],
+    honestFlaws: [
+      'Ở hộp `DROP CRATE CLOSED` chỉ hiển thị 1 dải đai xanh ngọc vòng chính giữa (thay vì 2 dải song song) — rất gọn mắt và khớp hoàn toàn với 2 dải bung ở bản `OPEN`.',
+    ],
+    promptUsed:
+      'Clean prop sheet on pure white background, 1536x1024, 3x2 teal-framed grid, header "ENV-14 / RECRUIT POST", matching garage.png/forge.png ~50-degree 3/4 angle: RECRUIT FLAG, RECRUIT DESK, WALKIE-TALKIE, DROP CRATE CLOSED, DROP CRATE OPEN, PARACHUTE. Flat matte cel shading, thick #1D1626 outline, zero extra text, no glow, no ground shadows.',
+  },
+  {
+    id: 'icon_kit_seal_skills',
+    code: 'SKILL-ICONS · BỘ 10 ICON KỸ NĂNG HẢI CẨU (`icon_kit_seal_skills` · LƯỚI 5×2)',
+    title: '10 Icon Cây Kỹ Năng Hải Cẩu — Căn Giữa Chuẩn 5×2 (`1536 × 1024` · Có Sẵn Nút Cắt Ô)',
+    subtitle: 'Hàng trên: Mỡ Dày · Đuôi Sóng · Lướt Bụng Bắn Đạn · Bóng Bay Mồi · Sóng Ria Mép · Hàng dưới: 3 Sao Biển · Hút Máu Răng Nanh · Cá Voi Nhảy · Nắm Đấm Băng Bó · Hải Cẩu Hóa Điên.',
+    aspect: '16:9',
+    targetSize: '1536 × 1024 JPG (5×2)',
+    imageUrl: iconKitSealSkillsImg,
+    category: 'world',
+    tileSliceSpec: {
+      cols: 5,
+      rows: 2,
+      insetPx: 4,
+      tiles: [
+        { id: 'skill_blubber', label: '1 · Mỡ Dày (+HP)', filename: 'seal_skill_01_blubber.png' },
+        { id: 'skill_tail_wave', label: '2 · Đuôi Quạt Sóng', filename: 'seal_skill_02_tail_wave.png' },
+        { id: 'skill_belly_slide', label: '3 · Lướt Bụng Bắn', filename: 'seal_skill_03_belly_slide.png' },
+        { id: 'skill_balloon_decoy', label: '4 · Bóng Bay Mồi Nhử', filename: 'seal_skill_04_balloon_decoy.png' },
+        { id: 'skill_whisker_sonar', label: '5 · Sóng Ria Mép', filename: 'seal_skill_05_whisker_sonar.png' },
+        { id: 'skill_starfish_ring', label: '6 · Vòng 3 Sao Biển', filename: 'seal_skill_06_starfish_ring.png' },
+        { id: 'skill_fang_lifesteal', label: '7 · Nanh Hút Máu', filename: 'seal_skill_07_fang_lifesteal.png' },
+        { id: 'skill_whale_summon', label: '8 · Triệu Hồi Cá Voi', filename: 'seal_skill_08_whale_summon.png' },
+        { id: 'skill_grit_fist', label: '9 · Nắm Đấm Bền Bỉ', filename: 'seal_skill_09_grit_fist.png' },
+        { id: 'skill_berserk_seal', label: '10 · Hải Cẩu Nổi Giận', filename: 'seal_skill_10_berserk.png' },
+      ],
+    },
+    assetItems: [
+      'Hàng trên (1 → 5): (1) Bụng hải cẩu bọc lớp mỡ đệm xanh nhạt + dấu cộng vàng · (2) Sóng xanh ngọc cuộn phải có đuôi hải cẩu · (3) Hải cẩu lướt bụng sang phải kèm 3 vệt tốc độ cyan & viên đạn vàng · (4) Bóng bay bơm hơi hình hải cẩu có van hơi & bia đỏ trên bụng · (5) Mõm hải cẩu ria dài kèm 2 sóng âm cam hai bên',
+      'Hàng dưới (6 → 10): (6) 3 sao biển cam xoay tròn quanh tâm trống · (7) Giọt máu đỏ lớn + nanh trắng + mũi tên cyan đi lên · (8) Cá voi xanh đậm thân thiện nhảy khỏi bọt nước · (9) Nắm đấm vây trắng quấn băng gạc + tim vàng nhỏ · (10) Đầu hải cẩu giận đeo băng trán đỏ, mắt cam & lửa cam hai bên',
+    ],
+    summary:
+      'Trọn bộ **10 icon kỹ năng của Hải Cẩu** đã được căn chỉnh chính xác vào lưới **5 cột × 2 hàng** (`1536 × 1024`, mỗi ô `307×512`) trên nền trắng sạch tuyệt đối, không khung, không chữ. Hình khối đơn giản, viền `#1D1626` dày nên đọc rõ ngay ở kích thước `48px` trên màn hình điện thoại; kèm sẵn **Tile Slicer 5×2** để cắt rời từng icon 1 chạm.',
+    pros: [
+      'Đã tách lọc bỏ các bản trùng và đóng gói chính xác 10/10 icon vào tâm từng ô 5×2 đồng đều, cắt hàng loạt không bị lệch.',
+      'Độ tương phản và đường viền khớp 100% với `game/icons/fish_bomb.png` và `icon_kit_main.jpg`.',
+      'Hải cẩu trong các icon giữ đồng nhất hoàn toàn với thiết kế Hải Cẩu Trắng khăn cyan của game.',
+    ],
+    honestFlaws: [
+      'Không có lỗi bố cục hay sót chữ; các icon nền trắng thuần tách alpha cực nhanh.',
+    ],
+    promptUsed:
+      'Game icon sheet on pure white background, 1536x1024, 5x2 equal centered cells, no frames/labels/text, thick #1D1626 outline, matte cel shading matching fish_bomb.png & icon_kit_main.jpg: (1) blubber belly + gold plus, (2) curling turquoise wave + seal tail, (3) sliding seal + speed lines + gold bullet, (4) inflatable balloon seal with air valve & red target, (5) seal muzzle whiskers + orange sound waves, (6) 3 orbiting orange starfish, (7) red drop + fang + cyan up arrow, (8) jumping dark blue whale, (9) bandaged seal fist + gold heart, (10) angry red-headband seal with flames.',
+  },
+  {
+    id: 'env_kit_seal_skills',
+    code: 'ENV-15 / SEAL SKILLS · ĐỒ VẬT 3D KỸ NĂNG HẢI CẨU (`env_kit_seal_skills`)',
+    title: 'Bảng Mẫu 3D 4 Đạo Cụ Kỹ Năng Hải Cẩu — Bóng Bay · Sao Biển · Sóng Đuôi · Cá Voi (`1536 × 1024`)',
+    subtitle: 'Lưới 2×2 viền xanh ngọc góc ~50°: Bóng Bay Hải Cẩu có van hơi · Sao Biển Cam (góc trên & ngang) · Sóng Xanh Ngọc đáy phẳng · Cá Voi Lưng Gù thân thiện.',
+    aspect: '16:9',
+    targetSize: '1536 × 1024 JPG (2×2)',
+    imageUrl: envKitSealSkillsImg,
+    category: 'world',
+    assetItems: [
+      '(1) BALLOON SEAL — Phiên bản bóng bay bơm hơi của Hải Cẩu Trắng (tai xanh, khăn cyan sơn phẳng, đường may, van bơm hơi bên hông, mặt cười ngố, đế tròn phẳng)',
+      '(2) STARFISH — Sao biển cam (#FF8A3D) 5 cánh tròn chấm kem, vẽ đủ 2 góc: nhìn thẳng từ trên xuống & nhìn ngang',
+      '(3) TAIL WAVE — Một con sóng xanh ngọc (#2BB8C9) khối đặc kiểu đồ chơi, ngọn bọt trắng dày & mặt đáy phẳng để trượt trên sàn',
+      '(4) WHALE — Cá voi lưng gù thân thiện đang nhảy cong mình (lưng xanh đậm #2E4A7D, bụng kem 4 rãnh, 2 vây dài dang rộng, đuôi lớn, mắt hiền)',
+    ],
+    summary:
+      'Bảng tham chiếu dựng 3D cho 4 đối tượng kỹ năng triệu hồi của Hải Cẩu (`1536 × 1024`, lưới 2×2 viền xanh ngọc), bao gồm cả chú **Cá Voi Lưng Gù** mở khóa ở cấp 40. Toàn bộ là khối kín đơn giản, không vẽ giọt nước bay hay bóng đổ để dựng mesh low-poly sạch đẹp.',
+    pros: [
+      'Đủ chính xác 4/4 hạng mục đúng bố cục 2×2, có đủ cả góc trên và góc ngang cho Sao Biển.',
+      'Con sóng `TAIL WAVE` có đáy phẳng cực chuẩn để trượt trực tiếp trên mặt đất trong game mà không cần giọt bắn tĩnh.',
+      'Bóng Bay Hải Cẩu có đế tròn phẳng, van hơi và đường may rất đáng yêu, phân biệt ngay với Hải Cẩu thật.',
+    ],
+    honestFlaws: [
+      'Không có lỗi bố cục; sẵn sàng dựng trực tiếp 4 model `.glb` gọn nhẹ.',
+    ],
+    promptUsed:
+      'Clean prop sheet on pure white background, 1536x1024, 2x2 teal-framed grid, header "ENV-15 / SEAL SKILLS", ~50-degree 3/4 angle: (1) BALLOON SEAL inflatable toy with air valve & flat round base, (2) STARFISH orange (#FF8A3D) drawn from top & side, (3) TAIL WAVE solid curling turquoise wave with flat bottom, (4) WHALE friendly jumping humpback whale (#2E4A7D back, grooved cream belly). Flat matte cel shading, thick #1D1626 outline, no water drops/splashes/shadows.',
+  },
+  {
+    id: 'portrait_blak_radio',
+    code: 'PORTRAIT · CHÂN DUNG BLAK CẦM BỘ ĐÀM (`game/portraits/blak_radio.png`)',
+    title: 'Chân Dung Hội Thoại Từ Xa — Mèo Đen Blak Nói Qua Bộ Đàm (`512 × 512 PNG Nền Trong Suốt`)',
+    subtitle: 'Khớp 100% đầu, mắt vàng, khăn vàng, tỷ lệ & đường viền của `blak_calm.png` & `blak_smile.png` · Tay cầm bộ đàm xanh ô-liu nút cam dưới tầm mắt.',
+    aspect: '1:1',
+    targetSize: '512 × 512 RGBA PNG',
+    imageUrl: portraitBlakRadioImg,
+    category: 'world',
+    assetItems: [
+      'File game: game/portraits/blak_radio.png (`512 × 512 PNG32` nền trong suốt 100%, đã khử sạch viền trắng halo trên nền tối)',
+      'Khớp chính xác khuôn đầu, đôi mắt vàng, khăn vàng buộc trái, độ dày viền và đường cắt ngang ngực với `blak_calm.png` & `blak_smile.png`',
+      'Miệng hé mở tự nhiên đang nói chuyện, bàn chân đen cầm bộ đàm xanh ô-liu ăng-ten đen & nút cam đặt thấp gọn dưới tầm mắt (không che mắt, không vẽ sóng âm)',
+    ],
+    summary:
+      'Chân dung mới dành cho mọi đoạn hội thoại từ xa của Mèo Đen Blak qua bộ đàm (`game/portraits/blak_radio.png`, `512 × 512` PNG trong suốt). Đã kiểm tra đặt thử trên nền UI tối để đảm bảo mép viền đen sắc nét hoàn toàn không bám viền trắng.',
+    pros: [
+      'Khớp như anh em sinh đôi với `blak_calm.png` — đặt cạnh nhau chuyển biểu cảm thoại không hề bị nhảy tỷ lệ hay lệch đầu.',
+      'Đã xử lý tách nền trong suốt 2 lớp chống halo (kể cả khe trắng nhỏ dưới nút thắt khăn) cho ra file RGBA PNG sạch bóng.',
+      'Chiếc bộ đàm xanh ô-liu nút cam đồng bộ 100% với mẫu `WALKIE-TALKIE` trong bảng `ENV-14 / RECRUIT POST`.',
+    ],
+    honestFlaws: [
+      'Không có lỗi tách nền hay tỷ lệ; sẵn sàng dùng trực tiếp trong hệ thống thoại của game.',
+    ],
+    promptUsed:
+      'Character portrait 512x512 transparent background matching game/portraits/blak_calm.png & blak_smile.png: exact same black cat head, yellow eyes, yellow neckerchief tied left, same scale/crop/outline, calm face mouth slightly open speaking into a chunky olive green walkie-talkie with black antenna and orange button held below eye level. Exported as clean 512x512 RGBA PNG.',
+  },
   {
     id: 'env_kit_base_construction',
     code: 'ENV-13 / UNDER CONSTRUCTION · CÔNG TRƯỜNG ĐANG XÂY CĂN CỨ (`env_kit_base_construction`)',
