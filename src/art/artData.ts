@@ -88,6 +88,12 @@ import storyMapPieceImg from '../assets/images/story_map_piece.jpg';
 import forgeMissingKitImg from '../assets/images/forge_missing_kit.jpg';
 import sheetShopTruckImg from '../assets/images/sheet_shop_truck.jpg';
 import iconPotionShowcaseImg from '../assets/images/icon_potion_showcase.jpg';
+import regionVegasImg from '../assets/images/region_vegas.jpg';
+import envKitVegasMotelImg from '../assets/images/env_kit_vegas_motel.jpg';
+import envKitVegasStripImg from '../assets/images/env_kit_vegas_strip.jpg';
+import envKitVegasPoolImg from '../assets/images/env_kit_vegas_pool.jpg';
+import envKitVegasExplosivesImg from '../assets/images/env_kit_vegas_explosives.jpg';
+import tileKitVegasImg from '../assets/images/tile_kit_vegas.jpg';
 import worldPrisonImg from '../assets/images/topdown_prison_duckov_1798045825653.jpg';
 import worldBaseImg from '../assets/images/topdown_base_duckov_1798045832591.jpg';
 import worldMexicoImg from '../assets/images/animo_seal_mexico_1798045464473.jpg';
@@ -1975,6 +1981,181 @@ export const WEAPON_BOARDS: ConceptBoard[] = [
 ];
 
 export const WORLD_BOARDS: ConceptBoard[] = [
+  {
+    id: 'tile_kit_vegas',
+    code: 'VGS-06 · BỘ 9 Ô NỀN SEAMLESS LAS VEGAS (`tile_kit_vegas.jpg` · `1536 × 1536`)',
+    title: 'Ô Nền Vùng 2 Las Vegas — 9 Ô Vuông 3×3 Nhìn Thẳng 90° (Hỗ Trợ Cắt Ô Trực Tiếp)',
+    subtitle: 'Cát đêm · Nhựa đường ướt · Nhựa vạch kem đứt · Vỉa hè tím xám · Gạch hồ bơi · Sàn đá cát · Thảm đỏ sòng bạc · Gạch caro · Ván gỗ sân khấu.',
+    aspect: '1:1',
+    targetSize: '1536 × 1536 JPG (3×3)',
+    imageUrl: tileKitVegasImg,
+    category: 'world',
+    tileSliceSpec: {
+      cols: 3,
+      rows: 3,
+      insetPx: 8,
+      tiles: [
+        { id: 'sand_night', label: '1 · Cát Đêm Sa Mạc', filename: 'vegas_tile_sand_night.png' },
+        { id: 'asphalt_wet', label: '2 · Nhựa Đường Ướt', filename: 'vegas_tile_asphalt_wet.png' },
+        { id: 'asphalt_dashed', label: '3 · Nhựa Vạch Kem Đứt', filename: 'vegas_tile_asphalt_dashed.png' },
+        { id: 'sidewalk_violet', label: '4 · Vỉa Hè Tím Xám', filename: 'vegas_tile_sidewalk_violet.png' },
+        { id: 'pool_tiles', label: '5 · Gạch Hồ Bơi Xanh', filename: 'vegas_tile_pool_tiles.png' },
+        { id: 'pool_deck', label: '6 · Sàn Đá Cát Hồ Bơi', filename: 'vegas_tile_pool_deck.png' },
+        { id: 'casino_carpet', label: '7 · Thảm Sòng Bạc Đỏ', filename: 'vegas_tile_casino_carpet.png' },
+        { id: 'checker_floor', label: '8 · Gạch Caro Đen Tím', filename: 'vegas_tile_checker_floor.png' },
+        { id: 'stage_wood', label: '9 · Ván Gỗ Sân Khấu', filename: 'vegas_tile_stage_wood.png' },
+      ],
+    },
+    assetItems: [
+      'Hàng 1: Cát xanh xám đêm có sỏi · Nhựa đường đêm ướt · Nhựa đường ướt có vạch kem đứt dọc chính giữa',
+      'Hàng 2: Vỉa hè tấm xám tím · Gạch hồ bơi xanh ngọc lưới trắng · Đá lát cát sáng quanh hồ bơi',
+      'Hàng 3: Thảm sòng bạc đỏ họa tiết thoi lặp · Sàn caro đen–tím đậm · Ván gỗ nâu ấm sân khấu',
+    ],
+    summary:
+      'Bộ 9 ô nền nhìn thẳng 90° hoàn toàn không phối cảnh (`1536 × 1536`, lưới 3×3 có khe trắng đều) phủ trọn 5 khu của Vùng 2 Las Vegas. Tương phản mềm lì để toàn bộ nhân vật Hải Cẩu, Blak và dàn Mafia neon nổi bật tức thì; có sẵn **Tile Slicer** để cắt rời từng ô seamless 1 chạm.',
+    pros: [
+      'Đủ chính xác 9 chất liệu sàn của cả 5 khu Las Vegas (Nhà nghỉ · Đại lộ · Hồ bơi · Sòng bạc · Nhà hát) với đường chia ô trắng thẳng hàng tuyệt đối.',
+      'Vạch đường nét đứt kem ở ô số 3 chạy thẳng tâm dọc từ mép trên xuống mép dưới sẵn sàng ghép đường dài vô tận.',
+      'Hoàn toàn lì 2–3 tông, không bóng phản chiếu, không chữ, không vật thể thừa.',
+    ],
+    honestFlaws: [
+      'Khi cắt bằng Tile Slicer giữ lề `insetPx: 8` để cắt gọn sạch hoàn toàn mép rãnh trắng giữa 9 ô.',
+    ],
+    promptUsed:
+      'Ground tile sheet 1536x1536 matching tile_kit_arena.jpg: 9 seamless square tiles in 3x3 grid with crisp white gaps, straight-down 90-degree view: night desert sand, dark wet asphalt, wet asphalt with centered vertical dashed cream line, violet-grey sidewalk slabs, pale turquoise pool tiles with thin white grid, light sandstone pool deck slabs, crimson diamond casino carpet, black & dark violet checkered floor, warm brown stage floor boards.',
+  },
+  {
+    id: 'env_kit_vegas_explosives',
+    code: 'VGS-05 · ĐỒ NỔ LAS VEGAS NGUYÊN & VỠ (`env_kit_vegas_explosives.jpg`)',
+    title: 'Bộ 4 Đồ Nổ (Đỏ Tươi Sọc Vàng) & 4 Xác Cháy Nổ Tương Ứng — Lưới 4×2 (`1376 × 768`)',
+    subtitle: 'Hàng 1 nguyên vẹn (đỏ tươi #DC2626 + sọc vàng #FACC15): Phuy xăng · Cặp bình gas · Trụ bơm xăng · Thùng pháo hoa · Hàng 2: 4 xác nổ đen.',
+    aspect: '16:9',
+    targetSize: '1376 × 768 JPG (4×2)',
+    imageUrl: envKitVegasExplosivesImg,
+    category: 'world',
+    assetItems: [
+      'Hàng 1 (nguyên vẹn, đỏ tươi + 1 sọc vàng dày): Phuy xăng có biểu tượng ngọn lửa trên thân & nắp · Cặp bình gas trong khung · Trụ bơm xăng cũ mặt đồng hồ trống số · Thùng gỗ mở đầy pháo hoa màu',
+      'Hàng 2 (xác sau nổ đúng cột tương ứng): Phuy bung nở cánh thép đen · Khung méo bình xé toạc · Trụ bơm gãy cụt gốc cháy đen · Thùng gỗ nát thành mảnh vụn đen & que pháo cháy',
+      'Tuyệt đối không vẽ lửa/khói tĩnh (game chạy VFX nổ bằng code), không chữ số, nền trắng sạch',
+    ],
+    summary:
+      'Bộ đạo cụ bắn nổ nhận diện tức thì từ góc nhìn top-down 65°: toàn bộ 4 vật thể nguyên vẹn đều mang mã màu riêng **đỏ tươi + 1 sọc vàng dày** không trùng bất kỳ vật thường nào trên map, kèm chính xác 4 trạng thái xác cháy nổ đặt thẳng cột ngay hàng dưới.',
+    pros: [
+      'Đặt thẳng cột 1–1 cực gọn giữa trạng thái nguyên vẹn (hàng 1) và xác nổ (hàng 2), giúp dev đổi model/sprite tức thì sau vụ nổ.',
+      'Biểu tượng ngọn lửa trên cả thân lẫn nắp phuy xăng + sọc vàng dày giúp nhìn từ góc TOP nhận ra vật dễ nổ trong 0.1 giây.',
+      'Hoàn toàn sạch lửa tĩnh, khói tĩnh, chữ và số trên đồng hồ trụ xăng.',
+    ],
+    honestFlaws: [
+      'Không có lỗi bố cục; ở xác cặp bình gas hàng dưới chỉ còn 1 bình rách lớn trong khung méo (bình kia đã bay mất do nổ) — nhìn rất tự nhiên và gọn silhouette.',
+    ],
+    promptUsed:
+      'Environment prop sheet 1376x768, 4x2 grid matching env_kit_arena style: Row 1 intact signal red (#DC2626) with thick yellow warning stripe (#FACC15): fuel drum with flame icon on side & lid, twin red propane bottles in rack, old red fuel pump with blank dial & hose, open red wooden crate of firework rockets; Row 2 exploded blackened remains directly underneath in same column order. No fire, no smoke, no text.',
+  },
+  {
+    id: 'env_kit_vegas_motel',
+    code: 'VGS-01 · KHU 1 NHÀ NGHỈ VEN ĐƯỜNG (`env_kit_vegas_motel.jpg`)',
+    title: 'Khu 1: Nhà Nghỉ Ven Đường — 10 Công Trình & Đạo Cụ Lưới 5×2 (`1376 × 768`)',
+    subtitle: 'Dãy 3 phòng không mái · Quầy lễ tân không mái · Biển chào trống vỡ bóng · Hồ bơi khô nứt · Máy đá · Máy bán hàng cá-vỏ sò · Xe mui trần xẹp lốp · Tường gạch hoa · Ghế tắm nắng · Tủ điện.',
+    aspect: '16:9',
+    targetSize: '1376 × 768 JPG (5×2)',
+    imageUrl: envKitVegasMotelImg,
+    category: 'world',
+    assetItems: [
+      'Hàng 1: Dãy nhà nghỉ 3 phòng KHÔNG MÁI (mỗi phòng có giường, cửa trước & cửa sổ thấp) · Nhà lễ tân KHÔNG MÁI có quầy & 2 cửa · Biển chào cao trống chữ gắn ngôi sao vỡ nửa bóng · Hồ bơi khô nứt có thang · Máy làm đá trống chữ',
+      'Hàng 2: Máy bán hàng tự động vẽ hình cá & vỏ sò (không chữ) · Xe mui trần hồng phai xẹp lốp · Tường thấp gạch bông gió che đạn · 2 ghế nằm nhựa · Tủ điện xám trên cột có biểu tượng tia sét',
+    ],
+    summary:
+      'Trọn bộ 10 công trình & vật chắn của Khu 1 (Nhà Nghỉ Ven Đường — khu đầu tiên dựng map Las Vegas). Cả dãy nhà nghỉ 3 phòng lẫn nhà lễ tân đều được mở hoàn toàn không mái để người chơi chạy ra vào bắn nhau bên trong, phối màu bóng đêm xanh–tím nhấn neon hồng & xanh ngọc lì không loang sáng.',
+    pros: [
+      'Đủ chính xác 10/10 vật thể đúng spec, không chồng lấn, không chữ số thừa trên biển chào, máy đá hay máy bán hàng.',
+      'Hai công trình vào được (dãy nhà nghỉ 3 phòng & nhà lễ tân) đều không mái, thấy cực rõ giường, quầy và các lối cửa từ góc top-down.',
+      'Độ cao vật chắn (tường gạch hoa, xe mui trần, ghế tắm nắng) đồng bộ hoàn hảo với tỷ lệ nhân vật Arena/Mexico.',
+    ],
+    honestFlaws: [
+      'Hai chiếc ghế tắm nắng đang xếp cạnh sát nhau thay vì chồng thẳng lên nhau — cực tiện để dev chọn tách riêng 1 ghế hoặc giữ cặp 2 ghế làm vật cản.',
+    ],
+    promptUsed:
+      'Environment prop sheet 1376x768, 5x2 grid matching env_kit_arena style: shabby desert motel at night (dark blue/violet shadows, flat neon pink/turquoise accents). Row 1: 3-room motel block WITHOUT ROOF, reception hut WITHOUT ROOF, blank star roadside sign with half broken bulbs, dry cracked empty pool with ladder, blank ice machine; Row 2: fish-and-shell vending machine (no text), faded pink convertible with flat tires, breeze block low wall, two plastic sun loungers, grey electric post box with lightning bolt.',
+  },
+  {
+    id: 'env_kit_vegas_strip',
+    code: 'VGS-02 · KHU 2 ĐẠI LỘ NEON (`env_kit_vegas_strip.jpg`)',
+    title: 'Khu 2: Đại Lộ Neon — 10 Đạo Cụ Đại Lộ Đêm Lưới 5×2 (`1376 × 768`)',
+    subtitle: 'Xe Limousine đen kính tím · Đài phun nước đá tròn · Xúc xắc khổng lồ · Taxi vàng trống chữ · Cây cọ bồn đèn · Biển neon hồng hạc & cá · Mũi tên đèn trống · Cột dây nhung đỏ · Xe quà lưu niệm.',
+    aspect: '16:9',
+    targetSize: '1376 × 768 JPG (5×2)',
+    imageUrl: envKitVegasStripImg,
+    category: 'world',
+    assetItems: [
+      'Hàng 1: Xe Limousine đen siêu dài kính tím · Đài phun nước đá tròn thành thấp 3 vòi nước tĩnh · Xúc xắc trắng khổng lồ chấm đỏ · Taxi vàng đèn nóc trống hoàn toàn không chữ · Cây cọ trong bồn vuông viền bóng đèn',
+      'Hàng 2: Biển neon hình hồng hạc hồng trên cột · Biển neon hình cá xanh ngọc trên cột · Biển mũi tên trống chữ viền bóng đèn · Cột vàng giăng dây nhung đỏ · Xe đẩy quà lưu niệm mái sọc trống chữ',
+    ],
+    summary:
+      'Trọn bộ 10 đạo cụ của Khu 2 (Đại Lộ Neon), đồng nhất 100% góc nhìn isometric 3/4, độ dày viền đen và cách tô lì không blur neon. Đã tinh chỉnh xóa sạch bản taxi thừa để giữ đúng 10 vật thể riêng biệt thoáng đẹp trên nền trắng.',
+    pros: [
+      'Chính xác 10/10 vật thể theo spec, hoàn toàn không chữ hay số trên taxi, biển mũi tên hay xe quà lưu niệm.',
+      'Hai biển neon hồng hạc hồng & cá xanh ngọc vẽ bằng nét ống sáng lì phẳng (không blur) đúng chuẩn cel-shading.',
+      'Limousine siêu dài, taxi vàng và xúc xắc khổng lồ tạo vật chắn che đạn cực đặc trưng cho Đại Lộ Las Vegas.',
+    ],
+    honestFlaws: [
+      'Cột dây nhung đỏ vẽ thành cụm 4 trụ tạo góc chặn hoàn chỉnh (thay vì 2 trụ đơn) — dev dễ dàng cắt 2 trụ nếu chỉ cần thanh chắn thẳng.',
+    ],
+    promptUsed:
+      'Environment prop sheet 1376x768, 5x2 grid matching env_kit_arena style: neon city boulevard at night. Row 1: long black limo with purple windows, round stone fountain basin with 3 nozzles, giant white dice with red dots, blank yellow taxi, palm tree in lit square planter; Row 2: pink flamingo neon sign on pole, turquoise fish neon sign on pole, blank bulb-bordered arrow sign, red velvet rope between golden stanchions, striped street souvenir cart. Flat neon lines without glow, zero text.',
+  },
+  {
+    id: 'env_kit_vegas_pool',
+    code: 'VGS-03 · KHU 3 HỒ BƠI HOÀNG GIA (`env_kit_vegas_pool.jpg`)',
+    title: 'Khu 3: Hồ Bơi Hoàng Gia — 10 Đạo Cụ Tiệc Bể Bơi Đêm Lưới 5×2 (`1376 × 768`)',
+    subtitle: 'Vịt cao su vàng khổng lồ · Phao tròn hồng · Đệm phao sọc ngọc · Quầy bar tròn không mái · Lều cabana rèm đỏ · Ghế nằm khăn gấp · Ô dù cụp · Bồn cây đá cẩm thạch · Cầu trượt nước · Đài sư tử phun nước.',
+    aspect: '16:9',
+    targetSize: '1376 × 768 JPG (5×2)',
+    imageUrl: envKitVegasPoolImg,
+    category: 'world',
+    assetItems: [
+      'Hàng 1: Phao vịt cao su vàng khổng lồ · Phao tròn hồng · Đệm hơi sọc xanh ngọc · Quầy bar hồ bơi tròn KHÔNG MÁI có mặt gỗ & 4 ghế đẩu · Lều cabana trắng mở rèm đỏ 2 mặt',
+      'Hàng 2: Ghế tắm nắng có khăn gấp gọn · Ô che nắng cỡ lớn cụp nằm trên chân đế · Bồn đá cẩm thạch trồng hàng rào tỉa gọn · Cầu trượt nước cong ngắn · Đài đầu sư tử đá cẩm thạch phun nước vào chậu bán nguyệt',
+    ],
+    summary:
+      'Trọn bộ 10 vật thể cho Khu 3 (Hồ Bơi Hoàng Gia ban đêm), đã làm sạch bố cục thành lưới 5×2 chuẩn 10 món riêng biệt. Quầy bar tròn mở hoàn toàn không mái thấy rõ mặt quầy gỗ & 4 ghế bar, phao vịt vàng & đệm hơi xanh ngọc nổi bật sắc nét trên gạch hồ bơi.',
+    pros: [
+      'Đủ đúng 10/10 đạo cụ tiệc bể bơi sang trọng ban đêm, giữ nguyên bảng màu xanh–tím nhấn hồng & xanh ngọc xuyên suốt Vùng 2.',
+      'Quầy bar tròn không mái và lều cabana vén rèm mở 2 mặt giúp đọc rõ không gian giao tranh từ góc top-down.',
+      'Đầu sư tử đá cẩm thạch phun nước và cầu trượt nước cong tạo điểm nhấn nhận diện khu Hồ Bơi cực ấn tượng.',
+    ],
+    honestFlaws: [
+      'Một số món hàng trên có chút bóng đổ nền tím rất nhẹ dưới đáy — hoàn toàn tách gọn khi cắt model 3D hoặc xóa bóng nền.',
+    ],
+    promptUsed:
+      'Environment prop sheet 1376x768, 5x2 grid matching env_kit_arena style: luxury hotel pool party at night. Row 1: giant yellow inflatable rubber duck, round pink swim ring, turquoise-striped inflatable lounge bed, round poolside bar WITHOUT ROOF with wooden counter & 4 stools, white cabana tent with open crimson curtains; Row 2: sun lounger with folded towel, big closed parasol lying on stand, low marble hedge planter, short curved turquoise water slide, marble lion head fountain.',
+  },
+  {
+    id: 'region_vegas',
+    code: 'VGS-00 · TRANH THẺ CHỌN VÙNG LAS VEGAS (`game/regions/vegas.png`)',
+    title: 'Thẻ Chọn Vùng 2: Las Vegas — Thành Phố Đèn Đêm (`1600 × 900 PNG`)',
+    subtitle: 'Tiền cảnh nhà nghỉ & xe bán tải xanh chạy phải · Trung cảnh đại lộ ướt, hàng cọ, đài phun nước & hồ bơi vịt vàng · Hậu cảnh sòng bạc vòm vàng & nhà hát mũ chóp cao.',
+    aspect: '16:9',
+    targetSize: '1600 × 900 PNG',
+    imageUrl: regionVegasImg,
+    category: 'world',
+    assetItems: [
+      'File game: game/regions/vegas.png (`1600 × 900 PNG`) — đồng bộ 100% phong cách vẽ tay & bảng màu cel-shading với game/regions/mexico.png',
+      'Bố cục tiền-trung-hậu cảnh rõ rệt: nhà nghỉ biển neon hỏng & xe bán tải xanh → đại lộ ướt hàng cọ, đài phun nước & hồ bơi vịt cao su vàng → sòng bạc mái vòm vàng & nhà hát rèm đỏ đội mũ chóp cao khổng lồ',
+      'Dải 1/5 đáy tối dịu, gọn sạch chừa chỗ đặt tên vùng Las Vegas; hoàn toàn không có người, thú hay chữ',
+    ],
+    summary:
+      'Tranh minh họa lớn cho thẻ chọn Vùng 2 Las Vegas trên bảng Lên xe (`game/regions/vegas.png`, `1600 × 900`), phối nhịp ánh trăng đêm, dãy núi sa mạc đỏ sẫm và đèn neon hồng–xanh ngọc đồng nhất nét vẽ với thẻ Mexico.',
+    pros: [
+      'Hội tụ đủ mọi điểm mốc nhận diện của cả 5 khu Las Vegas trên cùng một khung hình 16:9: nhà nghỉ ven đường, đại lộ cọ & đài phun nước, hồ bơi vịt cao su vàng, sòng bạc vòm vàng và nhà hát mũ chóp cao Don Magico.',
+      'Dải 1/5 đáy tối dịu rõ ràng để chữ tên vùng Las Vegas nổi bật tức thì.',
+      'Hoàn toàn không có nhân vật, thú, thương hiệu thật hay chữ viết.',
+    ],
+    honestFlaws: [
+      'Góc trên bên trái ảnh bị bám một cụm hầm mỏ/đường ray theo ảnh mẫu `mexico.png` — có thể vẽ lại bản v2 bỏ hẳn cụm hầm mỏ này cùng đợt 2 tấm cuối (Sòng bạc & Nhà hát) nếu bạn muốn thuần Las Vegas 100%.',
+    ],
+    promptUsed:
+      'Wide region card illustration 1600x900 matching game/regions/mexico.png style: desert gambling city at midnight from high 3/4 angle, road from shabby motel with broken blank neon sign along wet palm boulevard & fountain past turquoise pool with giant yellow rubber duck to golden-dome casino topped by crimson-curtain top-hat theater, blue pickup truck driving right, big moon, dark red horizon mountains, calm darker bottom fifth, no text, no characters.',
+  },
   {
     id: 'env12_shop_truck',
     code: 'ENV-12 / SHOP TRUCK · XE BÁN TẢI CHỞ HÀNG (`sheet_shop_truck`)',

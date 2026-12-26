@@ -4,6 +4,24 @@ Ghi nhận đầy đủ mọi đợt thiết kế Art, tài sản hình ảnh v�
 
 ---
 
+## [2026-12-25] — Vùng 2 Las Vegas (Ưu Tiên 2 · Đợt 1): 6/8 Hình Bối Cảnh, Thẻ Vùng, Đồ Nổ & Ô Nền
+
+### Đã hoàn thiện *(đủ trọn bộ dựng ngay Khu 1 + Khu 2 + Khu 3 + Thẻ vùng)*
+- **#8 Khu 1 Nhà Nghỉ Ven Đường (`src/assets/images/env_kit_vegas_motel.jpg` — `1376 × 768`):** Đủ 10 đạo cụ lưới 5×2 nền trắng (dãy nhà nghỉ 3 phòng **không mái**, quầy lễ tân **không mái**, biển chào sao trống vỡ bóng, hồ bơi khô nứt, máy đá, máy bán hàng hình cá/vỏ sò không chữ, xe mui trần hồng xẹp lốp, tường gạch bông gió, ghế tắm nắng, tủ điện tia sét).
+- **#13 Đồ nổ (`src/assets/images/env_kit_vegas_explosives.jpg` — `1376 × 768`):** Lưới 4×2 sạch lửa/khói tĩnh — Hàng 1 gồm 4 món nguyên vẹn mã màu đỏ tươi `#DC2626` + 1 sọc vàng dày `#FACC15` (phuy xăng lửa, cặp bình gas, trụ bơm xăng trống số, thùng pháo hoa); Hàng 2 là 4 xác cháy nổ thẳng cột tương ứng.
+- **#14 Ô nền (`src/assets/images/tile_kit_vegas.jpg` — `1536 × 1536`):** Lưới 3×3 gồm 9 ô vuông seamless nhìn thẳng 90° (cát đêm, nhựa ướt, nhựa vạch kem đứt dọc tâm, vỉa hè tím xám, gạch hồ bơi lưới trắng, sàn đá cát, thảm sòng bạc đỏ họa tiết thoi, sàn caro đen-tím, ván gỗ sân khấu) kèm cấu hình **Tile Slicer** trên Art Bible.
+- **#7 Tranh thẻ chọn vùng Las Vegas (`game/regions/vegas.png` — `1600 × 900 PNG` & `src/assets/images/region_vegas.jpg`):** Bố cục đêm neon hồng–xanh ngọc từ nhà nghỉ, đại lộ cọ, đài phun nước, hồ bơi vịt cao su vàng đến sòng bạc vòm vàng & nhà hát mũ chóp cao, xe bán tải xanh chạy phải, đáy 1/5 tối dịu.
+- **#9 Khu 2 Đại Lộ Neon (`src/assets/images/env_kit_vegas_strip.jpg` — `1376 × 768`):** Đủ đúng 10 đạo cụ lưới 5×2 (Limousine đen kính tím, đài phun nước tròn 3 vòi, xúc xắc khổng lồ, taxi vàng trống chữ, cây cọ bồn đèn, 2 biển neon hồng hạc & cá, biển mũi tên đèn trống, trụ dây nhung đỏ, xe đẩy quà lưu niệm).
+- **#10 Khu 3 Hồ Bơi Hoàng Gia (`src/assets/images/env_kit_vegas_pool.jpg` — `1376 × 768`):** Đủ đúng 10 đạo cụ lưới 5×2 (phao vịt cao su vàng, phao tròn hồng, đệm hơi sọc xanh ngọc, quầy bar tròn **không mái** + 4 ghế, lều cabana rèm đỏ, ghế nằm khăn gấp, ô dù cụp nằm ngang, bồn đá cẩm thạch hàng rào, cầu trượt nước cong, đài sư tử phun nước).
+
+### Files đã thêm / chỉnh sửa
+- `game/regions/vegas.png` (`1600×900` PNG), `src/assets/images/region_vegas.jpg` *(mới)*
+- `src/assets/images/env_kit_vegas_{motel,strip,pool,explosives}.jpg` *(mới — 4 file `1376×768`)*
+- `src/assets/images/tile_kit_vegas.jpg` *(mới — `1536×1536`)*
+- `src/art/artData.ts`, `CHANGELOG.md` *(sửa)*
+
+---
+
 ## [2026-12-25] — Vùng 2 Las Vegas: Bổ Sung 5 Bản Nhân Vật Có Vũ Khí (`_v2`) & Quái Mới Chuột Buffet (`MF-18`)
 
 ### Đã hoàn thiện *(giữ nguyên 100% toàn bộ file v1 cũ)*
